@@ -3,19 +3,17 @@ import * as vscode from 'vscode';
 import { RedshiftJDBCHelper } from '../redshift-jdbc-helper';
 import { RedshiftJDBCOAuthTool } from '../redshift-jdbc-oauth-tool';
 
-describe('Redshift JDBC Extension Tests', function () {
-    this.timeout(30000); // Increase timeout for JDBC operations
-
+suite('Redshift JDBC Extension Tests', function () {
     let jdbcHelper: RedshiftJDBCHelper;
     let oauthTool: RedshiftJDBCOAuthTool;
 
-    before(function () {
+    suiteSetup(function () {
         jdbcHelper = new RedshiftJDBCHelper();
         oauthTool = new RedshiftJDBCOAuthTool();
     });
 
-    describe('JDBC Setup', function () {
-        it('should check JDBC setup components', async function () {
+    suite('JDBC Setup', function () {
+        test('should check JDBC setup components', async function () {
             const setup = await jdbcHelper.checkSetup();
             
             // The setup might not be complete in CI, so we just check the structure
@@ -26,24 +24,22 @@ describe('Redshift JDBC Extension Tests', function () {
                 console.log('JDBC setup incomplete. Missing:', setup.missingComponents);
                 assert.ok(setup.missingComponents.length > 0);
             }
-        });
-
-        it('should have proper JDBC directory structure', function () {
+        });        test('should have proper JDBC directory structure', function () {
             const fs = require('fs');
             const path = require('path');
             
-            const jdbcDir = path.join(__dirname, '..', '..', '..', 'jdbc');
+            // From out/test/ we need to go up two levels to reach the workspace root
+            const workspaceRoot = path.join(__dirname, '..', '..');
+            const jdbcDir = path.join(workspaceRoot, 'jdbc');
             const javaDir = path.join(jdbcDir, 'java');
             const libDir = path.join(jdbcDir, 'lib');
             
-            assert.ok(fs.existsSync(jdbcDir), 'JDBC directory should exist');
-            assert.ok(fs.existsSync(javaDir), 'Java directory should exist');
-            assert.ok(fs.existsSync(libDir), 'Lib directory should exist');
+            assert.ok(fs.existsSync(jdbcDir), `JDBC directory should exist at: ${jdbcDir}`);
+            assert.ok(fs.existsSync(javaDir), `Java directory should exist at: ${javaDir}`);
+            assert.ok(fs.existsSync(libDir), `Lib directory should exist at: ${libDir}`);
         });
-    });
-
-    describe('Token Processing', function () {
-        it('should extract UPN from Azure AD token', function () {
+    });    suite('Token Processing', function () {
+        test('should extract UPN from Azure AD token', function () {
             // Mock JWT token with UPN claim
             const mockToken = createMockJWT({
                 preferred_username: 'testuser@domain.com',
@@ -55,7 +51,7 @@ describe('Redshift JDBC Extension Tests', function () {
             assert.strictEqual(upn, 'aad:testuser@domain.com');
         });
 
-        it('should handle missing UPN in token', function () {
+        test('should handle missing UPN in token', function () {
             const mockToken = createMockJWT({
                 aud: '1a94da56-e32a-4220-859c-7609072f3bc2'
                 // No UPN claims
@@ -66,15 +62,13 @@ describe('Redshift JDBC Extension Tests', function () {
             }, /No UPN found in Azure AD token/);
         });
 
-        it('should handle invalid JWT format', function () {
+        test('should handle invalid JWT format', function () {
             assert.throws(() => {
                 RedshiftJDBCHelper.extractUpnFromToken('invalid.jwt.token');
             }, /Failed to extract UPN from Azure AD token/);
         });
-    });
-
-    describe('Extension Configuration', function () {
-        it('should have all required configuration properties', function () {
+    });    suite('Extension Configuration', function () {
+        test('should have all required configuration properties', function () {
             const config = vscode.workspace.getConfiguration();
             
             // Check that all required config properties exist
@@ -94,20 +88,18 @@ describe('Redshift JDBC Extension Tests', function () {
             });
         });
 
-        it('should have sensible default values', function () {
+        test('should have sensible default values', function () {
             const config = vscode.workspace.getConfiguration();
             
             assert.strictEqual(config.get('customDbcodeRedshiftDriver.port'), 5439);
             assert.strictEqual(config.get('customDbcodeRedshiftDriver.region'), 'us-east-1');
         });
-    });
-
-    describe('JDBC Helper Functionality', function () {
-        it('should create JDBC helper instance', function () {
+    });    suite('JDBC Helper Functionality', function () {
+        test('should create JDBC helper instance', function () {
             assert.ok(jdbcHelper instanceof RedshiftJDBCHelper);
         });
 
-        it('should handle Java compilation when setup is available', async function () {
+        test('should handle Java compilation when setup is available', async function () {
             try {
                 await jdbcHelper.compileJavaClass();
                 // If no error, compilation succeeded
@@ -118,14 +110,12 @@ describe('Redshift JDBC Extension Tests', function () {
                 console.log('Java compilation skipped (expected in CI):', error.message);
             }
         });
-    });
-
-    describe('OAuth Tool Functionality', function () {
-        it('should create OAuth tool instance', function () {
+    });    suite('OAuth Tool Functionality', function () {
+        test('should create OAuth tool instance', function () {
             assert.ok(oauthTool instanceof RedshiftJDBCOAuthTool);
         });
 
-        it('should validate required parameters for query execution', function () {
+        test('should validate required parameters for query execution', function () {
             const invalidOptions = {
                 host: '',
                 port: 5439,

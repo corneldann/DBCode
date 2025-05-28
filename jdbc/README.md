@@ -7,7 +7,7 @@ This directory contains the Java JDBC solution for Redshift SSO authentication u
 ```
 jdbc/
 ├── lib/                    # JDBC driver JAR files
-│   ├── redshift-jdbc42-2.1.0.33.jar  # Main Redshift JDBC driver
+│   ├── redshift-jdbc42-2.1.0.25.jar  # Main Redshift JDBC driver
 │   └── LICENSE-redshift-jdbc.txt      # Redshift JDBC driver license
 ├── java/                   # Java helper classes
 │   ├── RedshiftSSO.java    # Main SSO helper class
@@ -22,7 +22,7 @@ jdbc/
 Download the Amazon Redshift JDBC driver from:
 https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-download.html
 
-Place the JAR file in the `lib/` directory as `redshift-jdbc42-2.1.0.33.jar`
+Place the JAR file in the `lib/` directory as `redshift-jdbc42-2.1.0.25.jar`
 
 ## Java Dependencies
 
@@ -34,7 +34,7 @@ The Java helper class requires:
 ## Usage
 
 1. Run `node install-jdbc.js` to automatically download the JDBC driver
-2. Compile the Java class: `javac -cp lib/redshift-jdbc42-2.1.0.33.jar java/RedshiftSSO.java -d java/lib/`
+2. Compile the Java class: `javac -cp lib/redshift-jdbc42-2.1.0.25.jar java/RedshiftSSO.java -d java/lib/`
 3. Use from Node.js via the `RedshiftJDBCHelper` class in `../src/redshift-jdbc-helper.ts`
 
 ## Authentication Flow

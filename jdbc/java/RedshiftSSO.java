@@ -88,10 +88,11 @@ public class RedshiftSSO {
             
             System.out.println("\n  ],");
             System.out.println("  \"rows\": [");
-            
-            // Output rows
+              // Output rows
+            int actualRowCount = 0;
             boolean firstRow = true;
             while (rs.next()) {
+                actualRowCount++;
                 if (!firstRow) System.out.print(",");
                 firstRow = false;
                 
@@ -109,7 +110,7 @@ public class RedshiftSSO {
             }
             
             System.out.println("  ],");
-            System.out.println("  \"rowCount\": " + getRowCount(rs));
+            System.out.println("  \"rowCount\": " + actualRowCount);
             System.out.println("}");
             
         } finally {

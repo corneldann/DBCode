@@ -76,9 +76,7 @@ class RedshiftJDBCSetup {
     // Create directories
     if (!fs.existsSync(this.libDir)) {
       fs.mkdirSync(this.libDir, { recursive: true });
-    }
-
-    const jdbcJar = path.join(this.libDir, 'redshift-jdbc42-2.1.0.33.jar');
+    }    const jdbcJar = path.join(this.libDir, 'redshift-jdbc42-2.1.0.25.jar');
     
     if (fs.existsSync(jdbcJar)) {
       console.log('  ✓ JDBC driver already exists');
@@ -86,7 +84,7 @@ class RedshiftJDBCSetup {
       console.log('  ⚠️  JDBC driver not found');
       console.log('\n  📝 Manual download required:');
       console.log('     1. Visit: https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-download.html');
-      console.log('     2. Download: redshift-jdbc42-2.1.0.33.jar');
+      console.log('     2. Download: redshift-jdbc42-2.1.0.25.jar');
       console.log('     3. Place in:', this.libDir);
       console.log('     4. Rerun this setup script');
       throw new Error('JDBC driver not found. Please download manually.');
@@ -100,10 +98,8 @@ class RedshiftJDBCSetup {
     
     if (!fs.existsSync(this.javaLibDir)) {
       fs.mkdirSync(this.javaLibDir, { recursive: true });
-    }
-
-    const javaFile = path.join(this.javaDir, 'RedshiftSSO.java');
-    const jdbcJar = path.join(this.libDir, 'redshift-jdbc42-2.1.0.33.jar');
+    }    const javaFile = path.join(this.javaDir, 'RedshiftSSO.java');
+    const jdbcJar = path.join(this.libDir, 'redshift-jdbc42-2.1.0.25.jar');
     
     const args = [
       '-cp', jdbcJar,

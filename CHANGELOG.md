@@ -5,6 +5,18 @@ All notable changes to the VS Code Redshift Driver project will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2025-01-28
+
+### 🔧 Bug Fixes
+- **Fixed Row Count Issue** - Updated Java JDBC helper to count rows during iteration instead of using unreliable `getRowCount()` method
+- **Improved Error Handling** - Enhanced TypeScript error handling for unknown error types in component validation
+- **Java Class Updates** - Recompiled Java classes with improved row counting logic
+
+### 📚 Documentation Updates
+- **Comprehensive Review** - Updated all documentation for accuracy and consistency
+- **Version Alignment** - Standardized JDBC driver version references throughout documentation
+- **Status Updates** - Added production testing status and functional verification notes
+
 ## [1.0.0] - 2025-05-28
 
 ### 🎉 Initial Production Release

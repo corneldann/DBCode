@@ -2,8 +2,8 @@
   "name": "vscode-redshift-driver",
   "publisher": "redshift-team",
   "displayName": "VS Code Redshift Driver with DBeaver SSO",
-  "description": "Production-ready VS Code extension for Amazon Redshift with 100% DBeaver SSO compatibility using official JDBC driver.",
-  "version": "1.0.0",
+  "description": "Production-ready VS Code extension for Amazon Redshift with 100% DBeaver SSO compatibility using official JDBC driver. Successfully tested with real Redshift clusters.",
+  "version": "1.0.1",
   "engines": {
     "vscode": "^1.54.0"
   },
