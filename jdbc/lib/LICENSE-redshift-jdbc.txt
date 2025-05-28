@@ -1,0 +1,7 @@
+Amazon Redshift JDBC Driver License
+
+This driver is subject to Amazon's license terms.
+Please review the license at:
+https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-download.html
+
+The driver must be downloaded directly from Amazon Web Services.

@@ -1,0 +1,24 @@
+,
+{
+    "identifier": {
+        "id": "undefined_publisher.custom-dbcode-redshift-driver"
+    },
+    "version": "0.0.1",
+    "location": {
+        "$mid": 1,
+        "fsPath": "c:\\Users\\ct300299\\.vscode\\extensions\\undefined_publisher.custom-dbcode-redshift-driver-0.0.1",
+        "_sep": 1,
+        "external": "file:///c%3A/Users/ct300299/.vscode/extensions/undefined_publisher.custom-dbcode-redshift-driver-0.0.1",
+        "path": "/c:/Users/ct300299/.vscode/extensions/undefined_publisher.custom-dbcode-redshift-driver-0.0.1",
+        "scheme": "file"
+    },
+    "relativeLocation": "undefined_publisher.custom-dbcode-redshift-driver-0.0.1",
+    "metadata": {
+        "isApplicationScoped": false,
+        "isMachineScoped": false,
+        "isBuiltin": false,
+        "installedTimestamp": 1748250811461,
+        "pinned": true,
+        "source": "vsix"
+    }
+}

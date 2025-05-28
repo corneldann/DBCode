@@ -1,0 +1,33 @@
+# Build outputs
+out
+dist
+node_modules
+.vscode-test/
+*.vsix
+
+# Environment and sensitive files
+.env
+.env.local
+.env.*.local
+
+# Test files (contain specific credentials and debugging)
+test-*.js
+debug-*.js
+diagnose-*.js
+manual-*.js
+verify-*.js
+azure-ad-*.js
+
+# Temporary and log files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE and editor files
+.vscode/settings.json
+.idea/
+
+# Status and progress files (development artifacts)
+*-STATUS.md
+PROGRESS.md
