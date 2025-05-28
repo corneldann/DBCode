@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+    
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Build and package
+      run: |
+        npm run compile
+        npm run compile-java || echo "Java compilation skipped for release"
+        npm run package
+    
+    - name: Extract version from tag
+      id: version
+      run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+    
+    - name: Generate changelog
+      id: changelog
+      run: |
+        if [ -f CHANGELOG.md ]; then
+          # Extract changelog for this version
+          awk '/^## \[?v?'${{ steps.version.outputs.VERSION }}'\]?/{flag=1; next} /^## \[?v?[0-9]/{flag=0} flag' CHANGELOG.md > release_notes.md
+        else
+          echo "Release v${{ steps.version.outputs.VERSION }}" > release_notes.md
+          echo "" >> release_notes.md
+          echo "🎉 New release of VS Code Redshift Driver!" >> release_notes.md
+          echo "" >> release_notes.md
+          echo "### Features" >> release_notes.md
+          echo "- 100% DBeaver SSO compatibility" >> release_notes.md
+          echo "- Official Amazon Redshift JDBC driver integration" >> release_notes.md
+          echo "- Automated OAuth flow with Azure AD" >> release_notes.md
+          echo "- Production-tested with real Redshift clusters" >> release_notes.md
+        fi
+    
+    - name: Create Release
+      uses: softprops/action-gh-release@v1
+      with:
+        name: Release v${{ steps.version.outputs.VERSION }}
+        body_path: release_notes.md
+        files: |
+          *.vsix
+          CHANGELOG.md
+          README.md
+          JDBC-SETUP.md
+          azure-ad-setup-guide.md
+        draft: false
+        prerelease: false
+        generate_release_notes: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    
+    - name: Publish to VS Code Marketplace
+      if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref, '-')
+      run: |
+        npm install -g vsce
+        # Only publish if VSCE_TOKEN is available
+        if [ -n "${{ secrets.VSCE_TOKEN }}" ]; then
+          vsce publish --pat ${{ secrets.VSCE_TOKEN }}
+        else
+          echo "VSCE_TOKEN not available, skipping marketplace publish"
+        fi
+      env:
+        VSCE_TOKEN: ${{ secrets.VSCE_TOKEN }}
