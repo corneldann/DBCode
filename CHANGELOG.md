@@ -66,7 +66,7 @@ This release represents a complete transformation from a DBCode driver extension
 - **Bundle Optimization**: ✅ Package size reduced from 12.22 MB to 8.27 MB (32% reduction)
 - **Final Validation**: ✅ All systems tested and verified production-ready
 
-## [1.0.1] - 2025-01-28
+## [1.0.1] - 2025-05-28
 
 ### 🔧 Bug Fixes
 - **Fixed Row Count Issue** - Updated Java JDBC helper to count rows during iteration instead of using unreliable `getRowCount()` method
