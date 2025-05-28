@@ -1,15 +1,16 @@
 {
-  "name": "vscode-redshift-driver",
+  "name": "vscode-redshift-copilot-tool",
   "publisher": "redshift-team",
-  "displayName": "VS Code Redshift Driver with DBeaver SSO",
-  "description": "Production-ready VS Code extension for Amazon Redshift with 100% DBeaver SSO compatibility using official JDBC driver. Successfully tested with real Redshift clusters.",
-  "version": "1.0.1",
+  "displayName": "Redshift Copilot Agent Tool",
+  "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and 100% DBeaver compatibility. Production-ready JDBC connectivity.",
+  "version": "1.0.2",
   "engines": {
     "vscode": "^1.54.0"
   },
   "categories": [
     "Other",
-    "Extension Packs"
+    "AI",
+    "Data Science"
   ],
   "keywords": [
     "redshift",
@@ -20,22 +21,24 @@
     "dbeaver",
     "azure-ad",
     "jdbc",
-    "sql"
+    "sql",
+    "copilot",
+    "agent",
+    "tool",
+    "ai"
   ],
   "activationEvents": [
-    "onStartupFinished",
-    "onCommand:custom-dbcode-redshift-driver.helloWorld",
-    "onCommand:custom-dbcode-redshift-driver.registerDriver"
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/vscode-redshift-driver.git"
+    "url": "https://github.com/corneldann/vscode-redshift-driver.git"
   },
   "bugs": {
-    "url": "https://github.com/your-username/vscode-redshift-driver/issues"
+    "url": "https://github.com/corneldann/vscode-redshift-driver/issues"
   },
-  "homepage": "https://github.com/your-username/vscode-redshift-driver#readme",
+  "homepage": "https://github.com/corneldann/vscode-redshift-driver#readme",
   "contributes": {
     "commands": [
       {
@@ -43,76 +46,10 @@
         "title": "Hello World"
       },
       {
-        "command": "custom-dbcode-redshift-driver.registerDriver",
-        "title": "Register Redshift Driver"
+        "command": "custom-dbcode-redshift-driver.testRedshift",
+        "title": "Test Redshift Connection"
       }
-    ],
-    "configuration": {
-      "type": "object",
-      "title": "Custom dbcode Redshift Driver",
-      "properties": {
-        "customDbcodeRedshiftDriver.host": {
-          "type": "string",
-          "default": "",
-          "description": "Amazon Redshift host name"
-        },
-        "customDbcodeRedshiftDriver.port": {
-          "type": "number",
-          "default": 5439,
-          "description": "Amazon Redshift port number"
-        },
-        "customDbcodeRedshiftDriver.database": {
-          "type": "string",
-          "default": "",
-          "description": "Amazon Redshift database name"
-        },
-        "customDbcodeRedshiftDriver.user": {
-          "type": "string",
-          "default": "",
-          "description": "Amazon Redshift user name"
-        },
-        "customDbcodeRedshiftDriver.oauthClientId": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth Client ID for Redshift"
-        },
-        "customDbcodeRedshiftDriver.oauthClientSecret": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth Client Secret for Redshift"
-        },
-        "customDbcodeRedshiftDriver.oauthAuthUrl": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth Authorization URL"
-        },
-        "customDbcodeRedshiftDriver.oauthTokenUrl": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth Token URL"
-        },
-        "customDbcodeRedshiftDriver.oauthScope": {
-          "type": "string",
-          "default": "openid",
-          "description": "OAuth Scope (optional)"
-        },
-        "customDbcodeRedshiftDriver.oauthTenantId": {
-          "type": "string",
-          "default": "",
-          "description": "Azure AD Tenant ID"
-        },
-        "customDbcodeRedshiftDriver.region": {
-          "type": "string",
-          "default": "us-east-1",
-          "description": "AWS Region"
-        },
-        "customDbcodeRedshiftDriver.clusterId": {
-          "type": "string",
-          "default": "",
-          "description": "Redshift Cluster ID"
-        }
-      }
-    }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

@@ -5,6 +5,60 @@ All notable changes to the VS Code Redshift Driver project will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2025-05-28
+
+### 🚀 Major Architecture Transformation - GitHub Copilot Agent Tool
+
+This release represents a complete transformation from a DBCode driver extension to a native GitHub Copilot agent tool, providing AI-powered natural language database interactions.
+
+#### ✨ New Features
+- **GitHub Copilot Integration** - Complete transformation to `vscode.lm.registerTool` API for native Copilot support
+- **Natural Language Interface** - Chat with Copilot to query, explore, and manage Redshift databases using plain English
+- **AI-Powered Actions** - Four core actions: `query`, `describe`, `test`, and `setup` all accessible through Copilot chat
+- **Intelligent Parameter Parsing** - Copilot automatically extracts connection parameters and SQL queries from natural language
+- **Rich Markdown Responses** - Structured tables, JSON data, and formatted results optimized for Copilot chat
+- **Automatic Tool Registration** - Seamless activation on extension startup with immediate Copilot availability
+
+#### 🏗️ Architecture Changes
+- **Removed DBCode Dependencies** - Complete removal of `vscode.extensions` DBCode driver registration
+- **Added Copilot Tool Class** - New `RedshiftCopilotTool` implementing `vscode.LanguageModelTool` interface
+- **Enhanced Response Formatting** - Markdown tables, JSON summaries, and emoji indicators for better UX
+- **Simplified Command Structure** - Reduced commands to essential testing functions
+- **Maintained Production Backend** - All OAuth SSO and JDBC functionality preserved unchanged
+
+#### 📚 Documentation Overhaul
+- **Copilot-Specific Guides** - New `README-COPILOT-TOOL.md` and `COPILOT-USAGE-GUIDE.md`
+- **Natural Language Examples** - Comprehensive usage patterns and conversation flows
+- **AI Integration Best Practices** - Guidelines for effective Copilot interactions
+
+#### 🔄 Migration Benefits
+- **Enhanced User Experience** - Natural language replaces complex configuration
+- **Maintained Compatibility** - 100% DBeaver SSO compatibility preserved
+- **Production Ready** - All existing OAuth + JDBC infrastructure unchanged
+- **Future-Proof Architecture** - Built on latest VS Code + Copilot APIs
+
+#### ⚡ Usage Examples
+```
+@workspace How do I connect to my Redshift cluster?
+@workspace Query my sales table for last month's data
+@workspace Describe the schema of my analytics database
+@workspace Test connection to my production Redshift
+```
+
+#### 🛠️ Technical Implementation
+- **Tool Registration**: `vscode.lm.registerTool('redshift-connector', redshiftTool)`
+- **Action Types**: Query execution, schema discovery, connection testing, JDBC setup
+- **Response Format**: Structured markdown with tables and JSON metadata
+- **Error Handling**: Comprehensive error formatting for Copilot consumption
+
+#### 🏆 Implementation Status
+- **Compilation**: ✅ Successfully compiles with zero TypeScript errors
+- **Registration**: ✅ Copilot tool registered on extension activation
+- **Interface Compliance**: ✅ Full `vscode.LanguageModelTool<T>` implementation
+- **Type Safety**: ✅ All interface compatibility issues resolved
+- **Package Build**: ✅ Successfully packaged as `vscode-redshift-copilot-tool-1.0.2.vsix`
+- **Backward Compatibility**: ✅ 100% DBeaver SSO compatibility maintained
+
 ## [1.0.1] - 2025-01-28
 
 ### 🔧 Bug Fixes

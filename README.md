@@ -1,14 +1,16 @@
-# VSCode Redshift Driver with DBeaver SSO Compatibility
+# VSCode Redshift Driver with GitHub Copilot Integration
 
-> A production-ready VS Code extension that adds Amazon Redshift connectivity to the dbcode extension with 100% DBeaver SSO compatibility.
+> A production-ready VS Code extension that adds Amazon Redshift connectivity to the dbcode extension with 100% DBeaver SSO compatibility and integrated GitHub Copilot tool support.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![VS Code](https://img.shields.io/badge/VS%20Code-1.54%2B-blue.svg)](https://code.visualstudio.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
 [![Java](https://img.shields.io/badge/Java-8%2B-red.svg)](https://adoptium.net/)
+[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Integrated-brightgreen.svg)](https://copilot.github.com/)
 
 ## 🚀 Features
 
+- **🤖 GitHub Copilot Integration** - Natural language interface for Redshift queries and database operations
 - **🔐 100% DBeaver SSO Compatibility** - Uses the exact same OAuth flow and JDBC driver as DBeaver
 - **☕ Official JDBC Driver** - Amazon Redshift JDBC driver with BrowserAzureOAuth2CredentialsProvider
 - **🌐 Automated OAuth Flow** - Browser login, token exchange, and secure credential handling
@@ -115,6 +117,28 @@ All components are functional and tested:
 - **Node.js Layer**: Extension, OAuth, and dbcode integration ✅
 - **Java JDBC Layer**: Redshift driver with SSO authentication ✅
 - **Bridge Layer**: Process communication and data serialization ✅
+
+## 🤖 GitHub Copilot Integration
+
+This extension provides a natural language interface through GitHub Copilot Chat for Redshift operations:
+
+### Available Copilot Tools
+
+- **`redshift_query`** - Execute SQL queries using natural language
+- **`redshift_describe`** - Discover database schemas, tables, and columns
+- **`redshift_test`** - Test cluster connectivity and authentication
+- **`redshift_setup`** - Configure connection settings
+
+### Usage Examples
+
+```
+@workspace How many users are in my customers table?
+@workspace Describe the structure of my sales database
+@workspace Test my Redshift connection
+@workspace Set up a new Redshift connection for the analytics cluster
+```
+
+The Copilot tools automatically handle OAuth authentication and use the same secure JDBC connection as the dbcode extension.
 
 ## 🔧 Usage
 

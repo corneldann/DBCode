@@ -1,0 +1,68 @@
+{
+  "name": "redshift-mcp-server",
+  "version": "1.0.1",
+  "description": "Model Context Protocol server for Amazon Redshift with OAuth authentication - GitHub Copilot Agent Tool",
+  "main": "dist/mcp-server.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/mcp-server.js",
+    "dev": "tsx mcp-server.ts",
+    "test": "node dist/test-mcp-tools.js",
+    "compile": "tsc -p ./",
+    "setup-jdbc": "node setup-jdbc.js",
+    "lint": "eslint src mcp-server.ts"
+  },
+  "bin": {
+    "redshift-mcp-server": "dist/mcp-server.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "redshift",
+    "aws",
+    "oauth",
+    "sso",
+    "azure-ad",
+    "jdbc",
+    "copilot",
+    "agent",
+    "tool",
+    "database"
+  ],
+  "author": "Redshift Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/corneldann/redshift-mcp-server.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "node-fetch": "^3.3.2",
+    "open": "^10.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "tsx": "^4.6.0",
+    "eslint": "^8.55.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist/**/*",
+    "src/**/*",
+    "jdbc/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "mcp": {
+    "server": {
+      "command": "node",
+      "args": ["dist/mcp-server.js"]
+    }
+  }
+}
