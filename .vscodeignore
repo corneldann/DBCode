@@ -1,6 +1,8 @@
 .vscode/**
 .vscode-test/**
 src/**
+out/**
+node_modules/**
 .gitignore
 .yarnrc
 vsc-extension-quickstart.md
@@ -10,3 +12,16 @@ vsc-extension-quickstart.md
 **/*.ts
 **/.vscode-test.*
 .env
+webpack.config.js
+test-*.js
+debug-*.js
+diagnose-*.js
+manual-*.js
+verify-*.js
+azure-ad-config-guide.js
+setup-github.ps1
+quick-github-commands.ps1
+*.md
+!README.md
+!CHANGELOG.md
+!LICENSE

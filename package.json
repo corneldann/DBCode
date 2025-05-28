@@ -30,7 +30,7 @@
   "activationEvents": [
     "onStartupFinished"
   ],
-  "main": "./out/extension.js",
+  "main": "./dist/extension.js",
   "repository": {
     "type": "git",
     "url": "https://github.com/corneldann/vscode-redshift-driver.git"
@@ -52,9 +52,12 @@
     ]
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "npm run package-bundle",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
+    "package-bundle": "webpack --mode production --devtool hidden-source-map",
+    "compile-bundle": "webpack",
+    "watch-bundle": "webpack --watch",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
     "test": "vscode-test",
@@ -74,7 +77,10 @@
     "@vscode/test-cli": "^0.0.10",
     "@vscode/test-electron": "^2.5.2",
     "eslint": "^9.25.1",
-    "typescript": "^5.8.3"
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.8.3",
+    "webpack": "^5.99.9",
+    "webpack-cli": "^6.0.1"
   },
   "dependencies": {
     "@aws-crypto/sha256-js": "^5.2.0",
