@@ -1,7 +1,7 @@
 import * as http from 'http';
+import * as https from 'https';
 import * as crypto from 'crypto';
 import { URL } from 'url';
-const fetch = require('node-fetch');
 import { RedshiftJDBCHelper, RedshiftJDBCOptions, RedshiftQueryResult } from './redshift-jdbc-helper';
 
 export interface RedshiftSSLOptions {
@@ -111,14 +111,15 @@ export class RedshiftJDBCOAuthTool {
       // NO PKCE parameters - DBeaver doesn't use them      console.log('OAuth URL (EXACT DBeaver format):', authUrl.toString());
       console.log('DBeaver scope format:', dbeaverScope);
       console.log('Redirect URI (with trailing slash):', redirectUri);
-      console.log('State:', state);
-      
-      // Create HTTP server to handle callback
+      console.log('State:', state);        // Create HTTP server to handle callback
       const server = http.createServer((req, res) => {
+        let responseSent = false;
+        
         if (req.method === 'POST' && req.url === redirectUrl.pathname) {
           let body = '';
           req.on('data', chunk => body += chunk);
           req.on('end', async () => {
+            
             try {
               const params = new URLSearchParams(body);
               const code = params.get('code');
@@ -133,18 +134,7 @@ export class RedshiftJDBCOAuthTool {
                 throw new Error('No authorization code received');
               }
               
-              // Send success response to browser
-              res.writeHead(200, { 'Content-Type': 'text/html' });
-              res.end(`
-                <html>
-                  <body>
-                    <h1>Authentication Successful</h1>
-                    <p>You can close this window and return to VS Code.</p>
-                    <script>window.close();</script>
-                  </body>
-                </html>
-              `);
-                server.close();              console.log('=== TOKEN EXCHANGE DEBUG (DBeaver style - NO PKCE) ===');
+              console.log('=== TOKEN EXCHANGE DEBUG (DBeaver style - NO PKCE) ===');
               console.log('Authorization code received:', code ? 'present' : 'missing');
               console.log('State verified:', returnedState === state);
               
@@ -167,52 +157,154 @@ export class RedshiftJDBCOAuthTool {
               console.log('  redirect_uri:', tokenParams.get('redirect_uri'));
               console.log('NO PKCE parameters (DBeaver style)');
               console.log('====================================');
-              
-              try {
-                const tokenResponse = await fetch(tokenUrl, {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'Accept': 'application/json'
-                  },
-                  body: tokenParams.toString()
+                try {                // Create a Promise-based HTTPS request to replace fetch
+                const tokenResponsePromise = new Promise<{status: number, data: any, text: string}>((resolve, reject) => {
+                  const postData = tokenParams.toString();
+                  const url = new URL(tokenUrl);
+                  
+                  const options = {
+                    hostname: url.hostname,
+                    port: url.port || 443,
+                    path: url.pathname,
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/x-www-form-urlencoded',
+                      'Accept': 'application/json',
+                      'Content-Length': Buffer.byteLength(postData)
+                    }
+                  };
+                  
+                  const req = https.request(options, (res) => {
+                    let responseData = '';
+                    res.on('data', (chunk) => {
+                      responseData += chunk;
+                    });
+                    
+                    res.on('end', () => {
+                      try {
+                        const jsonData = JSON.parse(responseData);
+                        resolve({
+                          status: res.statusCode || 0,
+                          data: jsonData,
+                          text: responseData
+                        });
+                      } catch (parseError) {
+                        resolve({
+                          status: res.statusCode || 0,
+                          data: null,
+                          text: responseData
+                        });
+                      }
+                    });
+                  });
+                  
+                  req.on('error', (error) => {
+                    reject(error);
+                  });
+                  
+                  req.write(postData);
+                  req.end();
                 });
                 
+                const tokenResponse = await tokenResponsePromise;
+                
                 console.log('Token response status:', tokenResponse.status);
-                console.log('Token response headers:', Object.fromEntries(tokenResponse.headers.entries()));
-                  if (!tokenResponse.ok) {
-                  const errorText = await tokenResponse.text();
-                  console.error('DBeaver OAuth token exchange failed:', errorText);
-                  throw new Error(`DBeaver OAuth token exchange failed (${tokenResponse.status}): ${errorText}`);
+                console.log('Token response data:', tokenResponse.text);
+                
+                if (tokenResponse.status !== 200) {
+                  console.error('DBeaver OAuth token exchange failed:', tokenResponse.text);
+                  
+                  if (!responseSent) {
+                    res.writeHead(500, { 'Content-Type': 'text/html' });
+                    res.end(`
+                      <html>
+                        <body>
+                          <h1>Authentication Failed</h1>
+                          <p>Token exchange failed: ${tokenResponse.text}</p>
+                        </body>
+                      </html>
+                    `);
+                    responseSent = true;
+                  }
+                  
+                  server.close();
+                  reject(new Error(`DBeaver OAuth token exchange failed (${tokenResponse.status}): ${tokenResponse.text}`));
+                  return;
                 }
                 
-                const tokenData = await tokenResponse.json() as any;
                 console.log('Token exchange successful!');
-                resolve(tokenData.access_token);
+                
+                // Send success response
+                if (!responseSent) {
+                  res.writeHead(200, { 'Content-Type': 'text/html' });
+                  res.end(`
+                    <html>
+                      <body>
+                        <h1>Authentication Successful!</h1>
+                        <p>You can now close this browser window and return to VS Code.</p>
+                        <script>
+                          setTimeout(() => {
+                            window.close();
+                          }, 2000);
+                        </script>
+                      </body>
+                    </html>
+                  `);
+                  responseSent = true;
+                }
+                
+                server.close();
+                resolve(tokenResponse.data.access_token);
                 
               } catch (fetchError) {
                 console.error('Token exchange request failed:', fetchError);
-                throw fetchError;
+                
+                if (!responseSent) {
+                  res.writeHead(500, { 'Content-Type': 'text/html' });
+                  res.end(`
+                    <html>
+                      <body>
+                        <h1>Authentication Failed</h1>
+                        <p>Network error during token exchange: ${fetchError}</p>
+                      </body>
+                    </html>
+                  `);
+                  responseSent = true;
+                }
+                
+                server.close();
+                reject(fetchError);
               }
-              
-            } catch (error) {
-              res.writeHead(500, { 'Content-Type': 'text/html' });
-              res.end(`
-                <html>
-                  <body>
-                    <h1>Authentication Failed</h1>
-                    <p>Error: ${error}</p>
-                  </body>
-                </html>
-              `);
+                } catch (error) {
+              if (!responseSent) {
+                res.writeHead(500, { 'Content-Type': 'text/html' });
+                res.end(`
+                  <html>
+                    <body>
+                      <h1>Authentication Failed</h1>
+                      <p>Error: ${error}</p>
+                    </body>
+                  </html>
+                `);
+                responseSent = true;
+              }
               server.close();
               reject(error);
             }
-          });
-        } else {
-          res.writeHead(404);
-          res.end('Not found');
-        }      });      server.listen(port, () => {
+          });        } else {
+          if (!responseSent) {
+            res.writeHead(404, { 'Content-Type': 'text/html' });
+            res.end(`
+              <html>
+                <body>
+                  <h1>Not Found</h1>
+                  <p>Invalid callback URL</p>
+                </body>
+              </html>
+            `);
+            responseSent = true;
+          }
+        }});      server.listen(port, () => {
         console.log(`OAuth callback server listening on port ${port}`);
         console.log('Opening browser for authentication...');
           // Open browser in a separate async function

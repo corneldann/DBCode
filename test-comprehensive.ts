@@ -14,10 +14,9 @@ async function runComprehensiveTest() {
         console.log('\n1️⃣ Testing tool instantiation...');
         const tool = new RedshiftCopilotTool();
         console.log('✅ Tool instantiated successfully');
-        
-        // Test 2: Tool registration simulation
+          // Test 2: Tool registration simulation
         console.log('\n2️⃣ Testing tool registration...');
-        if (typeof vscode.lm !== 'undefined' && vscode.lm.registerTool) {
+        if (typeof vscode.lm !== 'undefined' && typeof vscode.lm.registerTool === 'function') {
             console.log('✅ VS Code Language Model API is available');
             console.log('✅ registerTool function exists');
         } else {
@@ -29,35 +28,37 @@ async function runComprehensiveTest() {
         const mockSetupOptions: vscode.LanguageModelToolInvocationOptions<any> = {
             input: {
                 action: 'setup'
-            }
+            },
+            toolInvocationToken: undefined
         };
         
         try {
             // This will test the setup path without requiring credentials
-            const mockToken = new vscode.CancellationToken();
+            const mockToken = { isCancellationRequested: false, onCancellationRequested: () => ({ dispose: () => {} }) } as vscode.CancellationToken;
             const result = await tool.invoke(mockSetupOptions, mockToken);
             console.log('✅ Setup action handled successfully');
             console.log('Result type:', typeof result);
         } catch (error) {
             // Expected for setup without JDBC environment
-            console.log('⚠️ Setup action failed as expected (no JDBC environment):', error.message);
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            console.log('⚠️ Setup action failed as expected (no JDBC environment):', errorMessage);
         }
         
         // Test 4: Interface compliance check
         console.log('\n4️⃣ Testing interface compliance...');
         const hasInvoke = typeof tool.invoke === 'function';
         console.log('✅ invoke method exists:', hasInvoke);
-        
-        // Test 5: Error handling
+          // Test 5: Error handling
         console.log('\n5️⃣ Testing error handling...');
         const mockBadOptions: vscode.LanguageModelToolInvocationOptions<any> = {
             input: {
                 action: 'invalid-action'
-            }
+            },
+            toolInvocationToken: undefined
         };
         
         try {
-            const mockToken = new vscode.CancellationToken();
+            const mockToken = { isCancellationRequested: false, onCancellationRequested: () => ({ dispose: () => {} }) } as vscode.CancellationToken;
             const result = await tool.invoke(mockBadOptions, mockToken);
             console.log('✅ Error handling works - returned result for invalid action');
         } catch (error) {

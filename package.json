@@ -40,6 +40,14 @@
   },
   "homepage": "https://github.com/corneldann/vscode-redshift-driver#readme",
   "contributes": {
+    "chatParticipants": [
+      {
+        "id": "redshift",
+        "name": "redshift",
+        "description": "Amazon Redshift database assistant with OAuth SSO authentication",
+        "isSticky": true
+      }
+    ],
     "commands": [
       {
         "command": "custom-dbcode-redshift-driver.helloWorld",

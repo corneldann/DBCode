@@ -106,8 +106,10 @@ This extension has been **successfully tested and verified** with real Amazon Re
 - **Error Handling**: ✅ Robust error handling and validation
 - **Cross-Platform**: ✅ Tested on Windows with PowerShell
 
-### 🔧 Recent Updates (v1.0.2 - May 28, 2025)
-- **🤖 GitHub Copilot Integration** - Complete transformation to native Copilot agent tool
+### 🔧 Recent Updates (v1.0.2 - May 29, 2025)
+- **🤖 GitHub Copilot Chat Participant** - @redshift participant for natural language database interactions
+- **✅ Production Ready** - Successfully tested end-to-end with real Redshift clusters
+- **🔧 OAuth Bug Fixes** - Fixed "r is not a function" token exchange error using native HTTPS
 - **⚡ Performance Optimization** - Webpack bundling reduces file count by 99% (3,280 → 45 files)
 - **📦 Package Optimization** - Size reduced by 32% (12.22 MB → 8.27 MB)
 - **🔧 Bug Fixes** - Fixed Java row counting issue for accurate result handling
@@ -119,11 +121,60 @@ All components are functional and tested:
 - **Java JDBC Layer**: Redshift driver with SSO authentication ✅
 - **Bridge Layer**: Process communication and data serialization ✅
 
-## 🤖 GitHub Copilot Integration
+## 🤖 GitHub Copilot Chat Integration
 
-This extension provides a natural language interface through GitHub Copilot Chat for Redshift operations:
+This extension provides a **@redshift** Chat Participant that appears in VS Code Copilot Chat, enabling natural language interactions with Amazon Redshift databases.
 
-### Available Copilot Tools
+### ✅ **STATUS: FULLY FUNCTIONAL** 
+The @redshift Chat Participant has been successfully tested and is working in production!
+
+### Chat Participant Commands
+
+Type `@redshift` in VS Code Copilot Chat to access these commands:
+
+#### **Setup & Connection**
+```
+@redshift help                    # Show available commands
+@redshift setup                   # Install JDBC components
+@redshift test host=... database=... tenant=... client=... region=...
+```
+
+#### **Database Operations**
+```
+@redshift query host=... database=... tenant=... client=... region=...
+SELECT current_user, current_database();
+
+@redshift describe schema=public host=... database=... tenant=... client=... region=...
+```
+
+### Example Usage
+
+**Test Connection:**
+```
+@redshift test host=your-cluster.amazonaws.com database=dev tenant=your-tenant-id client=your-client-id region=us-east-1
+```
+
+**Execute Query:**
+```
+@redshift query host=your-cluster.amazonaws.com database=dev tenant=your-tenant-id client=your-client-id region=us-east-1
+
+SELECT current_user, current_database();
+```
+
+**Results:**
+```
+✅ Query Executed Successfully
+Query: SELECT current_user, current_database()
+Rows: 1
+
+| current_user | current_database |
+| --- | --- |
+| aad:your-email@domain.com | dev |
+```
+
+### Legacy Copilot Tools (Still Available)
+
+For programmatic access, the extension also provides Language Model Tools:
 
 - **`redshift_query`** - Execute SQL queries using natural language
 - **`redshift_describe`** - Discover database schemas, tables, and columns
@@ -132,6 +183,15 @@ This extension provides a natural language interface through GitHub Copilot Chat
 
 ### Usage Examples
 
+**Natural Language Queries with @redshift:**
+```
+@redshift help
+@redshift query SELECT * FROM users LIMIT 10;
+@redshift describe schema=public  
+@redshift test connection
+```
+
+**Legacy Language Model Access:**
 ```
 @workspace How many users are in my customers table?
 @workspace Describe the structure of my sales database
@@ -139,7 +199,7 @@ This extension provides a natural language interface through GitHub Copilot Chat
 @workspace Set up a new Redshift connection for the analytics cluster
 ```
 
-The Copilot tools automatically handle OAuth authentication and use the same secure JDBC connection as the dbcode extension.
+The Chat Participant automatically handles OAuth authentication and uses the same secure JDBC connection as the dbcode extension.
 
 ## 🔧 Usage
 
