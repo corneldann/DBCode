@@ -8,12 +8,112 @@
 import * as vscode from 'vscode';
 import { RedshiftJDBCOAuthTool, RedshiftSSLOptions } from './redshift-jdbc-oauth-tool';
 
+// Interface for storing connection session state
+interface ConnectionSession {
+    host?: string;
+    database?: string;
+    tenantId?: string;
+    clientId?: string;
+    region?: string;
+    clusterId?: string;
+    isConnected?: boolean;
+    lastConnectionTime?: Date;
+}
+
 // Chat participant for Redshift database interactions
 export class RedshiftChatParticipant {
     private redshiftTool: RedshiftJDBCOAuthTool;
-
+    private connectionSession: ConnectionSession = {};
+    
     constructor() {
         this.redshiftTool = new RedshiftJDBCOAuthTool();
+    }
+
+    /**
+     * Save connection parameters to session state
+     */
+    private saveConnectionSession(params: any): void {
+        if (params.host) {
+            this.connectionSession.host = params.host;
+        }
+        if (params.database) {
+            this.connectionSession.database = params.database;
+        }
+        if (params.tenantId) {
+            this.connectionSession.tenantId = params.tenantId;
+        }
+        if (params.clientId) {
+            this.connectionSession.clientId = params.clientId;
+        }
+        if (params.region) {
+            this.connectionSession.region = params.region;
+        }
+        
+        this.connectionSession.lastConnectionTime = new Date();
+        console.log('💾 Saved connection session:', this.connectionSession);
+    }
+
+    /**
+     * Get current connection parameters, merging session state with provided params
+     */
+    private getConnectionParams(params: any): any {
+        return {
+            host: params.host || this.connectionSession.host,
+            database: params.database || this.connectionSession.database,
+            tenantId: params.tenantId || this.connectionSession.tenantId,
+            clientId: params.clientId || this.connectionSession.clientId,
+            region: params.region || this.connectionSession.region,
+        };
+    }
+
+    /**
+     * Check if we have complete connection parameters
+     */
+    private hasCompleteConnection(params?: any): boolean {
+        const connParams = params ? this.getConnectionParams(params) : this.connectionSession;
+        return !!(connParams.host && connParams.database && connParams.tenantId && 
+                 connParams.clientId && connParams.region);
+    }
+
+    /**
+     * Get friendly connection status message
+     */
+    private getConnectionStatus(): string {
+        if (this.hasCompleteConnection()) {
+            const session = this.connectionSession;
+            return `✅ **Connection Remembered**
+- **Host**: ${session.host}
+- **Database**: ${session.database}  
+- **Region**: ${session.region}
+- **Last Connected**: ${session.lastConnectionTime?.toLocaleString() || 'Never'}
+
+You can now run queries without specifying connection parameters!`;
+        }
+        return `❌ **No Connection Saved**
+
+Please provide connection parameters with your first command.`;
+    }
+
+    /**
+     * Clear saved connection session
+     */
+    private async clearConnectionSession(stream: vscode.ChatResponseStream): Promise<void> {
+        const hadConnection = this.hasCompleteConnection();
+        this.connectionSession = {};
+        
+        if (hadConnection) {
+            stream.markdown(`🗑️ **Connection Session Cleared**
+
+All saved connection parameters have been removed. You'll need to provide connection details with your next command.
+
+Use \`@redshift test\` to establish a new connection.`);
+        } else {
+            stream.markdown(`ℹ️ **No Connection Session Found**
+
+There were no saved connection parameters to clear.
+
+Use \`@redshift test\` to establish a connection.`);
+        }
     }
 
     /**
@@ -39,6 +139,10 @@ export class RedshiftChatParticipant {
                 
                 case 'setup':
                     await this.setupJDBC(stream);
+                    break;
+                
+                case 'clear':
+                    await this.clearConnectionSession(stream);
                     break;
                 
                 case 'connect':
@@ -77,6 +181,10 @@ export class RedshiftChatParticipant {
         
         if (lowerPrompt.includes('setup') || lowerPrompt.includes('install')) {
             return { action: 'setup' };
+        }
+        
+        if (lowerPrompt.includes('clear') || lowerPrompt.includes('reset') || lowerPrompt.includes('forget')) {
+            return { action: 'clear' };
         }
         
         if (lowerPrompt.includes('connect') || lowerPrompt.includes('test')) {
@@ -130,21 +238,55 @@ export class RedshiftChatParticipant {
         
         for (const pattern of patterns) {
             const match = prompt.match(pattern);
-            if (match) return match[1];
+            if (match) {
+                return match[1];
+            }
         }
         
         return undefined;
     }
 
     /**
-     * Extract SQL from prompt
+     * Extract SQL from prompt with enhanced pattern matching
      */
     private extractSQL(prompt: string): string | undefined {
-        const sqlMatch = prompt.match(/```sql\s*([\s\S]*?)\s*```/i) ||
-                        prompt.match(/```\s*(SELECT[\s\S]*?)\s*```/i) ||
-                        prompt.match(/(SELECT[\s\S]+?)(?=\s*$|\s*--|\s*;)/i);
+        // Try various SQL extraction patterns in order of specificity
+        const patterns = [
+            /```sql\s*([\s\S]*?)\s*```/i,                    // SQL code blocks
+            /```\s*((?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH)[\s\S]*?)\s*```/i, // General SQL code blocks
+            /((?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH)[\s\S]+?)(?=\s*$|\s*--|\s*;|\n\s*\n)/i, // Unquoted SQL
+            /SQL:\s*((?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH)[\s\S]+?)(?=\s*$|\s*--|\s*;|\n\s*\n)/i, // SQL: prefix
+            /query:\s*((?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH)[\s\S]+?)(?=\s*$|\s*--|\s*;|\n\s*\n)/i, // query: prefix
+        ];
         
-        return sqlMatch ? sqlMatch[1].trim() : undefined;
+        for (const pattern of patterns) {
+            const match = prompt.match(pattern);
+            if (match && match[1]) {
+                const sql = match[1].trim();
+                // Validate it looks like SQL (has keywords and proper structure)
+                if (this.isValidSQL(sql)) {
+                    return sql;
+                }
+            }
+        }
+        
+        // If no patterns match, check if the entire prompt looks like SQL
+        const trimmedPrompt = prompt.trim();
+        if (this.isValidSQL(trimmedPrompt)) {
+            return trimmedPrompt;
+        }
+        
+        return undefined;
+    }
+
+    /**
+     * Basic SQL validation to avoid false positives
+     */
+    private isValidSQL(text: string): boolean {
+        const sqlKeywords = /\b(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|FROM|WHERE|JOIN|GROUP|ORDER|HAVING)\b/i;
+        const hasKeyword = sqlKeywords.test(text);
+        const hasStructure = text.length > 5 && !text.startsWith('@redshift');
+        return hasKeyword && hasStructure;
     }
 
     /**
@@ -155,11 +297,16 @@ export class RedshiftChatParticipant {
 
 I can help you connect to and query Amazon Redshift databases with OAuth SSO authentication.
 
+## 📊 Connection Status
+
+${this.getConnectionStatus()}
+
 ## 🔧 Available Commands
 
 ### Setup & Connection
 - \`@redshift setup\` - Install and configure JDBC components
 - \`@redshift test host=your-host database=dev tenant=xxx client=xxx region=us-east-1\` - Test connection
+- \`@redshift clear\` - Clear saved connection parameters
 
 ### Database Operations  
 - \`@redshift query\` - Execute SQL queries
@@ -173,7 +320,14 @@ I can help you connect to and query Amazon Redshift databases with OAuth SSO aut
 @redshift test host=redshift-cluster.amazonaws.com database=dev tenant=your-tenant-id client=your-client-id region=us-east-1
 \`\`\`
 
-**Execute Query:**
+**Execute Query (with saved connection):**
+\`\`\`
+@redshift query
+
+SELECT * FROM users LIMIT 10;
+\`\`\`
+
+**Execute Query (with explicit connection):**
 \`\`\`
 @redshift query host=redshift-cluster.amazonaws.com database=dev tenant=your-tenant-id client=your-client-id region=us-east-1
 
@@ -182,7 +336,7 @@ SELECT * FROM users LIMIT 10;
 
 **Describe Schema:**
 \`\`\`
-@redshift describe schema=public host=redshift-cluster.amazonaws.com database=dev tenant=your-tenant-id client=your-client-id region=us-east-1
+@redshift describe schema=public
 \`\`\`
 
 ## 🔐 OAuth Configuration
@@ -230,7 +384,11 @@ Please check your Java installation and try again.`);
      * Test database connection
      */
     private async testConnection(command: any, stream: vscode.ChatResponseStream): Promise<void> {
-        if (!command.host || !command.database || !command.tenantId || !command.clientId || !command.region) {
+        // Merge provided parameters with saved session
+        const connectionParams = this.getConnectionParams(command);
+        
+        if (!connectionParams.host || !connectionParams.database || !connectionParams.tenantId || 
+            !connectionParams.clientId || !connectionParams.region) {
             stream.markdown(`❌ **Missing Connection Parameters**
 
 Please provide all required parameters:
@@ -243,7 +401,9 @@ Please provide all required parameters:
 - \`database\` - Database name
 - \`tenant\` - Azure AD tenant ID
 - \`client\` - Azure AD client ID  
-- \`region\` - AWS region`);
+- \`region\` - AWS region
+
+${this.hasCompleteConnection() ? '**Note:** You have a saved connection, but some parameters are missing for this test.' : ''}`);
             return;
         }
 
@@ -251,37 +411,43 @@ Please provide all required parameters:
 
         try {
             const options = {
-                host: command.host,
+                host: connectionParams.host,
                 port: 5439,
-                database: command.database,
-                tenantId: command.tenantId,
-                clientId: command.clientId,
-                scope: `openid api://${command.clientId}/jdbc_login`,
+                database: connectionParams.database,
+                tenantId: connectionParams.tenantId,
+                clientId: connectionParams.clientId,
+                scope: `openid api://${connectionParams.clientId}/jdbc_login`,
                 redirectUri: 'http://localhost:7890/redshift/',
-                region: command.region,
+                region: connectionParams.region,
                 clusterId: '',
             };
 
             const isConnected = await this.redshiftTool.testConnection(options);
 
             if (isConnected) {
+                // Save the successful connection parameters
+                this.saveConnectionSession(connectionParams);
+                this.connectionSession.isConnected = true;
+                
                 stream.markdown(`✅ **Connection Successful!**
 
 🔗 **Connected to:**
-- **Host:** ${command.host}:5439
-- **Database:** ${command.database}
-- **Region:** ${command.region}
+- **Host:** ${connectionParams.host}:5439
+- **Database:** ${connectionParams.database}
+- **Region:** ${connectionParams.region}
 - **Auth:** Azure AD OAuth
 
 🚀 **Ready to execute queries!**
+
+💾 **Connection parameters saved** - You can now run queries without specifying connection details!
 
 Try: \`@redshift query SELECT current_user, current_database();\``);
             } else {
                 stream.markdown(`❌ **Connection Failed**
 
 Please verify:
-- Network connectivity to ${command.host}
-- Azure AD credentials (tenant: ${command.tenantId})
+- Network connectivity to ${connectionParams.host}
+- Azure AD credentials (tenant: ${connectionParams.tenantId})
 - Database permissions
 - Firewall/security group settings`);
             }
@@ -299,21 +465,65 @@ Please check your parameters and try again.`);
      */
     private async executeQuery(command: any, stream: vscode.ChatResponseStream): Promise<void> {
         if (!command.sql) {
-            stream.markdown(`❌ **No SQL Query Provided**
+            const helpMessage = this.hasCompleteConnection() ? 
+`**With saved connection:**
+\`\`\`
+@redshift query
 
-Please include your SQL query:
+SELECT * FROM your_table LIMIT 10;
+\`\`\`` :
+`**Provide connection parameters:**
 \`\`\`
 @redshift query host=... database=... tenant=... client=... region=...
 
 SELECT * FROM your_table LIMIT 10;
-\`\`\``);
+\`\`\``;
+
+            stream.markdown(`❌ **No SQL Query Provided**
+
+Please include your SQL query:
+
+${helpMessage}`);
             return;
         }
 
-        if (!command.host || !command.database || !command.tenantId || !command.clientId || !command.region) {
+        // Merge provided parameters with saved session
+        const connectionParams = this.getConnectionParams(command);
+        
+        if (!this.hasCompleteConnection(command)) {
+            const missingParams = [];
+            if (!connectionParams.host) {
+                missingParams.push('host');
+            }
+            if (!connectionParams.database) {
+                missingParams.push('database');
+            }
+            if (!connectionParams.tenantId) {
+                missingParams.push('tenant');
+            }
+            if (!connectionParams.clientId) {
+                missingParams.push('client');
+            }
+            if (!connectionParams.region) {
+                missingParams.push('region');
+            }
+            
+            const missingMessage = this.hasCompleteConnection() ? 
+`Some required parameters are missing. Please provide them or use \`@redshift clear\` to reset and test a new connection.` :
+`Please provide connection details or test a connection first with \`@redshift test\`.`;
+            
             stream.markdown(`❌ **Missing Connection Parameters**
 
-Please provide connection details along with your query.`);
+Missing: ${missingParams.join(', ')}
+
+${missingMessage}
+
+**Required parameters:**
+\`\`\`
+@redshift query host=your-host database=your-db tenant=your-tenant client=your-client region=your-region
+
+${command.sql}
+\`\`\``);
             return;
         }
 
@@ -321,24 +531,25 @@ Please provide connection details along with your query.`);
 
         try {
             const options: RedshiftSSLOptions = {
-                host: command.host,
+                ...connectionParams,
                 port: 5439,
-                database: command.database,
-                tenantId: command.tenantId,
-                clientId: command.clientId,
-                scope: `openid api://${command.clientId}/jdbc_login`,
+                scope: `openid api://${connectionParams.clientId}/jdbc_login`,
                 redirectUri: 'http://localhost:7890/redshift/',
-                region: command.region,
                 clusterId: '',
                 sql: command.sql,
             };
 
             const result = await this.redshiftTool.executeQuery(options);
 
+            // Update connection session to indicate successful use
+            this.connectionSession.isConnected = true;
+            this.connectionSession.lastConnectionTime = new Date();
+
             stream.markdown(`✅ **Query Executed Successfully**
 
 **Query:** \`${command.sql}\`
 **Rows:** ${result.rowCount}
+**Connection:** ${connectionParams.host}/${connectionParams.database}
 
 **Results:**`);
 
@@ -361,22 +572,98 @@ Please provide connection details along with your query.`);
             } else {
                 stream.markdown('*No rows returned*');
             }
-
         } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            
+            // Enhanced error analysis and user guidance
+            const guidance = this.analyzeErrorAndProvideGuidance(errorMessage);
+            
             stream.markdown(`❌ **Query Failed**
 
-${error instanceof Error ? error.message : String(error)}`);
+**Error:** ${errorMessage}
+
+**💡 Suggested Solutions:**
+${guidance}
+
+**🔧 Quick Fixes:**
+- Check your SQL syntax with a simple query: \`SELECT current_user, current_database();\`
+- Verify table/column names exist: \`@redshift describe schema=public\`
+- Test connection: \`@redshift test\`
+- Get help: \`@redshift help\`
+
+**📚 Common Issues:**
+- **Missing semicolon** - Try adding \`;\" at the end
+- **Case sensitivity** - Use lowercase for table/column names  
+- **Permissions** - Ensure you have SELECT access to the table
+- **Schema** - Try specifying schema: \`schema.table_name\``);
         }
+    }
+
+    /**
+     * Analyze error messages and provide contextual guidance
+     */
+    private analyzeErrorAndProvideGuidance(errorMessage: string): string {
+        const lowercaseError = errorMessage.toLowerCase();
+        
+        if (lowercaseError.includes('relation') && lowercaseError.includes('does not exist')) {
+            return `• **Table/view not found** - Check if the table exists: \`@redshift describe\`
+• Try with schema prefix: \`schema_name.table_name\`
+• Verify you're connected to the correct database`;
+        }
+        
+        if (lowercaseError.includes('column') && lowercaseError.includes('does not exist')) {
+            return `• **Column not found** - List columns: \`@redshift describe table=your_table\`
+• Check column name spelling and case
+• Verify the column exists in this table`;
+        }
+        
+        if (lowercaseError.includes('permission') || lowercaseError.includes('access')) {
+            return `• **Permission denied** - Contact your database administrator
+• Verify your user has SELECT permissions
+• Check if you're in the correct database/schema`;
+        }
+        
+        if (lowercaseError.includes('syntax') || lowercaseError.includes('parse')) {
+            return `• **SQL syntax error** - Check SQL keywords and punctuation
+• Try a simpler query first: \`SELECT 1;\`
+• Validate parentheses and quotes are balanced`;
+        }
+        
+        if (lowercaseError.includes('timeout') || lowercaseError.includes('connection')) {
+            return `• **Connection issue** - Test connection: \`@redshift test\`
+• Check network connectivity to Redshift cluster
+• Verify cluster is running and accessible`;
+        }
+        
+        if (lowercaseError.includes('authentication') || lowercaseError.includes('oauth')) {
+            return `• **Authentication failed** - Refresh OAuth token
+• Check Azure AD tenant and client IDs
+• Verify OAuth app permissions in Azure portal`;
+        }
+        
+        return `• Review the error message above for specific details
+• Try breaking down complex queries into simpler parts
+• Check Redshift documentation for SQL syntax`;
     }
 
     /**
      * Describe database schema
      */
     private async describeSchema(command: any, stream: vscode.ChatResponseStream): Promise<void> {
-        if (!command.host || !command.database || !command.tenantId || !command.clientId || !command.region) {
+        // Merge provided parameters with saved session
+        const connectionParams = this.getConnectionParams(command);
+        
+        if (!this.hasCompleteConnection(command)) {
             stream.markdown(`❌ **Missing Connection Parameters**
 
-Please provide connection details for schema inspection.`);
+${this.hasCompleteConnection() ? 
+`Some connection parameters are missing. Please provide them or use \`@redshift clear\` to reset and test a new connection.` :
+`Please provide connection details or test a connection first with \`@redshift test\`.`}
+
+**Required:**
+\`\`\`
+@redshift describe schema=public host=your-host database=your-db tenant=your-tenant client=your-client region=your-region
+\`\`\``);
             return;
         }
 
@@ -401,25 +688,26 @@ Please provide connection details for schema inspection.`);
             `;
 
             const options: RedshiftSSLOptions = {
-                host: command.host,
+                ...connectionParams,
                 port: 5439,
-                database: command.database,
-                tenantId: command.tenantId,
-                clientId: command.clientId,
-                scope: `openid api://${command.clientId}/jdbc_login`,
+                scope: `openid api://${connectionParams.clientId}/jdbc_login`,
                 redirectUri: 'http://localhost:7890/redshift/',
-                region: command.region,
                 clusterId: '',
                 sql: sql,
             };
 
             const result = await this.redshiftTool.executeQuery(options);
 
+            // Update connection session to indicate successful use
+            this.connectionSession.isConnected = true;
+            this.connectionSession.lastConnectionTime = new Date();
+
             stream.markdown(`📋 **Schema Information**
 
-**Database:** ${command.database}
+**Database:** ${connectionParams.database}
 **Schema:** ${command.schema || 'public'}
 ${command.table ? `**Table:** ${command.table}` : ''}
+**Connection:** ${connectionParams.host}
 
 **Found ${result.rowCount} columns:**
 
@@ -433,9 +721,16 @@ ${command.table ? `**Table:** ${command.table}` : ''}
         } catch (error) {
             stream.markdown(`❌ **Schema Query Failed**
 
-${error instanceof Error ? error.message : String(error)}`);
+${error instanceof Error ? error.message : String(error)}
+
+**Troubleshooting:**
+- Verify schema name exists
+- Check database permissions
+- Test connection with \`@redshift test\``);
         }
-    }    /**
+    }
+
+    /**
      * Handle general requests using Language Model
      */
     private async handleGeneralRequest(
@@ -485,15 +780,51 @@ What would you like to do with Redshift?`);
  */
 export function registerRedshiftChatParticipant(context: vscode.ExtensionContext): void {
     const participant = new RedshiftChatParticipant();
-    
-    // Create the chat participant
+      // Create the chat participant
     const chatParticipant = vscode.chat.createChatParticipant('redshift', participant.handleChatRequest.bind(participant));
     
     // Set icon and description
-    chatParticipant.iconPath = vscode.Uri.file(context.asAbsolutePath('icon.png')); // Add icon if you have one
+    chatParticipant.iconPath = vscode.Uri.file(context.asAbsolutePath('icon.svg'));
     chatParticipant.followupProvider = {
         provideFollowups(result: vscode.ChatResult, context: vscode.ChatContext, token: vscode.CancellationToken) {
-            return [
+            // Helper function to extract SQL queries from Copilot messages
+            function extractSQLQuery(message: string): string {
+                // Look for SQL after a code block marker, SELECT statement, or "query:" text
+                const queryPatterns = [
+                    /SELECT\s+[\w\*]+\s+FROM\s+[\w\.]+/i,            // Basic SELECT FROM pattern
+                    /SELECT\s+[\w\*\.(),\s]+\s+FROM\s+[\w\.]+/i,      // More complex SELECT with functions
+                    /SELECT\s+[\w\*\.(),\s]+(\s+AS\s+[\w]+)?[,\s]*/i, // SELECT with aliases but no FROM
+                    /SELECT\s+current_[a-z_()]+/i,                    // Special functions like current_date
+                    /SELECT\s+version\(\)/i                           // Version function
+                ];
+                
+                for (const pattern of queryPatterns) {
+                    const match = message.match(pattern);
+                    if (match) {
+                        const sqlStart = message.indexOf(match[0]);
+                        // Extract from start of match until end of line or common ending
+                        let sqlEnd = message.indexOf('\n\n', sqlStart);
+                        if (sqlEnd === -1) {
+                            sqlEnd = message.indexOf(';', sqlStart);
+                        }
+                        if (sqlEnd === -1) {
+                            sqlEnd = message.length;
+                        }
+                        
+                        return message.substring(sqlStart, sqlEnd + 1).trim();
+                    }
+                }
+                return '';
+            }
+
+            // Enhanced followups for better Copilot integration
+            const lastMessageTurn = context.history.at(-1);
+            const lastMessageContent = lastMessageTurn && 'content' in lastMessageTurn 
+                ? String(lastMessageTurn.content) 
+                : '';
+            
+            // Base followup options always available
+            const followups = [
                 {
                     prompt: 'Show me how to setup JDBC',
                     label: '🔧 Setup JDBC',
@@ -510,6 +841,34 @@ export function registerRedshiftChatParticipant(context: vscode.ExtensionContext
                     command: 'describe'
                 }
             ];
+            
+            // Add query execution options when Copilot suggests SQL
+            if (lastMessageContent && 
+                lastMessageContent.includes('SELECT') && 
+                (lastMessageContent.includes('FROM') || 
+                 lastMessageContent.includes('current_') || 
+                 lastMessageContent.includes('version()'))) {
+                
+                // Extract just the SQL portion from the message for cleaner followups
+                let sqlQuery = lastMessageContent;
+                if (lastMessageContent.includes('```sql')) {
+                    const sqlMatch = lastMessageContent.match(/```sql\n([\s\S]*?)```/);
+                    sqlQuery = sqlMatch ? sqlMatch[1].trim() : extractSQLQuery(lastMessageContent);
+                } else {
+                    sqlQuery = extractSQLQuery(lastMessageContent);
+                }
+                
+                // Only add if we have a valid-looking SQL query
+                if (sqlQuery && sqlQuery.includes('SELECT')) {
+                    followups.unshift({
+                        prompt: `@redshift query\n\n${sqlQuery}`,
+                        label: '▶️ Run This SQL Query',
+                        command: 'query'
+                    });
+                }
+            }
+            
+            return followups;
         }
     };
 

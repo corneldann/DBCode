@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 import { Client } from 'pg';
 import { RedshiftJDBCOAuthTool } from './redshift-jdbc-oauth-tool';
 import { registerRedshiftChatParticipant } from './redshift-chat-participant';
+import { registerRedshiftLanguageModelTool } from './redshift-language-model-tool';
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
@@ -16,7 +17,8 @@ export async function activate(context: vscode.ExtensionContext) {
 	// Register the Redshift Chat Participant (appears with @redshift in Chat)
 	registerRedshiftChatParticipant(context);
 
-	// Note: Language Model Tool registration removed to avoid conflicts with Chat Participant
+	// Register the Redshift Language Model Tool (appears in "Select Tools" button)
+	registerRedshiftLanguageModelTool(context);
 
 	// Keep the hello world command for testing
 	const disposable = vscode.commands.registerCommand('custom-dbcode-redshift-driver.helloWorld', () => {

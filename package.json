@@ -2,10 +2,10 @@
   "name": "vscode-redshift-copilot-tool",
   "publisher": "redshift-team",
   "displayName": "Redshift Copilot Agent Tool",
-  "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and 100% DBeaver compatibility. Production-ready JDBC connectivity.",
-  "version": "1.0.2",
+  "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and intelligent session management. Production-ready JDBC connectivity with enhanced user experience.",
+  "version": "1.1.0",
   "engines": {
-    "vscode": "^1.54.0"
+    "vscode": "^1.95.0"
   },
   "categories": [
     "Other",
@@ -40,12 +40,105 @@
   },
   "homepage": "https://github.com/corneldann/vscode-redshift-driver#readme",
   "contributes": {
+    "copilotChat": {
+      "promptSuggestions": [
+        {
+          "prompt": "@redshift help",
+          "description": "Show Redshift Chat Assistant help"
+        },
+        {
+          "prompt": "@redshift test",
+          "description": "Test a Redshift connection"
+        },
+        {
+          "prompt": "@redshift query\n\nSELECT current_date AS today, current_user AS user, version() AS redshift_version;",
+          "description": "Run a basic Redshift status query"
+        },
+        {
+          "prompt": "@redshift describe schema=public",
+          "description": "Show tables in public schema"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Custom DBCode Redshift Driver",
+      "properties": {
+        "customDbcodeRedshiftDriver.host": {
+          "type": "string",
+          "default": "",
+          "description": "Redshift cluster endpoint hostname"
+        },
+        "customDbcodeRedshiftDriver.port": {
+          "type": "number",
+          "default": 5439,
+          "description": "Redshift cluster port number"
+        },
+        "customDbcodeRedshiftDriver.database": {
+          "type": "string",
+          "default": "",
+          "description": "Database name to connect to"
+        },
+        "customDbcodeRedshiftDriver.user": {
+          "type": "string",
+          "default": "",
+          "description": "Database username (for non-OAuth connections)"
+        },
+        "customDbcodeRedshiftDriver.oauthClientId": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth client ID for authentication"
+        },
+        "customDbcodeRedshiftDriver.oauthClientSecret": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth client secret for authentication"
+        },
+        "customDbcodeRedshiftDriver.oauthAuthUrl": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth authorization URL"
+        },
+        "customDbcodeRedshiftDriver.oauthTokenUrl": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth token URL"
+        },
+        "customDbcodeRedshiftDriver.oauthScope": {
+          "type": "string",
+          "default": "openid",
+          "description": "OAuth scope for authentication"
+        },
+        "customDbcodeRedshiftDriver.oauthTenantId": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth tenant ID (for Azure AD)"
+        },
+        "customDbcodeRedshiftDriver.region": {
+          "type": "string",
+          "default": "us-east-1",
+          "description": "AWS region where the Redshift cluster is located"
+        },
+        "customDbcodeRedshiftDriver.clusterId": {
+          "type": "string",
+          "default": "",
+          "description": "Redshift cluster identifier"
+        }
+      }
+    },
     "chatParticipants": [
       {
         "id": "redshift",
         "name": "redshift",
         "description": "Amazon Redshift database assistant with OAuth SSO authentication",
         "isSticky": true
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "redshift-database-tool",
+        "displayName": "Redshift Database Tool",
+        "modelDescription": "Execute SQL queries and manage Amazon Redshift databases with OAuth SSO authentication"
       }
     ],
     "commands": [

@@ -3,14 +3,20 @@
 > A production-ready VS Code extension that adds Amazon Redshift connectivity to the dbcode extension with 100% DBeaver SSO compatibility and integrated GitHub Copilot tool support.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![VS Code](https://img.shields.io/badge/VS%20Code-1.54%2B-blue.svg)](https://code.visualstudio.com/)
+[![VS Code](https://img.shields.io/badge/VS%20Code-1.95%2B-blue.svg)](https://code.visualstudio.com/)
+[![Version](https://img.shields.io/badge/Version-1.1.0-brightgreen.svg)](VERSION-1.1.0-RELEASED.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
 [![Java](https://img.shields.io/badge/Java-8%2B-red.svg)](https://adoptium.net/)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Integrated-brightgreen.svg)](https://copilot.github.com/)
+[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Enhanced-brightgreen.svg)](https://copilot.github.com/)
+
+> **🔧 Shell Compatibility Notice**: This project uses PowerShell on Windows. All command examples use PowerShell syntax with semicolons (`;`) for command chaining. See [POWERSHELL-SYNTAX-REFERENCE.md](POWERSHELL-SYNTAX-REFERENCE.md) for detailed syntax guidelines.
 
 ## 🚀 Features
 
-- **🤖 GitHub Copilot Integration** - Natural language interface for Redshift queries and database operations
+- **🤖 Enhanced GitHub Copilot Integration**:
+  - One-click SQL execution from Copilot suggestions
+  - Smart SQL detection in chat responses
+  - Built-in prompt suggestions for common operations
 - **🔐 100% DBeaver SSO Compatibility** - Uses the exact same OAuth flow and JDBC driver as DBeaver
 - **☕ Official JDBC Driver** - Amazon Redshift JDBC driver with BrowserAzureOAuth2CredentialsProvider
 - **🌐 Automated OAuth Flow** - Browser login, token exchange, and secure credential handling
@@ -96,7 +102,21 @@ Configure via VS Code settings (`File → Preferences → Settings`):
 
 ## 📊 Project Status
 
-### ✅ Production Ready
+### ✅ **DUAL COPILOT INTEGRATION COMPLETE** - v1.0.4
+
+**🎉 MISSION ACCOMPLISHED**: The extension now provides **TWO WAYS** to interact with Amazon Redshift through GitHub Copilot:
+
+#### 🗣️ **Method 1: Chat Participant**
+- Direct `@redshift` commands in Copilot Chat
+- Immediate command execution with session management
+- Perfect for users who know exact operations needed
+
+#### 🛠️ **Method 2: Language Model Tool**
+- Appears in "Select Tools" button in Copilot Chat
+- AI-powered tool selection for natural language requests
+- Ideal for exploratory queries and AI-guided database operations
+
+### ✅ **Production Ready Status**
 This extension has been **successfully tested and verified** with real Amazon Redshift clusters:
 
 - **OAuth Authentication**: ✅ Fully functional Azure AD integration
@@ -172,18 +192,40 @@ Rows: 1
 | aad:your-email@domain.com | dev |
 ```
 
-### Legacy Copilot Tools (Still Available)
+### 🤖 **Enhanced Copilot Integration - DUAL MODE** 
 
-For programmatic access, the extension also provides Language Model Tools:
+This extension provides **TWO WAYS** to interact with Amazon Redshift through GitHub Copilot:
 
-- **`redshift_query`** - Execute SQL queries using natural language
-- **`redshift_describe`** - Discover database schemas, tables, and columns
-- **`redshift_test`** - Test cluster connectivity and authentication
-- **`redshift_setup`** - Configure connection settings
+#### **Method 1: Chat Participant** - Direct Conversation
+Type `@redshift` in VS Code Copilot Chat for direct database operations:
+
+```
+@redshift setup                   # Install JDBC components
+@redshift test host=... database=... tenant=... client=... region=...
+@redshift query SELECT * FROM users LIMIT 10;
+@redshift describe schema=public table=users
+@redshift clear                   # Reset session
+```
+
+#### **Method 2: Language Model Tool** - AI-Powered Selection
+Click the **"Select Tools"** button in Copilot Chat to see available tools, including **redshift-database-tool**:
+
+- The AI can automatically choose when to use Redshift operations
+- Natural language requests like "show me the user data" will invoke the tool
+- Seamless integration with other language model tools
+
+### Language Model Tool Capabilities
+
+When you enable the `redshift-database-tool`, the AI can perform:
+
+- **`setup`** - Configure JDBC connection components
+- **`test`** - Validate cluster connectivity and authentication  
+- **`query`** - Execute SQL queries with natural language input
+- **`describe`** - Discover database schemas, tables, and columns
 
 ### Usage Examples
 
-**Natural Language Queries with @redshift:**
+**Direct Chat Participant:**
 ```
 @redshift help
 @redshift query SELECT * FROM users LIMIT 10;
@@ -191,15 +233,127 @@ For programmatic access, the extension also provides Language Model Tools:
 @redshift test connection
 ```
 
-**Legacy Language Model Access:**
+**AI-Powered Language Model Tool:**
 ```
 @workspace How many users are in my customers table?
-@workspace Describe the structure of my sales database
+@workspace Describe the structure of my sales database  
 @workspace Test my Redshift connection
 @workspace Set up a new Redshift connection for the analytics cluster
 ```
 
+### 🎯 **Session Management** (Both Methods)
+Both the Chat Participant and Language Model Tool share intelligent session management:
+- Test connection once, run unlimited queries
+- Connection parameters automatically remembered
+- No need to re-enter credentials for each operation
+- Use `@redshift clear` to reset session
+
 The Chat Participant automatically handles OAuth authentication and uses the same secure JDBC connection as the dbcode extension.
+
+## 🆕 Session Management (v1.0.2+)
+
+The @redshift Chat Participant now includes **intelligent session management** that remembers your connection details between queries, eliminating the need to repeatedly provide connection parameters.
+
+### ✨ Key Features
+
+- **🔗 Automatic Connection Saving**: Connection parameters are automatically saved after successful test
+- **🧠 Smart Parameter Merging**: Intelligently combines provided parameters with saved session state
+- **📊 Connection Status Display**: Shows current saved connection details in help command  
+- **🗑️ Session Reset**: Clear saved connection parameters when needed
+- **⚡ Enhanced User Experience**: Run queries without repeating connection details
+
+### 🔄 Enhanced Workflow
+
+**Old Workflow (Repetitive):**
+```
+@redshift query host=... database=... tenant=... client=... region=...
+SELECT * FROM table1;
+
+@redshift query host=... database=... tenant=... client=... region=...
+SELECT * FROM table2;
+```
+
+**New Workflow (Session-Aware):**
+```
+@redshift test host=... database=... tenant=... client=... region=...
+→ Connection saved automatically! 💾
+
+@redshift query
+SELECT * FROM table1;
+
+@redshift query  
+SELECT * FROM table2;
+→ Uses saved connection automatically! 🎯
+```
+
+### 📋 Enhanced Commands
+
+#### 🆕 @redshift clear
+Clear all saved connection parameters:
+```
+@redshift clear
+```
+
+#### 🔄 @redshift test (Enhanced)
+Test connection and save parameters automatically:
+```
+@redshift test host=my-cluster.amazonaws.com database=dev tenant=xxx client=xxx region=us-east-1
+```
+
+#### 🔄 @redshift query (Enhanced)  
+Execute queries with saved connection (no parameters needed after first test):
+```
+@redshift query
+SELECT * FROM users LIMIT 10;
+```
+
+Or override specific parameters:
+```
+@redshift query database=production
+SELECT count(*) FROM orders;
+```
+
+#### 🔄 @redshift help (Enhanced)
+Shows connection status and context-aware examples:
+```
+@redshift help
+```
+
+### 🎯 Example Usage
+
+1. **First Time Setup**:
+   ```
+   @redshift test host=my-cluster.redshift.amazonaws.com database=dev tenant=xxx-tenant-id client=xxx-client-id region=us-east-1
+   ```
+   ✅ Connection parameters saved automatically!
+
+2. **Subsequent Queries** (No parameters needed):
+   ```
+   @redshift query
+   SELECT current_user, current_database();
+   
+   @redshift query
+   SELECT * FROM information_schema.tables LIMIT 5;
+   
+   @redshift describe schema=public
+   ```
+
+3. **Override Specific Parameters**:
+   ```
+   @redshift query database=production
+   SELECT count(*) FROM sales;
+   ```
+
+4. **Check Connection Status**:
+   ```
+   @redshift help
+   ```
+   Shows: "✅ Connection Remembered: host=..., database=..., region=..."
+
+5. **Reset Session**:
+   ```
+   @redshift clear
+   ```
 
 ## 🔧 Usage
 
