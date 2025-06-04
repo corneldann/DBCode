@@ -162,6 +162,7 @@
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
     "test": "vscode-test",
+    "test-clean": "vscode-test --silent",
     "package": "vsce package",
     "setup-jdbc": "node setup-jdbc.js",
     "compile-java": "node -e \"const h = require('./out/redshift-jdbc-helper.js'); new h.RedshiftJDBCHelper().compileJavaClass().catch(console.error)\"",
