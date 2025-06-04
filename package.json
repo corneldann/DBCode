@@ -3,7 +3,7 @@
   "publisher": "redshift-team",
   "displayName": "Redshift Copilot Agent Tool",
   "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and intelligent session management. Production-ready JDBC connectivity with enhanced user experience.",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "engines": {
     "vscode": "^1.95.0"
   },
@@ -62,67 +62,17 @@
     },
     "configuration": {
       "type": "object",
-      "title": "Custom DBCode Redshift Driver",
+      "title": "Redshift Copilot Tool Configuration",
       "properties": {
-        "customDbcodeRedshiftDriver.host": {
-          "type": "string",
-          "default": "",
-          "description": "Redshift cluster endpoint hostname"
-        },
-        "customDbcodeRedshiftDriver.port": {
-          "type": "number",
-          "default": 5439,
-          "description": "Redshift cluster port number"
-        },
-        "customDbcodeRedshiftDriver.database": {
-          "type": "string",
-          "default": "",
-          "description": "Database name to connect to"
-        },
-        "customDbcodeRedshiftDriver.user": {
-          "type": "string",
-          "default": "",
-          "description": "Database username (for non-OAuth connections)"
-        },
-        "customDbcodeRedshiftDriver.oauthClientId": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth client ID for authentication"
-        },
-        "customDbcodeRedshiftDriver.oauthClientSecret": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth client secret for authentication"
-        },
-        "customDbcodeRedshiftDriver.oauthAuthUrl": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth authorization URL"
-        },
-        "customDbcodeRedshiftDriver.oauthTokenUrl": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth token URL"
-        },
-        "customDbcodeRedshiftDriver.oauthScope": {
-          "type": "string",
-          "default": "openid",
-          "description": "OAuth scope for authentication"
-        },
-        "customDbcodeRedshiftDriver.oauthTenantId": {
-          "type": "string",
-          "default": "",
-          "description": "OAuth tenant ID (for Azure AD)"
-        },
-        "customDbcodeRedshiftDriver.region": {
+        "redshiftCopilotTool.defaultRegion": {
           "type": "string",
           "default": "us-east-1",
-          "description": "AWS region where the Redshift cluster is located"
+          "description": "Default AWS region for Redshift connections"
         },
-        "customDbcodeRedshiftDriver.clusterId": {
-          "type": "string",
-          "default": "",
-          "description": "Redshift cluster identifier"
+        "redshiftCopilotTool.enableDebugLogging": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable detailed debug logging for troubleshooting"
         }
       }
     },
@@ -136,18 +86,18 @@
     ],
     "languageModelTools": [
       {
-        "name": "redshift-database-tool",
+        "name": "redshift-team-database-tool",
         "displayName": "Redshift Database Tool",
         "modelDescription": "Execute SQL queries and manage Amazon Redshift databases with OAuth SSO authentication"
       }
     ],
     "commands": [
       {
-        "command": "custom-dbcode-redshift-driver.helloWorld",
-        "title": "Hello World"
+        "command": "redshift-copilot-tool.helloWorld",
+        "title": "Hello World - Redshift Copilot Tool"
       },
       {
-        "command": "custom-dbcode-redshift-driver.testRedshift",
+        "command": "redshift-copilot-tool.testRedshift",
         "title": "Test Redshift Connection"
       }
     ]

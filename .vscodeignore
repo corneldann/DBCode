@@ -21,6 +21,16 @@ verify-*.js
 azure-ad-config-guide.js
 setup-github.ps1
 quick-github-commands.ps1
+
+# Exclude heavy JDBC libraries (users can download separately)
+jdbc/lib/**/*.jar
+
+# Exclude documentation and development files
+docs/**
+.github/**
+releases/**
+
+# Only include essential markdown files
 *.md
 !README.md
 !CHANGELOG.md
