@@ -1,0 +1,8 @@
+{
+    "chat.instructionsFilesLocations": [
+        ".instructions"
+    ],
+    "chat.promptFilesLocations": [
+        ".prompts"
+    ]
+}
