@@ -3,7 +3,7 @@
   "publisher": "redshift-team",
   "displayName": "Redshift Copilot Agent Tool",
   "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and intelligent session management. Production-ready JDBC connectivity with enhanced user experience.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "engines": {
     "vscode": "^1.95.0"
   },

@@ -167,9 +167,7 @@ Use \`@redshift test\` to establish a connection.`);
             const errorMessage = error instanceof Error ? error.message : String(error);
             stream.markdown(`❌ **Error:** ${errorMessage}`);
         }
-    }
-
-    /**
+    }    /**
      * Parse user command from chat input
      */
     private parseCommand(prompt: string): any {
@@ -188,7 +186,8 @@ Use \`@redshift test\` to establish a connection.`);
         }
         
         if (lowerPrompt.includes('connect') || lowerPrompt.includes('test')) {
-            return { 
+            // First try to extract parameters in the standard format (param=value)
+            const standardParams = { 
                 action: 'test',
                 host: this.extractParameter(prompt, 'host'),
                 database: this.extractParameter(prompt, 'database'),
@@ -196,6 +195,25 @@ Use \`@redshift test\` to establish a connection.`);
                 clientId: this.extractParameter(prompt, 'client'),
                 region: this.extractParameter(prompt, 'region'),
             };
+            
+            // Check if we have any connection parameters in standard format
+            const hasStandardParams = !!(standardParams.host || standardParams.database || 
+                                        standardParams.tenantId || standardParams.clientId ||
+                                        standardParams.region);
+            
+            // If no standard parameters were found, try natural language extraction
+            if (!hasStandardParams) {
+                const nlpParams = this.extractConnectionFromNaturalLanguage(prompt);
+                if (nlpParams) {
+                    return {
+                        action: 'test',
+                        ...nlpParams,
+                        nlpExtracted: true // Flag to indicate these were extracted from natural language
+                    };
+                }
+            }
+            
+            return standardParams;
         }
         
         if (lowerPrompt.includes('query') || lowerPrompt.includes('select') || lowerPrompt.includes('sql')) {
@@ -224,9 +242,7 @@ Use \`@redshift test\` to establish a connection.`);
         }
         
         return { action: 'general', prompt };
-    }
-
-    /**
+    }    /**
      * Extract parameter value from prompt
      */
     private extractParameter(prompt: string, param: string): string | undefined {
@@ -244,6 +260,138 @@ Use \`@redshift test\` to establish a connection.`);
         }
         
         return undefined;
+    }
+      /**
+     * Extract connection parameters from natural language text
+     */    private extractConnectionFromNaturalLanguage(text: string): any {
+        // Connection parameters to extract
+        const connectionParams: any = {};
+        
+        // Common patterns for host/endpoint extraction
+        const hostPatterns = [
+            // Standard cloud patterns
+            /(?:connect|connection|host|endpoint|server|cluster|address)\s+(?:is|to|at|of|:)?\s+['""]?([a-zA-Z0-9.-]+\.amazonaws\.com)['""]?/i,
+            /redshift\s+(?:host|endpoint|cluster|server|address)\s+(?:is|:)?\s+['""]?([a-zA-Z0-9.-]+\.amazonaws\.com)['""]?/i,
+            /(?:host|endpoint|server|cluster|address):\s+['""]?([a-zA-Z0-9.-]+\.amazonaws\.com)['""]?/i,
+            
+            // Specific Redshift domain patterns
+            /['""]?([a-zA-Z0-9.-]+\.redshift\.amazonaws\.com)['""]?/i,
+            /['""]?([a-zA-Z0-9.-]+\.cr[0-9a-z]+\.[a-z]+-[a-z]+-[0-9]+\.redshift(?:\.amazonaws)?\.com)['""]?/i,
+            /['""]?([a-zA-Z0-9.-]+-redshift-[a-zA-Z0-9.-]+\.amazonaws\.com)['""]?/i,
+            
+            // Generic AWS/Redshift host patterns
+            /host(?:\s+is|\s*[:=])?\s+['""]?([a-zA-Z0-9.-]+(?:\.amazonaws|\.redshift|\.cr[0-9a-z]+)[a-zA-Z0-9.-]*\.com)['""]?/i,
+            
+            // Windows-style hostname extraction (with potential UNC paths, backslashes, etc.)
+            /(?:host|server|endpoint|cluster)(?:\s+is|\s*[:=])?\s+['""]?([\w][\w\.-]+(?:\.redshift|\.amazonaws|\.cr[0-9a-z]+|\.com))['""]?/i,
+            
+            // IP address or FQDN patterns
+            /(?:host|server|endpoint|cluster)(?:\s+is|\s*[:=])?\s+['""]?((?:\d{1,3}\.){3}\d{1,3}|\w+(?:\.\w+)+)['""]?/i,
+        ];
+        
+        // Extract host
+        for (const pattern of hostPatterns) {
+            const match = text.match(pattern);
+            if (match && match[1]) {
+                connectionParams.host = match[1];
+                break;
+            }
+        }
+          // Extract database name
+        const dbPatterns = [
+            // Standard database name extraction
+            /(?:database|db)\s+(?:is|name|called|:)?\s+['""]?([a-zA-Z0-9_-]+)['""]?/i,
+            /(?:database|db):\s+['""]?([a-zA-Z0-9_-]+)['""]?/i,
+            
+            // Windows-style path extraction with database name
+            /(?:database|db)\s+(?:is|name|called|path|:)?\s+['""]?(?:[A-Z]:\\)?(?:[^\\/:*?"<>|\r\n]+\\)*([a-zA-Z0-9_-]+)['""]?/i,
+            
+            // Database name in Windows path-like format
+            /\b(?:database|db)(?:\s+name)?\s*[=:]\s*['""]?([^\\/:*?"<>|\r\n]+)['""]?/i,
+        ];
+        
+        for (const pattern of dbPatterns) {
+            const match = text.match(pattern);
+            if (match && match[1]) {
+                connectionParams.database = match[1];
+                break;
+            }
+        }
+          // Extract tenant ID
+        const tenantPatterns = [
+            // Standard tenant ID extraction
+            /(?:tenant|tenant id|azure tenant|azure ad tenant)\s+(?:is|id|:)?\s+['""]?([a-zA-Z0-9_-]+)['""]?/i,
+            /(?:tenant|tenant id|azure tenant|azure ad tenant):\s+['""]?([a-zA-Z0-9_-]+)['""]?/i,
+            /(?:tenant|tenant id|azure tenant|azure ad tenant):\s+['""]?([a-f0-9-]+)['""]?/i,
+            
+            // Windows-style format with backslashes escaped in IDs
+            /(?:tenant|tenant id|azure tenant|azure ad tenant)\s+(?:is|id|:)?\s+['""]?([a-zA-Z0-9_\\-]+)['""]?/i,
+            
+            // Common GUID/UUID format
+            /(?:tenant|tenant id|azure tenant|azure ad tenant)\s+(?:is|id|:)?\s+['""]?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})['""]?/i,
+            
+            // Tenant ID from Windows environment variable format
+            /tenant\s*=\s*%([^%]+)%/i,
+        ];
+        
+        for (const pattern of tenantPatterns) {
+            const match = text.match(pattern);
+            if (match && match[1]) {
+                connectionParams.tenantId = match[1];
+                break;
+            }
+        }
+          // Extract client ID
+        const clientPatterns = [
+            // Standard client ID extraction
+            /(?:client|client id|azure client|azure ad client)\s+(?:is|id|:)?\s+['""]?([a-zA-Z0-9_-]+)['""]?/i,
+            /(?:client|client id|azure client|azure ad client):\s+['""]?([a-zA-Z0-9_-]+)['""]?/i,
+            /(?:client|client id|azure client|azure ad client):\s+['""]?([a-f0-9-]+)['""]?/i,
+            
+            // Windows-style format with backslashes escaped in IDs
+            /(?:client|client id|azure client|azure ad client)\s+(?:is|id|:)?\s+['""]?([a-zA-Z0-9_\\-]+)['""]?/i,
+            
+            // Common GUID/UUID format
+            /(?:client|client id|azure client|azure ad client)\s+(?:is|id|:)?\s+['""]?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})['""]?/i,
+            
+            // Client ID from Windows environment variable format
+            /client\s*=\s*%([^%]+)%/i,
+        ];
+        
+        for (const pattern of clientPatterns) {
+            const match = text.match(pattern);
+            if (match && match[1]) {
+                connectionParams.clientId = match[1];
+                break;
+            }
+        }
+          // Extract AWS region
+        const regionPatterns = [
+            // Standard region extraction
+            /(?:region|aws region)\s+(?:is|:)?\s+['""]?([a-z]+-[a-z]+-[0-9]+)['""]?/i,
+            /(?:region|aws region):\s+['""]?([a-z]+-[a-z]+-[0-9]+)['""]?/i,
+            /in\s+(?:the\s+)?([a-z]+-[a-z]+-[0-9]+)\s+region/i,
+            
+            // Windows-style path format with region
+            /region\s*=\s*['""]?([a-z]+-[a-z]+-[0-9]+)['""]?/i,
+            
+            // Common regions by name without exact format
+            /\b(us-east-1|us-east-2|us-west-1|us-west-2|eu-west-1|eu-central-1|ap-southeast-1|ap-southeast-2|ap-northeast-1)\b/i,
+            
+            // Region from environment variable format
+            /region\s*=\s*%([^%]+)%/i,
+        ];
+        
+        for (const pattern of regionPatterns) {
+            const match = text.match(pattern);
+            if (match && match[1]) {
+                connectionParams.region = match[1];
+                break;
+            }
+        }
+        
+        // Only return if we found at least one parameter
+        return Object.keys(connectionParams).length > 0 ? connectionParams : null;
     }
 
     /**
@@ -315,9 +463,19 @@ ${this.getConnectionStatus()}
 
 ### Examples
 
-**Test Connection:**
+**Test Connection (Standard Format):**
 \`\`\`
 @redshift test host=redshift-cluster.amazonaws.com database=dev tenant=your-tenant-id client=your-client-id region=us-east-1
+\`\`\`
+
+**Test Connection (Natural Language):**
+\`\`\`
+@redshift connect to my Redshift database
+My host is redshift-cluster.amazonaws.com
+Database name: dev
+Tenant ID: your-tenant-id
+Client ID: your-client-id
+Region: us-east-1
 \`\`\`
 
 **Execute Query (with saved connection):**
@@ -422,16 +580,25 @@ ${this.hasCompleteConnection() ? '**Note:** You have a saved connection, but som
                 clusterId: '',
             };
 
-            const isConnected = await this.redshiftTool.testConnection(options);
-
-            if (isConnected) {
+            const isConnected = await this.redshiftTool.testConnection(options);            if (isConnected) {
                 // Save the successful connection parameters
                 this.saveConnectionSession(connectionParams);
                 this.connectionSession.isConnected = true;
                 
+                // Check if parameters were extracted from natural language
+                const nlpNotice = command.nlpExtracted ? 
+                `✨ **Connection parameters were extracted from your description!**
+
+I detected these connection parameters from your natural language request:
+\`\`\`
+@redshift test host=${connectionParams.host} database=${connectionParams.database} tenant=${connectionParams.tenantId} client=${connectionParams.clientId} region=${connectionParams.region}
+\`\`\`
+
+` : '';
+                
                 stream.markdown(`✅ **Connection Successful!**
 
-🔗 **Connected to:**
+${nlpNotice}🔗 **Connected to:**
 - **Host:** ${connectionParams.host}:5439
 - **Database:** ${connectionParams.database}
 - **Region:** ${connectionParams.region}
@@ -728,9 +895,7 @@ ${error instanceof Error ? error.message : String(error)}
 - Check database permissions
 - Test connection with \`@redshift test\``);
         }
-    }
-
-    /**
+    }    /**
      * Handle general requests using Language Model
      */
     private async handleGeneralRequest(
@@ -739,6 +904,48 @@ ${error instanceof Error ? error.message : String(error)}
         token: vscode.CancellationToken
     ): Promise<void> {
         try {
+            // Before using Copilot, check if this is a connection-related question
+            // and if we can extract connection parameters from natural language
+            const connectionParams = this.extractConnectionFromNaturalLanguage(prompt);
+            
+            // If we found connection parameters, suggest using them
+            if (connectionParams && 
+                Object.keys(connectionParams).length >= 3 && 
+                connectionParams.host && 
+                (connectionParams.database || connectionParams.tenantId || connectionParams.clientId)) {
+                
+                // Fill in any missing parameters with placeholders
+                const host = connectionParams.host || 'your-host';
+                const database = connectionParams.database || 'your-database';
+                const tenantId = connectionParams.tenantId || 'your-tenant-id';
+                const clientId = connectionParams.clientId || 'your-client-id';
+                const region = connectionParams.region || 'us-east-1';
+                
+                // Construct the suggested command
+                const command = `@redshift test host=${host} database=${database} tenant=${tenantId} client=${clientId} region=${region}`;
+                
+                stream.markdown(`📝 **I noticed you provided connection information in natural language!**
+
+I extracted these connection parameters from your description:
+
+🔹 **Host**: \`${host}\`
+${connectionParams.database ? `🔹 **Database**: \`${database}\`` : '❓ **Database**: Missing'}
+${connectionParams.tenantId ? `🔹 **Tenant ID**: \`${tenantId}\`` : '❓ **Tenant ID**: Missing'}
+${connectionParams.clientId ? `🔹 **Client ID**: \`${clientId}\`` : '❓ **Client ID**: Missing'}
+🔹 **Region**: \`${region}\`
+
+${!connectionParams.database || !connectionParams.tenantId || !connectionParams.clientId ? 
+'**⚠️ Note**: Some parameters are missing. Please provide all required parameters for a successful connection.' : '**✅ All required parameters have been detected!**'}
+
+**You can connect by clicking the "🔑 Connect with Extracted Credentials" button below or by copying and running:**
+\`\`\`
+${command}
+\`\`\`
+`);
+                return;
+            }
+            
+            // Otherwise, use Copilot for general assistance
             const [model] = await vscode.lm.selectChatModels({ vendor: 'copilot', family: 'gpt-4o' });
             
             const messages = [
@@ -822,8 +1029,7 @@ export function registerRedshiftChatParticipant(context: vscode.ExtensionContext
             const lastMessageContent = lastMessageTurn && 'content' in lastMessageTurn 
                 ? String(lastMessageTurn.content) 
                 : '';
-            
-            // Base followup options always available
+              // Base followup options always available
             const followups = [
                 {
                     prompt: 'Show me how to setup JDBC',
@@ -840,7 +1046,84 @@ export function registerRedshiftChatParticipant(context: vscode.ExtensionContext
                     label: '📋 Describe Schema',
                     command: 'describe'
                 }
-            ];
+            ];              // Add connection button when credentials appear in the conversation
+            // Look for key connection parameters in the message text
+            if (lastMessageContent) {
+                // Connection parameter patterns - enhanced for Windows environments
+                const hostPattern = /(?:host|endpoint|server|cluster)[\s:=]+([\w.-]+\.(?:amazonaws\.com|redshift\.amazonaws\.com|cr[0-9a-z]+\.[a-z]+-[a-z]+-[0-9]+\.redshift(?:\.amazonaws)?\.com|[\w.-]+\.com))/i;
+                const dbPattern = /(?:database|db)[\s:=]+(\w+)/i;
+                const tenantPattern = /(?:tenant|tenant id)[\s:=]+([a-f0-9-]+)/i;
+                const clientPattern = /(?:client|client id)[\s:=]+([a-f0-9-]+)/i;
+                const regionPattern = /(?:region)[\s:=]+([a-z]+-[a-z]+-\d+)/i;
+                
+                // Additional Windows-specific patterns
+                const winHostPattern = /(?:host|server|address)\s*=\s*["']?([\w.-]+\.\w+)["']?/i;
+                const winDbPattern = /(?:database|db)\s*=\s*["']?([^"'\\/:*?<>|\r\n]+)["']?/i;
+                const guidPattern = /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+                
+                // Try to extract connection parameters from standard patterns
+                let hostMatch = lastMessageContent.match(hostPattern);
+                let dbMatch = lastMessageContent.match(dbPattern);
+                let tenantMatch = lastMessageContent.match(tenantPattern);
+                let clientMatch = lastMessageContent.match(clientPattern);
+                let regionMatch = lastMessageContent.match(regionPattern);
+                
+                // Try Windows-specific patterns if standard ones didn't match
+                if (!hostMatch) {
+                    hostMatch = lastMessageContent.match(winHostPattern);
+                }
+                
+                if (!dbMatch) {
+                    dbMatch = lastMessageContent.match(winDbPattern);
+                }                // Look for GUIDs that might be tenant or client IDs
+                if (!tenantMatch || !clientMatch) {
+                    // Find individual GUIDs
+                    const guid1 = lastMessageContent.match(new RegExp(guidPattern.source, 'i'));
+                    if (guid1) {
+                        // Find a second GUID that doesn't match the first one
+                        const restOfContent = lastMessageContent.replace(guid1[0], '');
+                        const guid2 = restOfContent.match(new RegExp(guidPattern.source, 'i'));
+                        
+                        // If we found two distinct GUIDs
+                        if (guid2) {
+                            // Assign them to tenant and client if needed
+                            if (!tenantMatch) {
+                                tenantMatch = guid1;
+                            }
+                            if (!clientMatch) {
+                                clientMatch = guid2;
+                            }
+                        } else {
+                            // Only one GUID found
+                            if (!tenantMatch) {
+                                tenantMatch = guid1;
+                            } else if (!clientMatch) {
+                                clientMatch = guid1;
+                            }
+                        }
+                    }
+                }
+                
+                // If we found at least 3 connection parameters, add a "Test Connection" button
+                if ((hostMatch && dbMatch && tenantMatch) || 
+                    (hostMatch && dbMatch && clientMatch) ||
+                    (hostMatch && tenantMatch && clientMatch)) {
+                    
+                    // Build a connection command with the extracted parameters
+                    const host = hostMatch ? hostMatch[1] : '';
+                    const db = dbMatch ? dbMatch[1] : '';
+                    const tenant = tenantMatch ? tenantMatch[1] : '';
+                    const client = clientMatch ? clientMatch[1] : '';
+                    const region = regionMatch ? regionMatch[1] : 'us-east-1'; // Default region
+                    
+                    // Add this as the top followup option
+                    followups.unshift({
+                        prompt: `@redshift test host=${host} database=${db} tenant=${tenant} client=${client} region=${region}`,
+                        label: '🔑 Connect with Extracted Credentials',
+                        command: 'test'
+                    });
+                }
+            }
             
             // Add query execution options when Copilot suggests SQL
             if (lastMessageContent && 

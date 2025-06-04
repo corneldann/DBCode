@@ -3,7 +3,7 @@
 import * as vscode from 'vscode';
 import { Client } from 'pg';
 import { RedshiftJDBCOAuthTool } from './redshift-jdbc-oauth-tool';
-import { registerRedshiftChatParticipant } from './redshift-chat-participant';
+import { registerRedshiftChatParticipant } from './chat/redshift-chat-participant-refactored';
 import { registerRedshiftLanguageModelTool } from './redshift-language-model-tool';
 
 // This method is called when your extension is activated
