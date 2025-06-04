@@ -3,7 +3,7 @@
   "publisher": "redshift-team",
   "displayName": "Redshift Copilot Agent Tool",
   "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and intelligent session management. Production-ready JDBC connectivity with enhanced user experience.",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "engines": {
     "vscode": "^1.95.0"
   },
@@ -99,6 +99,202 @@
       {
         "command": "redshift-copilot-tool.testRedshift",
         "title": "Test Redshift Connection"
+      },
+      {
+        "command": "redshift.selectConnection",
+        "title": "Select Connection",
+        "icon": "$(database)"
+      },
+      {
+        "command": "redshift.disconnect",
+        "title": "Disconnect",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "redshift.refreshConnection",
+        "title": "Refresh Connection",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "redshift.executeQuery",
+        "title": "Execute Query",
+        "icon": "$(play)"
+      },
+      {
+        "command": "redshift.executeSelection",
+        "title": "Execute Selection",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "redshift.cancelQuery",
+        "title": "Cancel Query",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "redshift.formatQuery",
+        "title": "Format SQL",
+        "icon": "$(symbol-keyword)"
+      },
+      {
+        "command": "redshift.optimizeQuery",
+        "title": "Optimize Query",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "redshift.refreshSchema",
+        "title": "Refresh Schema",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "redshift.showSchemaInfo",
+        "title": "Show Schema Info"
+      },
+      {
+        "command": "redshift.showTableInfo",
+        "title": "Show Table Info"
+      },
+      {
+        "command": "redshift.showColumnInfo",
+        "title": "Show Column Info"
+      },
+      {
+        "command": "redshift.generateSQL",
+        "title": "Generate SQL",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "redshift.openQueryFromHistory",
+        "title": "Open Query"
+      },
+      {
+        "command": "redshift.toggleFavorite",
+        "title": "Toggle Favorite",
+        "icon": "$(star)"
+      },
+      {
+        "command": "redshift.searchHistory",
+        "title": "Search History",
+        "icon": "$(search)"
+      },
+      {
+        "command": "redshift.clearHistory",
+        "title": "Clear History",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "redshift.exportResults",
+        "title": "Export Results",
+        "icon": "$(export)"
+      },
+      {
+        "command": "redshift.exportHistory",
+        "title": "Export History",
+        "icon": "$(export)"
+      },
+      {
+        "command": "redshift.exportAuditLog",
+        "title": "Export Audit Log",
+        "icon": "$(export)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "redshift-schema",
+          "name": "Redshift Schema",
+          "when": "redshift:connected"
+        },
+        {
+          "id": "redshift-history",
+          "name": "Query History",
+          "when": "redshift:connected"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "redshift.refreshSchema",
+          "when": "view == redshift-schema",
+          "group": "navigation"
+        },
+        {
+          "command": "redshift.searchHistory",
+          "when": "view == redshift-history",
+          "group": "navigation"
+        },
+        {
+          "command": "redshift.clearHistory",
+          "when": "view == redshift-history",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "redshift.showTableInfo",
+          "when": "view == redshift-schema && viewItem == table"
+        },
+        {
+          "command": "redshift.showColumnInfo",
+          "when": "view == redshift-schema && viewItem == column"
+        },
+        {
+          "command": "redshift.toggleFavorite",
+          "when": "view == redshift-history && viewItem == query",
+          "group": "inline"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "redshift.executeQuery",
+          "when": "editorLangId == sql",
+          "group": "redshift@1"
+        },
+        {
+          "command": "redshift.executeSelection",
+          "when": "editorLangId == sql && editorHasSelection",
+          "group": "redshift@2"
+        },
+        {
+          "command": "redshift.formatQuery",
+          "when": "editorLangId == sql",
+          "group": "redshift@3"
+        },
+        {
+          "command": "redshift.optimizeQuery",
+          "when": "editorLangId == sql",
+          "group": "redshift@4"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "redshift.executeQuery",
+          "when": "editorLangId == sql"
+        },
+        {
+          "command": "redshift.executeSelection",
+          "when": "editorLangId == sql && editorHasSelection"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "redshift.executeQuery",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorLangId == sql"
+      },
+      {
+        "command": "redshift.executeSelection",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorLangId == sql && editorHasSelection"
+      },
+      {
+        "command": "redshift.formatQuery",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "editorLangId == sql"
       }
     ]
   },

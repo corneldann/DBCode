@@ -367,11 +367,20 @@ export class RedshiftLanguageModelTool implements vscode.LanguageModelTool<Redsh
  * Register the Redshift Language Model Tool
  */
 export function registerRedshiftLanguageModelTool(context: vscode.ExtensionContext): void {
-    const tool = new RedshiftLanguageModelTool();
-    
-    // Register the tool with VS Code
-    const toolRegistration = vscode.lm.registerTool('redshift-database-tool', tool);
-    context.subscriptions.push(toolRegistration);
-    
-    console.log('✅ Redshift Language Model Tool registered for Copilot Chat tools');
+    try {
+        const tool = new RedshiftLanguageModelTool();
+        
+        // Use a more unique tool ID to avoid conflicts
+        const toolId = 'redshift-team-database-tool';
+        
+        // Register the tool with VS Code
+        const toolRegistration = vscode.lm.registerTool(toolId, tool);
+        context.subscriptions.push(toolRegistration);
+        
+        console.log(`✅ Redshift Language Model Tool registered successfully with ID: ${toolId}`);
+        vscode.window.showInformationMessage('🔧 Redshift Database Tool is now available in Copilot Chat!');
+    } catch (error) {
+        console.error('❌ Failed to register Redshift Language Model Tool:', error);
+        vscode.window.showErrorMessage(`Failed to register Redshift tool: ${error}`);
+    }
 }
