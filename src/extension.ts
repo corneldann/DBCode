@@ -16,6 +16,51 @@ import { StatusBarManager, OutputPanelManager } from './ui/status-bar-manager';
 import { SQLAssistant } from './ai/sql-assistant';
 import { AuditLogger } from './security/audit-logger';
 
+// Import command system
+import { CommandRegistry } from './commands/command-registry';
+import { 
+	ConnectCommand, 
+	DisconnectCommand, 
+	TestConnectionCommand, 
+	ManageConnectionsCommand
+} from './commands/connection-commands';
+import { 
+	ExecuteQueryCommand, 
+	ExplainQueryCommand, 
+	FormatQueryCommand, 
+	OptimizeQueryCommand
+} from './commands/query-commands';
+import { 
+	RefreshSchemaCommand, 
+	ExploreTableCommand, 
+	GenerateSelectCommand, 
+	ExportSchemaCommand
+} from './commands/schema-commands';
+import { 
+	ViewAuditLogsCommand, 
+	ClearAuditLogsCommand, 
+	ExportAuditLogsCommand, 
+	RotateTokensCommand, 
+	ValidateSecurityConfigCommand, 
+	GenerateComplianceReportCommand 
+} from './commands/security-commands';
+import { 
+	OpenSettingsCommand, 
+	ShowExtensionInfoCommand, 
+	RunDiagnosticsCommand, 
+	ResetExtensionStateCommand, 
+	ExportLogsCommand, 
+	OpenDocumentationCommand 
+} from './commands/utility-commands';
+import { 
+	ShowCopilotHelpCommand, 
+	ClearCopilotSessionCommand, 
+	TestNLPCommand, 
+	GenerateSQLFromNLCommand, 
+	ShowCopilotSessionStatusCommand, 
+	OpenCopilotChatCommand 
+} from './commands/copilot-commands';
+
 // Global instances
 let queryExecutor: QueryExecutor;
 let queryHistoryManager: QueryHistoryManager;
@@ -27,6 +72,7 @@ let sqlAssistant: SQLAssistant;
 let auditLogger: AuditLogger;
 let schemaTreeProvider: SchemaTreeProvider;
 let queryHistoryTreeProvider: QueryHistoryTreeProvider;
+let commandRegistry: CommandRegistry;
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
@@ -93,6 +139,17 @@ async function initializeComponents(context: vscode.ExtensionContext): Promise<v
 	// Initialize tree providers
 	schemaTreeProvider = new SchemaTreeProvider(context, schemaExplorer);
 	queryHistoryTreeProvider = new QueryHistoryTreeProvider(context, queryHistoryManager);
+
+	// Initialize command registry with proper command context
+	const commandContext = {
+		extensionContext: context,
+		outputChannel: outputPanelManager.getOutputChannel(),
+		statusBar: statusBarManager.getStatusBarItem(),
+		workspaceState: context.workspaceState,
+		globalState: context.globalState,
+		secrets: context.secrets
+	};
+	commandRegistry = new CommandRegistry(commandContext);
 }
 
 /**
@@ -136,338 +193,60 @@ function registerCommands(context: vscode.ExtensionContext): void {
 	});
 	context.subscriptions.push(testRedshiftCmd);
 
+	// Register all commands using the new command registry system
+	const commandContext = {
+		extensionContext: context,
+		outputChannel: outputPanelManager.getOutputChannel(),
+		statusBar: statusBarManager.getStatusBarItem(),
+		workspaceState: context.workspaceState,
+		globalState: context.globalState,
+		secrets: context.secrets
+	};
+
 	// Connection commands
-	context.subscriptions.push(
-		vscode.commands.registerCommand('redshift.selectConnection', selectConnection),
-		vscode.commands.registerCommand('redshift.disconnect', disconnect),
-		vscode.commands.registerCommand('redshift.refreshConnection', refreshConnection)
-	);
+	commandRegistry.register(new ConnectCommand(commandContext));
+	commandRegistry.register(new DisconnectCommand(commandContext));
+	commandRegistry.register(new TestConnectionCommand(commandContext));
+	commandRegistry.register(new ManageConnectionsCommand(commandContext));
 
 	// Query commands
-	context.subscriptions.push(
-		vscode.commands.registerCommand('redshift.executeQuery', executeQuery),
-		vscode.commands.registerCommand('redshift.executeSelection', executeSelection),
-		vscode.commands.registerCommand('redshift.cancelQuery', cancelQuery),
-		vscode.commands.registerCommand('redshift.formatQuery', formatQuery),
-		vscode.commands.registerCommand('redshift.optimizeQuery', optimizeQuery)
-	);
+	commandRegistry.register(new ExecuteQueryCommand(commandContext));
+	commandRegistry.register(new ExplainQueryCommand(commandContext));
+	commandRegistry.register(new FormatQueryCommand(commandContext));
+	commandRegistry.register(new OptimizeQueryCommand(commandContext));
 
 	// Schema commands
-	context.subscriptions.push(
-		vscode.commands.registerCommand('redshift.refreshSchema', refreshSchema),
-		vscode.commands.registerCommand('redshift.showSchemaInfo', showSchemaInfo),
-		vscode.commands.registerCommand('redshift.showTableInfo', showTableInfo),
-		vscode.commands.registerCommand('redshift.showColumnInfo', showColumnInfo),
-		vscode.commands.registerCommand('redshift.generateSQL', generateSQL)
-	);
+	commandRegistry.register(new RefreshSchemaCommand(commandContext));
+	commandRegistry.register(new ExploreTableCommand(commandContext));
+	commandRegistry.register(new GenerateSelectCommand(commandContext));
+	commandRegistry.register(new ExportSchemaCommand(commandContext));
 
-	// History commands
-	context.subscriptions.push(
-		vscode.commands.registerCommand('redshift.openQueryFromHistory', openQueryFromHistory),
-		vscode.commands.registerCommand('redshift.toggleFavorite', toggleFavorite),
-		vscode.commands.registerCommand('redshift.searchHistory', searchHistory),
-		vscode.commands.registerCommand('redshift.clearHistory', clearHistory)
-	);
+	// Security commands
+	commandRegistry.register(new ViewAuditLogsCommand(commandContext));
+	commandRegistry.register(new ClearAuditLogsCommand(commandContext));
+	commandRegistry.register(new ExportAuditLogsCommand(commandContext));
+	commandRegistry.register(new RotateTokensCommand(commandContext));
+	commandRegistry.register(new ValidateSecurityConfigCommand(commandContext));
+	commandRegistry.register(new GenerateComplianceReportCommand(commandContext));
 
-	// Export commands
-	context.subscriptions.push(
-		vscode.commands.registerCommand('redshift.exportResults', exportResults),
-		vscode.commands.registerCommand('redshift.exportHistory', exportHistory),
-		vscode.commands.registerCommand('redshift.exportAuditLog', exportAuditLog)
-	);
+	// Utility commands
+	commandRegistry.register(new OpenSettingsCommand(commandContext));
+	commandRegistry.register(new ShowExtensionInfoCommand(commandContext));
+	commandRegistry.register(new RunDiagnosticsCommand(commandContext));
+	commandRegistry.register(new ResetExtensionStateCommand(commandContext));
+	commandRegistry.register(new ExportLogsCommand(commandContext));
+	commandRegistry.register(new OpenDocumentationCommand(commandContext));
+
+	// Copilot commands
+	commandRegistry.register(new ShowCopilotHelpCommand(commandContext));
+	commandRegistry.register(new ClearCopilotSessionCommand(commandContext));
+	commandRegistry.register(new TestNLPCommand(commandContext));
+	commandRegistry.register(new GenerateSQLFromNLCommand(commandContext));
+	commandRegistry.register(new ShowCopilotSessionStatusCommand(commandContext));
+	commandRegistry.register(new OpenCopilotChatCommand(commandContext));
 }
 
-// Command implementations
-async function selectConnection(): Promise<void> {
-	// Implementation would integrate with existing profile manager
-	statusBarManager.showTemporaryMessage('Connection selection not yet implemented');
-}
-
-async function disconnect(): Promise<void> {
-	statusBarManager.updateConnectionStatus('disconnected');
-	await auditLogger.logConnection('disconnect', 'current');
-}
-
-async function refreshConnection(): Promise<void> {
-	statusBarManager.updateConnectionStatus('connecting');
-	// Implementation would refresh current connection
-	statusBarManager.showTemporaryMessage('Connection refresh not yet implemented');
-}
-
-async function executeQuery(): Promise<void> {
-	const editor = vscode.window.activeTextEditor;
-	if (!editor) {
-		vscode.window.showWarningMessage('No active SQL editor found');
-		return;
-	}
-
-	const sql = editor.document.getText();
-	if (!sql.trim()) {
-		vscode.window.showWarningMessage('No SQL query to execute');
-		return;
-	}
-
-	try {
-		statusBarManager.updateQueryStatus('executing', 'Executing query...');
-		
-		const result = await queryExecutor.executeQuery(sql, {
-			connectionParams: {}, // Would be populated from active connection
-			userId: process.env.USERNAME || 'unknown'
-		});
-
-		statusBarManager.updateQueryStatus('completed', `Query completed in ${result.executionTime}ms`);
-		statusBarManager.updatePerformanceMetrics({
-			executionTime: result.executionTime,
-			rowsReturned: result.rowCount
-		});
-
-		outputPanelManager.showQueryResults(sql, result);
-		await queryHistoryManager.addQuery(sql, result);
-
-		vscode.window.showInformationMessage(`Query executed successfully! ${result.rowCount} rows returned.`);
-
-	} catch (error: any) {
-		statusBarManager.updateQueryStatus('error', error.message);
-		outputPanelManager.showQueryError(sql, error);
-		await queryHistoryManager.addFailedQuery(sql, error.message, 0);
-		vscode.window.showErrorMessage(`Query failed: ${error.message}`);
-	}
-}
-
-async function executeSelection(): Promise<void> {
-	const editor = vscode.window.activeTextEditor;
-	if (!editor) {
-		vscode.window.showWarningMessage('No active SQL editor found');
-		return;
-	}
-
-	const selection = editor.selection;
-	const sql = editor.document.getText(selection).trim();
-	
-	if (!sql) {
-		vscode.window.showWarningMessage('No SQL selected');
-		return;
-	}
-
-	// Use the same logic as executeQuery but with selected text
-	statusBarManager.showTemporaryMessage('Selection execution not yet fully implemented');
-}
-
-async function cancelQuery(): Promise<void> {
-	const activeQueries = queryExecutor.getActiveQueries();
-	if (activeQueries.length === 0) {
-		vscode.window.showInformationMessage('No active queries to cancel');
-		return;
-	}
-
-	const queryToCancel = activeQueries[0]; // Cancel the most recent
-	const success = await queryExecutor.cancelQuery(queryToCancel.queryId);
-	
-	if (success) {
-		vscode.window.showInformationMessage('Query cancelled successfully');
-		statusBarManager.updateQueryStatus('idle');
-	} else {
-		vscode.window.showErrorMessage('Failed to cancel query');
-	}
-}
-
-async function formatQuery(): Promise<void> {
-	statusBarManager.showTemporaryMessage('Query formatting not yet implemented');
-}
-
-async function optimizeQuery(): Promise<void> {
-	const editor = vscode.window.activeTextEditor;
-	if (!editor) {
-		vscode.window.showWarningMessage('No active SQL editor found');
-		return;
-	}
-
-	const sql = editor.document.getText();
-	if (!sql.trim()) {
-		vscode.window.showWarningMessage('No SQL query to optimize');
-		return;
-	}
-
-	try {
-		const optimization = await sqlAssistant.optimizeQuery(sql);
-		
-		// Show optimization results in a new document
-		const doc = await vscode.workspace.openTextDocument({
-			content: optimization.optimizedSQL,
-			language: 'sql'
-		});
-		
-		await vscode.window.showTextDocument(doc);
-		
-		// Show suggestions
-		if (optimization.suggestions.length > 0) {
-			const message = `Found ${optimization.suggestions.length} optimization suggestions. Check the new document for optimized SQL.`;
-			vscode.window.showInformationMessage(message);
-		}
-
-	} catch (error: any) {
-		vscode.window.showErrorMessage(`Query optimization failed: ${error.message}`);
-	}
-}
-
-async function refreshSchema(): Promise<void> {
-	schemaTreeProvider.refresh();
-	statusBarManager.showTemporaryMessage('Schema refreshed');
-}
-
-async function showSchemaInfo(schema: any): Promise<void> {
-	statusBarManager.showTemporaryMessage(`Schema info for ${schema.name} not yet implemented`);
-}
-
-async function showTableInfo(table: any): Promise<void> {
-	statusBarManager.showTemporaryMessage(`Table info for ${table.name} not yet implemented`);
-}
-
-async function showColumnInfo(column: any): Promise<void> {
-	statusBarManager.showTemporaryMessage(`Column info for ${column.name} not yet implemented`);
-}
-
-async function generateSQL(): Promise<void> {
-	const intent = await vscode.window.showInputBox({
-		prompt: 'Describe what you want to query in natural language',
-		placeHolder: 'e.g., "Show all customers from the last 30 days"'
-	});
-
-	if (!intent) {
-		return;
-	}
-
-	try {
-		const generation = await sqlAssistant.generateSQL({
-			intent,
-			includePerformanceHints: true
-		});
-
-		// Show generated SQL in a new document
-		const doc = await vscode.workspace.openTextDocument({
-			content: generation.sql,
-			language: 'sql'
-		});
-		
-		await vscode.window.showTextDocument(doc);
-		
-		vscode.window.showInformationMessage(
-			`Generated SQL with ${Math.round(generation.confidence * 100)}% confidence: ${generation.explanation}`
-		);
-
-	} catch (error: any) {
-		vscode.window.showErrorMessage(`SQL generation failed: ${error.message}`);
-	}
-}
-
-async function openQueryFromHistory(entry: any): Promise<void> {
-	const doc = await vscode.workspace.openTextDocument({
-		content: entry.sql,
-		language: 'sql'
-	});
-	
-	await vscode.window.showTextDocument(doc);
-}
-
-async function toggleFavorite(entryId: string): Promise<void> {
-	const isFavorite = await queryHistoryManager.toggleFavorite(entryId);
-	queryHistoryTreeProvider.refresh();
-	
-	const message = isFavorite ? 'Added to favorites' : 'Removed from favorites';
-	statusBarManager.showTemporaryMessage(message);
-}
-
-async function searchHistory(): Promise<void> {
-	const searchTerm = await vscode.window.showInputBox({
-		prompt: 'Search query history',
-		placeHolder: 'Enter search term...'
-	});
-
-	if (!searchTerm) {
-		return;
-	}
-
-	const results = queryHistoryManager.searchHistory({ text: searchTerm, limit: 20 });
-	
-	if (results.length === 0) {
-		vscode.window.showInformationMessage('No matching queries found');
-		return;
-	}
-
-	const items = results.map(entry => ({
-		label: entry.sql.substring(0, 80) + '...',
-		description: new Date(entry.timestamp).toLocaleString(),
-		detail: `${entry.executionTime}ms, ${entry.rowCount} rows`,
-		entry
-	}));
-
-	const selected = await vscode.window.showQuickPick(items, {
-		placeHolder: 'Select a query to open'
-	});
-
-	if (selected) {
-		await openQueryFromHistory(selected.entry);
-	}
-}
-
-async function clearHistory(): Promise<void> {
-	const confirmation = await vscode.window.showWarningMessage(
-		'Are you sure you want to clear all query history?',
-		'Yes', 'No'
-	);
-
-	if (confirmation === 'Yes') {
-		await queryHistoryManager.clearHistory();
-		queryHistoryTreeProvider.refresh();
-		vscode.window.showInformationMessage('Query history cleared');
-	}
-}
-
-async function exportResults(): Promise<void> {
-	statusBarManager.showTemporaryMessage('Results export not yet implemented');
-}
-
-async function exportHistory(): Promise<void> {
-	const exportData = queryHistoryManager.exportHistory();
-	
-	const uri = await vscode.window.showSaveDialog({
-		defaultUri: vscode.Uri.file('query-history.json'),
-		filters: {
-			'JSON Files': ['json']
-		}
-	});
-
-	if (uri) {
-		await vscode.workspace.fs.writeFile(uri, Buffer.from(exportData, 'utf8'));
-		vscode.window.showInformationMessage('Query history exported successfully');
-	}
-}
-
-async function exportAuditLog(): Promise<void> {
-	const format = await vscode.window.showQuickPick(['json', 'csv'], {
-		placeHolder: 'Select export format'
-	});
-
-	if (!format) {
-		return;
-	}
-
-	const exportData = await auditLogger.exportAuditLog(format as any);
-	
-	const uri = await vscode.window.showSaveDialog({
-		defaultUri: vscode.Uri.file(`audit-log.${format}`),
-		filters: {
-			'JSON Files': ['json'],
-			'CSV Files': ['csv']
-		}
-	});
-
-	if (uri) {
-		await vscode.workspace.fs.writeFile(uri, Buffer.from(exportData, 'utf8'));
-		vscode.window.showInformationMessage('Audit log exported successfully');
-	}
-}
-
+// Helper functions
 function getExtensionVersion(context: vscode.ExtensionContext): string {
 	try {
 		const packageJson = require(context.asAbsolutePath('./package.json'));
@@ -488,5 +267,10 @@ export function deactivate() {
     
     if (outputPanelManager) {
         outputPanelManager.clearAll();
+    }
+
+    // Dispose of command registry
+    if (commandRegistry) {
+        commandRegistry.dispose();
     }
 }

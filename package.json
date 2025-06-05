@@ -73,6 +73,56 @@
           "type": "boolean",
           "default": false,
           "description": "Enable detailed debug logging for troubleshooting"
+        },
+        "customDbcodeRedshiftDriver.host": {
+          "type": "string",
+          "default": "",
+          "description": "Redshift cluster host"
+        },
+        "customDbcodeRedshiftDriver.port": {
+          "type": "number",
+          "default": 5439,
+          "description": "Redshift cluster port"
+        },
+        "customDbcodeRedshiftDriver.database": {
+          "type": "string",
+          "default": "",
+          "description": "Database name"
+        },
+        "customDbcodeRedshiftDriver.user": {
+          "type": "string",
+          "default": "",
+          "description": "Database user"
+        },
+        "customDbcodeRedshiftDriver.oauthClientId": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth client ID"
+        },
+        "customDbcodeRedshiftDriver.oauthClientSecret": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth client secret"
+        },
+        "customDbcodeRedshiftDriver.oauthAuthUrl": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth authorization URL"
+        },
+        "customDbcodeRedshiftDriver.oauthTokenUrl": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth token URL"
+        },
+        "customDbcodeRedshiftDriver.oauthScope": {
+          "type": "string",
+          "default": "openid",
+          "description": "OAuth scope"
+        },
+        "customDbcodeRedshiftDriver.region": {
+          "type": "string",
+          "default": "us-east-1",
+          "description": "AWS region"
         }
       }
     },
@@ -101,100 +151,220 @@
         "title": "Test Redshift Connection"
       },
       {
-        "command": "redshift.selectConnection",
-        "title": "Select Connection",
+        "command": "redshift.connect",
+        "title": "Connect to Redshift",
+        "category": "Redshift",
         "icon": "$(database)"
       },
       {
         "command": "redshift.disconnect",
-        "title": "Disconnect",
+        "title": "Disconnect from Redshift",
+        "category": "Redshift",
         "icon": "$(debug-disconnect)"
       },
       {
-        "command": "redshift.refreshConnection",
-        "title": "Refresh Connection",
-        "icon": "$(refresh)"
+        "command": "redshift.testConnection",
+        "title": "Test Connection",
+        "category": "Redshift",
+        "icon": "$(check)"
+      },
+      {
+        "command": "redshift.manageConnections",
+        "title": "Manage Connections",
+        "category": "Redshift",
+        "icon": "$(gear)"
       },
       {
         "command": "redshift.executeQuery",
         "title": "Execute Query",
+        "category": "Redshift",
         "icon": "$(play)"
       },
       {
-        "command": "redshift.executeSelection",
-        "title": "Execute Selection",
-        "icon": "$(play-circle)"
-      },
-      {
-        "command": "redshift.cancelQuery",
-        "title": "Cancel Query",
-        "icon": "$(debug-stop)"
+        "command": "redshift.explainQuery",
+        "title": "Explain Query",
+        "category": "Redshift",
+        "icon": "$(info)"
       },
       {
         "command": "redshift.formatQuery",
         "title": "Format SQL",
+        "category": "Redshift",
         "icon": "$(symbol-keyword)"
       },
       {
         "command": "redshift.optimizeQuery",
         "title": "Optimize Query",
+        "category": "Redshift",
         "icon": "$(lightbulb)"
       },
       {
         "command": "redshift.refreshSchema",
         "title": "Refresh Schema",
+        "category": "Redshift",
         "icon": "$(refresh)"
       },
       {
-        "command": "redshift.showSchemaInfo",
-        "title": "Show Schema Info"
+        "command": "redshift.exploreTable",
+        "title": "Explore Table",
+        "category": "Redshift",
+        "icon": "$(table)"
       },
       {
-        "command": "redshift.showTableInfo",
-        "title": "Show Table Info"
-      },
-      {
-        "command": "redshift.showColumnInfo",
-        "title": "Show Column Info"
-      },
-      {
-        "command": "redshift.generateSQL",
-        "title": "Generate SQL",
+        "command": "redshift.generateSelect",
+        "title": "Generate SELECT Query",
+        "category": "Redshift",
         "icon": "$(sparkle)"
       },
       {
-        "command": "redshift.openQueryFromHistory",
-        "title": "Open Query"
+        "command": "redshift.exportSchema",
+        "title": "Export Schema",
+        "category": "Redshift",
+        "icon": "$(export)"
       },
       {
-        "command": "redshift.toggleFavorite",
-        "title": "Toggle Favorite",
-        "icon": "$(star)"
+        "command": "redshift.viewAuditLogs",
+        "title": "View Audit Logs",
+        "category": "Redshift",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "redshift.clearAuditLogs",
+        "title": "Clear Audit Logs",
+        "category": "Redshift",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "redshift.exportAuditLogs",
+        "title": "Export Audit Logs",
+        "category": "Redshift",
+        "icon": "$(export)"
+      },
+      {
+        "command": "redshift.rotateTokens",
+        "title": "Rotate Security Tokens",
+        "category": "Redshift",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "redshift.validateSecurityConfig",
+        "title": "Validate Security Configuration",
+        "category": "Redshift",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "redshift.generateComplianceReport",
+        "title": "Generate Compliance Report",
+        "category": "Redshift",
+        "icon": "$(report)"
+      },
+      {
+        "command": "redshift.openSettings",
+        "title": "Open Settings",
+        "category": "Redshift",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "redshift.showExtensionInfo",
+        "title": "Show Extension Info",
+        "category": "Redshift",
+        "icon": "$(info)"
+      },
+      {
+        "command": "redshift.runDiagnostics",
+        "title": "Run Diagnostics",
+        "category": "Redshift",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "redshift.resetExtensionState",
+        "title": "Reset Extension State",
+        "category": "Redshift",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "redshift.exportLogs",
+        "title": "Export Logs",
+        "category": "Redshift",
+        "icon": "$(export)"
+      },
+      {
+        "command": "redshift.openDocumentation",
+        "title": "Open Documentation",
+        "category": "Redshift",
+        "icon": "$(book)"
+      },
+      {
+        "command": "redshift.showCopilotHelp",
+        "title": "Show Copilot Chat Help",
+        "category": "Redshift",
+        "icon": "$(question)"
+      },
+      {
+        "command": "redshift.clearCopilotSession",
+        "title": "Clear Copilot Session",
+        "category": "Redshift",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "redshift.testNLP",
+        "title": "Test Natural Language Processing",
+        "category": "Redshift",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "redshift.generateSQLFromNL",
+        "title": "Generate SQL from Natural Language",
+        "category": "Redshift",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "redshift.showCopilotSessionStatus",
+        "title": "Show Copilot Session Status",
+        "category": "Redshift",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "redshift.openCopilotChat",
+        "title": "Open Copilot Chat",
+        "category": "Redshift",
+        "icon": "$(comment-discussion)"
       },
       {
         "command": "redshift.searchHistory",
-        "title": "Search History",
+        "title": "Search Query History",
+        "category": "Redshift",
         "icon": "$(search)"
       },
       {
         "command": "redshift.clearHistory",
-        "title": "Clear History",
+        "title": "Clear Query History",
+        "category": "Redshift",
         "icon": "$(trash)"
       },
       {
-        "command": "redshift.exportResults",
-        "title": "Export Results",
-        "icon": "$(export)"
+        "command": "redshift.showTableInfo",
+        "title": "Show Table Information",
+        "category": "Redshift",
+        "icon": "$(table)"
       },
       {
-        "command": "redshift.exportHistory",
-        "title": "Export History",
-        "icon": "$(export)"
+        "command": "redshift.showColumnInfo",
+        "title": "Show Column Information", 
+        "category": "Redshift",
+        "icon": "$(symbol-field)"
       },
       {
-        "command": "redshift.exportAuditLog",
-        "title": "Export Audit Log",
-        "icon": "$(export)"
+        "command": "redshift.toggleFavorite",
+        "title": "Toggle Favorite",
+        "category": "Redshift",
+        "icon": "$(star)"
+      },
+      {
+        "command": "redshift.executeSelection",
+        "title": "Execute Selected Query",
+        "category": "Redshift",
+        "icon": "$(play)"
       }
     ],
     "views": {

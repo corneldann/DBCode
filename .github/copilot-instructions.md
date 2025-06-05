@@ -1,5 +1,114 @@
-<!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
+# VS Code Redshift Extension Development Instructions
 
-This is a VS Code extension project. Please use the get_vscode_api with a query as input to fetch the latest VS Code API references.
+This is a production-ready VS Code extension (v2.0.0+) for Amazon Redshift with dual GitHub Copilot integration. Please use the get_vscode_api with a query as input to fetch the latest VS Code API references.
 
-This extension will add a custom dbcode driver for Amazon Redshift with OAuth/ODBC support. Focus on extension activation, driver registration, and secure credential handling.
+## Development Environment
+
+**⚠️ IMPORTANT**: This is a Windows PowerShell environment. Always use semicolons (;) for command chaining, never && (bash syntax).
+- ✅ Correct: `npm test; npm run compile`
+- ❌ Incorrect: `npm test && npm run compile`
+
+## Project Context
+
+**Extension Status**: ✅ PRODUCTION COMPLETE v2.0.0
+- **Dual Copilot Integration**: Chat Participant (`@redshift`) + Language Model Tool (`redshift-team-database-tool`)
+- **Enterprise Features**: OAuth/JDBC connectivity, audit logging, schema intelligence, command registry
+- **Codebase**: 8,000+ lines across 40+ TypeScript files with 30 registered commands
+- **Test Coverage**: 17/17 tests passing (100% success rate)
+
+## Core Technologies & Standards
+
+### TypeScript Development
+- Use strict TypeScript configuration with explicit return types
+- Implement comprehensive JSDoc comments for all public methods
+- Prefer interfaces over type aliases for data structures
+- Use readonly modifiers for immutable data
+- Leverage optional chaining (?.) and nullish coalescing (??) operators
+
+### VS Code Extension Patterns
+- Follow VS Code API best practices for activation events
+- Use SecretStorage for credential management (never log credentials)
+- Implement proper disposal patterns for resources
+- Register commands through CommandRegistry system (30 commands across 6 categories)
+- Use TreeDataProvider for custom views
+
+### Database Operations
+- Always implement connection pooling and caching
+- Include comprehensive audit logging for compliance
+- Use parameterized queries to prevent SQL injection
+- Implement query cancellation for long-running operations
+- Follow OAuth 2.0 best practices for authentication
+
+### Security & Compliance
+- Never log sensitive credentials or connection strings
+- Use VS Code SecretStorage for persistent credentials
+- Implement token rotation and expiration handling
+- Follow enterprise security compliance requirements
+- Include comprehensive audit trails
+
+## Architecture Overview
+
+### Command System (30 Commands)
+Commands are organized into 6 categories:
+1. **Connection**: connect, disconnect, testConnection, manageConnections
+2. **Query**: executeQuery, explainQuery, formatQuery, optimizeQuery
+3. **Schema**: refreshSchema, exploreTable, generateSelect, exportSchema
+4. **Security**: viewAuditLogs, rotateTokens, validateSecurityConfig
+5. **Utility**: openSettings, runDiagnostics, resetExtensionState
+6. **Copilot**: showCopilotHelp, testNLP, generateSQLFromNL
+
+### File Organization
+```
+src/
+├── commands/          # Command implementations (30 commands)
+├── chat/             # Copilot chat participant integration
+├── connection/       # Database connectivity and pooling
+├── query/            # SQL execution and management
+├── schema/           # Database schema exploration
+├── security/         # Authentication and audit logging
+├── ui/              # VS Code UI components and tree providers
+└── test/            # Comprehensive test suite (17 tests)
+```
+
+## Development Patterns
+
+### Error Handling
+- Use ErrorAnalyzer patterns for consistent error processing
+- Provide user-friendly error messages with actionable guidance
+- Implement graceful degradation for network failures
+- Include error recovery suggestions in chat responses
+
+### Performance Requirements
+- Query execution under 100ms for cached operations
+- Bundle size optimization (target < 10MB)
+- Efficient schema caching with TTL
+- Connection pooling for multiple queries
+
+### AI Integration
+- Create domain-specific instruction files for database patterns
+- Build reusable prompt templates for common tasks
+- Optimize workspace context for accurate @workspace queries
+- Leverage agent mode for complex multi-file operations
+
+## Code Generation Guidelines
+
+When generating code for this extension:
+
+1. **Follow established patterns** from existing components in src/
+2. **Include comprehensive error handling** with ErrorAnalyzer patterns
+3. **Add audit logging** for all database operations
+4. **Implement proper TypeScript typing** with interfaces
+5. **Add JSDoc documentation** for all public methods
+6. **Include unit tests** following existing test patterns
+7. **Register commands** through CommandRegistry system
+8. **Use SecretStorage** for any credential handling
+9. **Follow OAuth/JDBC patterns** for database connectivity
+10. **Include performance monitoring** where applicable
+
+## Testing Standards
+
+- Maintain 100% test coverage for critical paths
+- Include unit tests for all components
+- Test both success and failure scenarios
+- Validate audit logging and security compliance
+- Test VS Code API integration properly

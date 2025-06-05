@@ -171,6 +171,27 @@ export class StatusBarManager {
         this.queryStatusItem.dispose();
         this.performanceItem.dispose();
     }
+
+    /**
+     * Get the main connection status bar item
+     */
+    getStatusBarItem(): vscode.StatusBarItem {
+        return this.connectionStatusItem;
+    }
+
+    /**
+     * Get the query status bar item
+     */
+    getQueryStatusBarItem(): vscode.StatusBarItem {
+        return this.queryStatusItem;
+    }
+
+    /**
+     * Get the performance status bar item
+     */
+    getPerformanceStatusBarItem(): vscode.StatusBarItem {
+        return this.performanceItem;
+    }
 }
 
 /**
@@ -302,5 +323,26 @@ export class OutputPanelManager {
         this.queryResultsPanel.clear();
         this.debugPanel.clear();
         this.auditPanel.clear();
+    }
+
+    /**
+     * Get the main output channel for extension logging
+     */
+    getOutputChannel(): vscode.OutputChannel {
+        return this.debugPanel;
+    }
+
+    /**
+     * Get query results output channel
+     */
+    getQueryResultsChannel(): vscode.OutputChannel {
+        return this.queryResultsPanel;
+    }
+
+    /**
+     * Get audit output channel
+     */
+    getAuditChannel(): vscode.OutputChannel {
+        return this.auditPanel;
     }
 }

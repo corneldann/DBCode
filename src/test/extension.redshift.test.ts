@@ -1,10 +1,9 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
 
-suite('Custom dbcode Redshift Driver Extension', function () {
-    test('should activate extension and register command', async function () {
+suite('Custom dbcode Redshift Driver Extension', function () {    test('should activate extension and register command', async function () {
         const commands = await vscode.commands.getCommands(true);
-        assert.ok(commands.includes('custom-dbcode-redshift-driver.helloWorld'));
+        assert.ok(commands.includes('redshift-copilot-tool.helloWorld'));
     });
 
     test('should have Redshift config settings in workspace', function () {

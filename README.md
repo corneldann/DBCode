@@ -4,10 +4,10 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![VS Code](https://img.shields.io/badge/VS%20Code-1.95%2B-blue.svg)](https://code.visualstudio.com/)
-[![Version](https://img.shields.io/badge/Version-1.1.0-brightgreen.svg)](VERSION-1.1.0-RELEASED.md)
+[![Version](https://img.shields.io/badge/Version-2.0.0-brightgreen.svg)](COPILOT-CUSTOMIZATION-COMPLETE.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
 [![Java](https://img.shields.io/badge/Java-8%2B-red.svg)](https://adoptium.net/)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Enhanced-brightgreen.svg)](https://copilot.github.com/)
+[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Customized-brightgreen.svg)](https://copilot.github.com/)
 
 > **🔧 Shell Compatibility Notice**: This project uses PowerShell on Windows. All command examples use PowerShell syntax with semicolons (`;`) for command chaining. See [POWERSHELL-SYNTAX-REFERENCE.md](POWERSHELL-SYNTAX-REFERENCE.md) for detailed syntax guidelines.
 
@@ -249,6 +249,69 @@ Both the Chat Participant and Language Model Tool share intelligent session mana
 - Use `@redshift clear` to reset session
 
 The Chat Participant automatically handles OAuth authentication and uses the same secure JDBC connection as the dbcode extension.
+
+## 🎯 **Advanced Copilot Customization** - NEW v2.0.0
+
+This extension now features comprehensive **GitHub Copilot customization** following the latest VS Code best practices for enhanced AI-powered development.
+
+### ✨ **Custom Instructions Framework**
+- **Workspace Instructions**: `.github/copilot-instructions.md` - Project-wide development guidelines
+- **Specialized Patterns**: Domain-specific instruction files for TypeScript, VS Code commands, and security
+- **Automatic Context**: Copilot automatically understands the extension's architecture and patterns
+
+### 📝 **Prompt Templates Library**
+- **SQL Generation**: Template for Redshift-optimized queries with performance guidelines
+- **Extension Debugging**: Systematic troubleshooting and performance analysis
+- **Command Implementation**: Patterns for implementing new VS Code commands
+
+### 🔧 **Workspace Configuration**
+```json
+{
+  "github.copilot.advanced": {
+    "enableCustomInstructions": true,
+    "instructionsPath": ".github/copilot-instructions.md",
+    "enablePromptFiles": true,
+    "promptsPath": ".github/prompts/"
+  },
+  "github.copilot.workspace": {
+    "includeInstructions": true,
+    "instructionsDirectory": ".github/instructions/",
+    "promptTemplates": ".github/prompts/"
+  }
+}
+```
+
+### 🎓 **Enhanced @workspace Queries**
+Now Copilot understands:
+- All **30 registered commands** across 6 categories
+- **TypeScript development patterns** with interfaces and JSDoc
+- **Security patterns** for credential management and OAuth
+- **VS Code API best practices** and CommandRegistry usage
+- **Enterprise compliance** requirements and audit logging
+
+### 📚 **Instruction Files Structure**
+```
+.github/
+├── copilot-instructions.md              # Main workspace instructions
+├── instructions/                        # Specialized patterns
+│   ├── typescript-patterns.instructions.md
+│   ├── vscode-commands.instructions.md
+│   └── security-patterns.instructions.md
+└── prompts/                             # Reusable templates
+    ├── sql-generation.prompt.md
+    ├── extension-debugging.prompt.md
+    └── command-implementation.prompt.md
+```
+
+### 🚀 **Usage Examples**
+```
+@workspace Implement a new command following established patterns
+@workspace How should I handle database credentials securely?
+@workspace Generate a Redshift query for performance analysis
+@workspace What are the available commands in this extension?
+```
+
+For complete setup details, see [COPILOT-CUSTOMIZATION-COMPLETE.md](COPILOT-CUSTOMIZATION-COMPLETE.md).
 
 ## 🆕 Session Management (v1.0.2+)
 
