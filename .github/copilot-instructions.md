@@ -2,6 +2,20 @@
 
 This is a production-ready VS Code extension (v2.0.0+) for Amazon Redshift with dual GitHub Copilot integration. Please use the get_vscode_api with a query as input to fetch the latest VS Code API references.
 
+## Copilot Customization Guidelines
+
+**📖 Official Reference**: Always refer to [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for the latest guidelines on instruction files, prompt files, and custom instructions.
+
+**🔧 Settings Configuration**: This workspace follows VS Code's official patterns:
+- ✅ `github.copilot.chat.codeGeneration.useInstructionFiles: true`
+- ✅ `chat.promptFiles: true` 
+- ✅ `chat.instructionsFilesLocations: [".github/instructions"]`
+- ✅ `chat.promptFilesLocations: [".github/prompts"]`
+
+**📝 Instruction File Standards**: All `.instructions.md` files include proper Front Matter with `applyTo` patterns and descriptive metadata following VS Code best practices. See [Copilot Best Practices](instructions/copilot-best-practices.instructions.md) for complete guidelines.
+
+**🔄 Updates**: When modifying instructions or prompts, always reference the [VS Code Copilot Customization Documentation](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for the latest standards and validate changes follow established patterns.
+
 ## Development Environment
 
 **⚠️ IMPORTANT**: This is a Windows PowerShell environment. Always use semicolons (;) for command chaining, never && (bash syntax).

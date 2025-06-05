@@ -5,11 +5,15 @@ description: 'Code review and quality assurance for the production Redshift exte
 
 # Code Review & Quality Assurance
 
+**📖 Prompt Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for structured code review workflows.
+
 Perform comprehensive code review and quality assurance for the **production-ready VS Code Redshift extension** (v1.2.0+). This prompt ensures all code changes meet enterprise-grade standards for security, performance, and maintainability.
 
-## Review Standards
-
-Apply the [development guidelines](../instructions/redshift-extension-dev.instructions.md) and [TypeScript standards](../instructions/typescript-standards.instructions.md) during all reviews.
+**🔗 Apply Standards From**:
+- [Development Guidelines](../instructions/redshift-extension-dev.instructions.md)
+- [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
+- [Security Patterns](../instructions/security-patterns.instructions.md)
+- [Copilot Best Practices](../instructions/copilot-best-practices.instructions.md)
 
 ## Code Review Checklist
 

@@ -1,0 +1,29 @@
+---
+applyTo: "**/database/*.ts"
+description: "Database operation patterns and best practices for Amazon Redshift connections"
+---
+
+# Database Operation Patterns
+
+**📖 Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for database-specific instruction patterns.
+
+## Connection Management
+- Always implement connection pooling and caching
+- Include comprehensive audit logging for compliance
+- Use parameterized queries to prevent SQL injection
+- Implement query cancellation for long-running operations
+- Follow OAuth 2.0 best practices for authentication
+
+## Query Execution
+- Use performance monitoring for all database operations
+- Implement proper error handling with meaningful messages
+- Cache schema metadata to reduce database round trips
+- Support query timeout and user cancellation
+- Log execution metrics for optimization insights
+
+## Security Requirements
+- Never log query data or connection strings
+- Use VS Code SecretStorage for credential management
+- Implement comprehensive audit trails
+- Follow enterprise compliance requirements
+- Encrypt sensitive data before storage

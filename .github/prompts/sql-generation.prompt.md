@@ -1,4 +1,15 @@
+---
+mode: 'ask'
+description: 'Generate optimized SQL queries for Amazon Redshift database operations'
+---
+
 # SQL Query Generation Template
+
+**📖 Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for AI-assisted SQL generation.
+
+**🔗 Apply Patterns From**:
+- [Database Patterns](../instructions/database-patterns.instructions.md)
+- [Security Patterns](../instructions/security-patterns.instructions.md)
 
 Generate a SQL query for Amazon Redshift based on the following requirements:
 

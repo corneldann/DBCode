@@ -42,10 +42,34 @@ Use the VS Code Command Palette (Ctrl+Shift+P) to run:
 
 ## Best Practices
 1. **Use VS Code Tasks**: Prefer tasks over manual PowerShell execution
-2. **Meaningful Messages**: Use custom message option for significant changes
-3. **Regular Commits**: Use automated workflow for frequent small commits
-4. **Review Changes**: Script shows changes before committing - review them
-5. **Error Handling**: Script provides clear feedback for any issues
+2. **Wait for Completion**: Always wait for task completion before proceeding with next steps
+3. **Check Terminal Output**: Use `get_terminal_output` to verify git operations completed successfully
+4. **Meaningful Messages**: Use custom message option for significant changes
+5. **Regular Commits**: Use automated workflow for frequent small commits
+6. **Review Changes**: Script shows changes before committing - review them
+7. **Error Handling**: Script provides clear feedback for any issues
+
+## Command Execution Guidelines for AI Assistants
+
+### When using `run_vs_code_task` for git operations:
+1. **Always wait for task completion** before declaring success
+2. **Use terminal output verification** with `get_terminal_output` to confirm results
+3. **Allow sufficient time** for git operations to complete (minimum 5-10 seconds)
+4. **Check for error indicators** in task output before proceeding
+5. **Verify git status** after operations when possible
+
+### Example Pattern:
+```typescript
+// ✅ CORRECT: Wait for completion and verify
+const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
+await new Promise(resolve => setTimeout(resolve, 5000)); // Wait 5 seconds
+const output = await get_terminal_output(taskResult.id);
+// Verify success in output before proceeding
+
+// ❌ INCORRECT: Don't assume immediate success
+const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
+// Immediately declaring success without waiting
+```
 
 ## Integration with Copilot Framework
 This automated workflow is specifically designed to support:

@@ -2,10 +2,16 @@
 mode: 'agent'
 tools: ['codebase', 'terminal']
 description: 'Performance analysis and optimization for the Redshift extension'
-applyTo: "**/*.{ts,js,json}"
 ---
 
 # Performance Optimization Workflow
+
+**📖 Optimization Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for performance-focused agent workflows.
+
+**🔗 Apply Patterns From**:
+- [Development Guidelines](../instructions/redshift-extension-dev.instructions.md)
+- [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
+- [Database Patterns](../instructions/database-patterns.instructions.md)
 
 You are optimizing performance for the **production-ready VS Code Redshift extension (v2.0.0+)** with 8,000+ lines of code and dual Copilot integration.
 

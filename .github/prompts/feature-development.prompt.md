@@ -6,7 +6,14 @@ description: 'Feature development and code enhancement workflow for the Redshift
 
 # Feature Development & Code Enhancement
 
+**📖 Prompt Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for workspace prompt file structure and metadata.
+
 You are enhancing a **production-ready VS Code extension** (v1.2.0+) for Amazon Redshift with dual GitHub Copilot integration. This prompt guides the implementation of new features and enhancements to the enterprise-grade extension.
+
+**🔧 Instruction References**: Apply guidance from:
+- [General Coding Guidelines](../instructions/redshift-extension-dev.instructions.md)
+- [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
+- [VS Code Commands](../instructions/vscode-commands.instructions.md)
 
 ## Pre-Development Checklist
 
