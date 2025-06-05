@@ -1,0 +1,210 @@
+---
+mode: 'agent'
+tools: ['codebase', 'editor', 'terminal', 'workspace']
+description: 'Main entry point for all VS Code Redshift extension development - unified workflow connecting all instructions and prompts'
+---
+
+# Main Copilot Workflow - Redshift Extension Central Hub
+
+**Official Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) and serves as the unified entry point for all workspace customizations.
+
+**Framework Map**: Reference the complete [Copilot Framework Map](../copilot-framework-map.instructions.md) for detailed navigation of all 11 instruction files and 21 prompt files.
+
+---
+
+## Welcome to the VS Code Redshift Extension Development Hub
+
+You are working with a **production-ready VS Code extension (v2.0.0+)** for Amazon Redshift with dual GitHub Copilot integration. This central workflow connects all specialized instructions and prompts into one cohesive development experience.
+
+### Extension Overview
+- **Status**: Production Complete with enterprise compliance
+- **Architecture**: 8,000+ lines across 40+ TypeScript files
+- **Commands**: 30 registered commands across 6 categories
+- **Integration**: Dual Copilot (Chat Participant `@redshift` + Language Model Tool)
+- **Test Coverage**: 17/17 tests passing (100% success rate)
+- **Environment**: Windows PowerShell (use `;` for command chaining)
+
+---
+
+## Workflow Navigation Menu
+
+### Development Tasks
+Choose your development workflow:
+
+#### New Feature Development
+- **Prompt**: Use [Feature Development](./feature-development.prompt.md) for comprehensive feature implementation
+- **Instructions**: Apply [Redshift Extension Dev](../instructions/redshift-extension-dev.instructions.md) + [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
+- **Command Registration**: Follow [VS Code Commands](../instructions/vscode-commands.instructions.md) for adding new commands
+
+#### **Database Operations**
+- **Connection Issues**: Use [Debug Connection Issues](./debug-connection-issues.prompt.md)
+- **OAuth/JDBC Setup**: Use [OAuth ODBC Driver Activation](./oauth-odbc-driver-activation.prompt.md)
+- **Query Optimization**: Use [Optimize Redshift Query](./optimize-redshift-query.prompt.md)
+- **Patterns**: Apply [Database Patterns](../instructions/database-patterns.instructions.md)
+
+#### **Testing & Quality Assurance**
+- **Test Creation**: Use [Testing Workflow](./testing-workflow.prompt.md)
+- **Comprehensive Tests**: Use [Create Comprehensive Tests](./create-comprehensive-tests.prompt.md)
+- **Debugging**: Use [Extension Debugging](./extension-debugging.prompt.md)
+
+#### **Performance & Optimization**
+- **Performance Tuning**: Use [Performance Optimization](./performance-optimization.prompt.md)
+- **Code Review**: Use [Code Review](./code-review.prompt.md)
+- **Troubleshooting**: Use [Troubleshooting Debug](./troubleshooting-debug.prompt.md)
+
+#### **UI & User Experience**
+- **UI Components**: Use [Create VS Code UI Components](./create-vscode-ui-components.prompt.md)
+- **Command Implementation**: Use [Command Implementation](./command-implementation.prompt.md)
+
+### 🔒 **Security & Compliance**
+- **Security Patterns**: Apply [Security Patterns](../instructions/security-patterns.instructions.md)
+- **Audit Logging**: Ensure compliance with enterprise requirements
+- **Credential Management**: Use VS Code SecretStorage patterns
+
+### 🤖 **AI & Copilot Integration**
+- **Chat Participant**: Reference [AI Integration Patterns](../instructions/ai-integration-patterns.instructions.md)
+- **Language Model Tool**: Follow dual integration patterns
+- **SQL Generation**: Use [SQL Generation](./sql-generation.prompt.md)
+
+### 🔄 **Workflow Management**
+- **Git Operations**: Use [Git Workflow](../instructions/git-workflow.instructions.md) with automated VS Code tasks
+- **Task Timing**: Follow [Task Timing Patterns](../instructions/task-timing-patterns.instructions.md)
+- **Continuous Development**: Use [Continuous Development](./continuous-development.prompt.md)
+
+---
+
+## 🎛️ **Quick Action Commands**
+
+### **Development Actions**
+```
+@workspace /new feature [feature-name] - Start new feature development workflow
+@workspace /debug connection - Troubleshoot database connection issues  
+@workspace /optimize query - Analyze and optimize SQL queries
+@workspace /test create - Generate comprehensive test suite
+@workspace /review code - Perform code quality review
+@workspace /ui component - Create new VS Code UI components
+```
+
+### **Maintenance Actions**
+```
+@workspace /git workflow - Execute automated git operations
+@workspace /performance check - Analyze extension performance
+@workspace /security audit - Review security compliance
+@workspace /documentation update - Update project documentation
+```
+
+### **Troubleshooting Actions**
+```
+@workspace /debug extension - Debug extension activation/runtime issues
+@workspace /fix errors - Analyze and fix compilation/runtime errors
+@workspace /validate framework - Check Copilot framework integrity
+@workspace /environment test - Test PowerShell environment setup
+```
+
+---
+
+## 📋 **Pre-Development Checklist**
+
+Before starting any development task:
+
+### ✅ **Environment Validation**
+- [ ] Confirm Windows PowerShell environment (use `;` not `&&`)
+- [ ] Verify VS Code Copilot settings are enabled
+- [ ] Check extension activation status
+- [ ] Validate test environment (17/17 tests passing)
+
+### ✅ **Architecture Review**
+- [ ] Review [Framework Map](../copilot-framework-map.instructions.md) for relevant patterns
+- [ ] Understand component dependencies in `src/` structure
+- [ ] Identify integration points with existing 30 commands
+- [ ] Review security and compliance requirements
+
+### ✅ **Standards Compliance**
+- [ ] Apply [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
+- [ ] Follow [Copilot Best Practices](../instructions/copilot-best-practices.instructions.md)
+- [ ] Ensure [Workspace Context](../instructions/workspace-context.instructions.md) awareness
+- [ ] Implement proper error handling and audit logging
+
+---
+
+## 🔄 **Workflow Execution Pattern**
+
+### **Step 1: Task Identification**
+```
+User Request → Identify Category → Select Appropriate Prompt/Instructions
+```
+
+### **Step 2: Context Gathering**
+```
+Review Relevant Instructions → Apply Development Patterns → Check Dependencies
+```
+
+### **Step 3: Implementation**
+```
+Execute Specialized Workflow → Follow TypeScript Standards → Implement Tests
+```
+
+### **Step 4: Validation**
+```
+Run Tests → Check Compliance → Update Documentation → Git Workflow
+```
+
+### **Step 5: Integration**
+```
+Register Commands → Update Framework → Validate Copilot Integration
+```
+
+---
+
+## 🎯 **Specialized Workflow Triggers**
+
+### **Complex Multi-File Operations**
+When working across multiple components:
+1. Use [Agent Workflow](./agent-workflow.prompt.md) for comprehensive operations
+2. Apply [Feature Implementation](./feature-implementation.prompt.md) for feature-specific work
+3. Reference [Workspace Context](../instructions/workspace-context.instructions.md) for file organization
+
+### **Database-Intensive Tasks**
+When working with Redshift connectivity:
+1. Start with [Debug Connection Issues](./debug-connection-issues.prompt.md) if troubleshooting
+2. Use [Database Patterns](../instructions/database-patterns.instructions.md) for new implementations
+3. Apply [Security Patterns](../instructions/security-patterns.instructions.md) for compliance
+
+### **Testing & Quality**
+When ensuring code quality:
+1. Use [Testing Workflow](./testing-workflow.prompt.md) for systematic testing
+2. Apply [Performance Optimization](./performance-optimization.prompt.md) for performance
+3. Use [Code Review](./code-review.prompt.md) for quality assurance
+
+---
+
+## 📚 **Documentation Integration**
+
+### **Always Reference**
+- [Copilot Framework Map](../copilot-framework-map.instructions.md) - Complete navigation
+- [Redshift Extension Dev](../instructions/redshift-extension-dev.instructions.md) - Core patterns
+- [Copilot Best Practices](../instructions/copilot-best-practices.instructions.md) - Framework standards
+
+### **Context-Specific References**
+- Development: [TypeScript Patterns](../instructions/typescript-patterns.instructions.md) + [VS Code Commands](../instructions/vscode-commands.instructions.md)
+- Database: [Database Patterns](../instructions/database-patterns.instructions.md) + [Security Patterns](../instructions/security-patterns.instructions.md)
+- AI Integration: [AI Integration Patterns](../instructions/ai-integration-patterns.instructions.md)
+- Process: [Git Workflow](../instructions/git-workflow.instructions.md) + [Task Timing Patterns](../instructions/task-timing-patterns.instructions.md)
+
+---
+
+## 🚀 **Getting Started**
+
+**To begin any development task, simply specify your goal and I'll:**
+
+1. **Analyze your request** against the 11 instruction files and 20 specialized prompts
+2. **Select the optimal workflow** from our comprehensive framework
+3. **Apply relevant patterns** from TypeScript, database, security, and AI integration guidelines
+4. **Execute the task** following production-ready standards with full test coverage
+5. **Integrate changes** using automated git workflows and compliance validation
+
+**Ready to start? Just tell me what you'd like to work on!** 🎯
+
+---
+
+*This main workflow prompt integrates all 31 specialized files in your Copilot customization framework, providing a unified entry point for production-ready VS Code Redshift extension development.*

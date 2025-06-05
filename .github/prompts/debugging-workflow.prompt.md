@@ -6,9 +6,9 @@ description: 'Comprehensive debugging workflow for VS Code Redshift extension is
 
 # Debugging Workflow for VS Code Redshift Extension
 
-**📖 Best Practices**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for debugging prompt structure.
+**Best Practices**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for debugging prompt structure.
 
-**🔗 Reference Instructions**:
+**Reference Instructions**:
 - [Development Guidelines](../instructions/redshift-extension-dev.instructions.md)
 - [VS Code Commands](../instructions/vscode-commands.instructions.md)
 - [Security Patterns](../instructions/security-patterns.instructions.md)

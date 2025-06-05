@@ -1,11 +1,11 @@
 ---
-applyTo: "**/database/*.ts"
+applyTo: "**/connection/**/*.ts"
 description: "Database operation patterns and best practices for Amazon Redshift connections"
 ---
 
 # Database Operation Patterns
 
-**📖 Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for database-specific instruction patterns.
+**Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for database-specific instruction patterns.
 
 ## Connection Management
 - Always implement connection pooling and caching

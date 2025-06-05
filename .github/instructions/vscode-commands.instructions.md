@@ -5,7 +5,7 @@ description: "VS Code command development patterns and registration best practic
 
 # VS Code Command Development Patterns
 
-**📖 Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for command-specific instruction patterns.
+**Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for command-specific instruction patterns.
 
 ## Command Registration
 - Use CommandRegistry for consistent command management

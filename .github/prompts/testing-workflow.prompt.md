@@ -6,9 +6,9 @@ description: 'Complete testing workflow with proper task completion verification
 
 # Testing Workflow with Git Integration
 
-**📖 Best Practices**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for structured prompt files with Front Matter metadata.
+**Best Practices**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for structured prompt files with Front Matter metadata.
 
-**🔗 References**: Apply patterns from:
+**References**: Apply patterns from:
 - [Git Workflow Instructions](../instructions/git-workflow.instructions.md)
 - [VS Code Commands](../instructions/vscode-commands.instructions.md)
 - [PowerShell Environment](../instructions/workspace-context.instructions.md)

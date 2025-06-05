@@ -5,7 +5,7 @@ description: "Core workspace context for VS Code Redshift extension development 
 
 # Workspace Context and Architecture
 
-**📖 Reference**: Follow [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for instruction file best practices.
+**Reference**: Follow [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for instruction file best practices.
 
 ## Development Environment
 

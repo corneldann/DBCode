@@ -1,11 +1,11 @@
 ---
-applyTo: "**/ai/*.ts"
+applyTo: "**/chat/**/*.ts"
 description: "AI integration patterns for GitHub Copilot chat participants and language model tools"
 ---
 
 # AI Integration Patterns
 
-**📖 Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for AI-specific development patterns.
+**Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for AI-specific development patterns.
 
 ## Copilot Chat Participant Design
 - Use modular command handlers for maintainable conversation flows

@@ -3,14 +3,14 @@ applyTo: "**"
 description: "Master VS Code Copilot customization framework map for the Redshift extension - entry point to all instruction and prompt files"
 ---
 
-# VS Code Copilot Customization Framework Map 🗺️
+# VS Code Copilot Customization Framework Map
 
 **Production-Ready VS Code Redshift Extension v2.0.0+**  
 *Dual GitHub Copilot Integration (Chat Participant `@redshift` + Language Model Tool)*
 
-> 📍 **Entry Point**: This file serves as the unified navigation hub for all Copilot customization files in this workspace, following official VS Code best practices from [VS Code Copilot Customization Documentation](https://code.visualstudio.com/docs/copilot/copilot-customization).
+**Entry Point**: This file serves as the unified navigation hub for all Copilot customization files in this workspace, following official VS Code best practices from [VS Code Copilot Customization Documentation](https://code.visualstudio.com/docs/copilot/copilot-customization).
 
-## 🏗️ Framework Architecture
+## Framework Architecture
 
 ### Core Integration Components
 - **Extension Status**: ✅ Production Complete (v2.0.0+)
@@ -19,31 +19,35 @@ description: "Master VS Code Copilot customization framework map for the Redshif
 - **Test Coverage**: 17/17 tests passing (100% success rate)
 - **Environment**: Windows PowerShell with enterprise compliance
 
-## 📋 Instruction Files Directory
+## Instruction Files Directory
 
 ### Core Development Patterns
 | File | Scope | Description |
 |------|-------|-------------|
-| [🔧 Redshift Extension Development](./instructions/redshift-extension-dev.instructions.md) | `**/*.{ts,js,json}` | Main extension architecture, component patterns, and production guidelines |
-| [⚙️ TypeScript Patterns](./instructions/typescript-patterns.instructions.md) | `**/*.{ts,tsx}` | Strict TypeScript with JSDoc, interfaces, and performance patterns |
-| [🎯 VS Code Commands](./instructions/vscode-commands.instructions.md) | `**/commands/**/*.ts` | Command registry system with 30 commands across 6 categories |
-| [🔗 Database Patterns](./instructions/database-patterns.instructions.md) | `**/connection/**/*.ts, **/query/**/*.ts` | OAuth/JDBC connectivity, query optimization, and schema management |
+| [Redshift Extension Development](./instructions/redshift-extension-dev.instructions.md) | `**/*.{ts,js,json}` | Main extension architecture, component patterns, and production guidelines |
+| [TypeScript Patterns](./instructions/typescript-patterns.instructions.md) | `**/*.{ts,tsx}` | Strict TypeScript with JSDoc, interfaces, and performance patterns |
+| [VS Code Commands](./instructions/vscode-commands.instructions.md) | `**/commands/**/*.ts` | Command registry system with 30 commands across 6 categories |
+| [Database Patterns](./instructions/database-patterns.instructions.md) | `**/connection/**/*.ts, **/query/**/*.ts` | OAuth/JDBC connectivity, query optimization, and schema management |
 
-### Security & AI Integration
+### Security and AI Integration
 | File | Scope | Description |
 |------|-------|-------------|
-| [🔒 Security Patterns](./instructions/security-patterns.instructions.md) | `**/security/**/*.ts` | Audit logging, credential management, and compliance requirements |
-| [🤖 AI Integration Patterns](./instructions/ai-integration-patterns.instructions.md) | `**/chat/**/*.ts, **/ai/**/*.ts` | Copilot chat participant and language model tool integration |
-| [🏠 Workspace Context](./instructions/workspace-context.instructions.md) | `**` | Project structure, file organization, and development environment |
+| [Security Patterns](./instructions/security-patterns.instructions.md) | `**/security/**/*.ts` | Audit logging, credential management, and compliance requirements |
+| [AI Integration Patterns](./instructions/ai-integration-patterns.instructions.md) | `**/chat/**/*.ts, **/ai/**/*.ts` | Copilot chat participant and language model tool integration |
+| [Workspace Context](./instructions/workspace-context.instructions.md) | `**` | Project structure, file organization, and development environment |
 
-### Framework & Process Management
+### Framework and Process Management
 | File | Scope | Description |
 |------|-------|-------------|
-| [📋 Copilot Best Practices](./instructions/copilot-best-practices.instructions.md) | `**/*.{instructions.md,prompt.md}` | VS Code Copilot customization standards and official guidelines compliance |
-| [⏱️ Task Timing Patterns](./instructions/task-timing-patterns.instructions.md) | `**/*` | Task execution timing patterns and best practices for VS Code operations |
-| [🔄 Git Workflow](./instructions/git-workflow.instructions.md) | `**/*` | Automated git workflow with VS Code tasks for seamless development |
+| [Copilot Best Practices](./instructions/copilot-best-practices.instructions.md) | `**/*.{instructions.md,prompt.md}` | VS Code Copilot customization standards and official guidelines compliance |
+| [Task Timing Patterns](./instructions/task-timing-patterns.instructions.md) | `**/*` | Task execution timing patterns and best practices for VS Code operations |
+| [Git Workflow](./instructions/git-workflow.instructions.md) | `**/*` | Automated git workflow with VS Code tasks for seamless development |
 
-## 🎯 Prompt Files Directory
+## Prompt Files Directory
+
+### Main Entry Point
+| **Central Hub** | **[Main Copilot Workflow](./prompts/main-copilot-workflow.prompt.md)** | **Unified entry point connecting all 11 instruction files and 21 prompt files into one comprehensive workflow** |
+|----------------|----------|-------------|
 
 ### Development Workflows
 | Category | Files | Description |
@@ -151,8 +155,9 @@ description: "Master VS Code Copilot customization framework map for the Redshif
 
 ## 📊 Framework Metrics
 
-- **Total Instruction Files**: 10 (covering all development aspects, framework management, and process automation)
-- **Total Prompt Files**: 20 (specialized workflows, templates, and validation tools)
+- **Total Instruction Files**: 11 (covering all development aspects, framework management, and process automation)
+- **Total Prompt Files**: 21 (including main entry workflow + specialized workflows, templates, and validation tools)
+- **Main Entry Point**: [`main-copilot-workflow.prompt.md`](./prompts/main-copilot-workflow.prompt.md) - unified hub for all workflows
 - **Coverage Areas**: Development, Testing, Debugging, Database, Security, Performance, UI, Framework Management, Validation
 - **VS Code Integration**: Full compliance with official Copilot customization standards
 

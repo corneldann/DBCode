@@ -5,7 +5,7 @@ description: "Security and compliance patterns for VS Code Redshift extension au
 
 # Security and Compliance Patterns
 
-**📖 Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) and enterprise security best practices.
+**Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) and enterprise security best practices.
 
 ## Credential Management
 - NEVER log credentials, tokens, or connection strings

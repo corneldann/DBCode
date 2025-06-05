@@ -5,7 +5,7 @@ description: "VS Code Copilot customization best practices and official guidelin
 
 # VS Code Copilot Customization Best Practices
 
-**📖 Official Reference**: Always consult [VS Code Copilot Customization Documentation](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for the latest guidelines and best practices.
+**Official Reference**: Always consult [VS Code Copilot Customization Documentation](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for the latest guidelines and best practices.
 
 ## Instruction File Standards
 

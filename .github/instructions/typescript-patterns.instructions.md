@@ -5,7 +5,7 @@ description: "TypeScript development patterns and best practices for VS Code Red
 
 # TypeScript Development Patterns for Redshift Extension
 
-**📖 Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for TypeScript-specific instruction patterns.
+**Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for TypeScript-specific instruction patterns.
 
 ## Development Environment Requirements
 

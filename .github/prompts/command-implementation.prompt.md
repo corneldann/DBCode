@@ -1,3 +1,9 @@
+---
+mode: 'agent'
+tools: ['codebase', 'terminal']
+description: 'Template for implementing new VS Code commands following established patterns'
+---
+
 # Command Implementation Template
 
 Create a new VS Code command for the Redshift extension following established patterns.

@@ -5,7 +5,7 @@ description: "Task execution timing patterns and best practices for VS Code task
 
 # Task Timing Patterns and Guidelines
 
-**📖 Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for timing-specific instruction patterns.
+**Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for timing-specific instruction patterns.
 
 ## Core Timing Principles
 

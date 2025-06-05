@@ -6,9 +6,9 @@ description: 'Performance analysis and optimization for the Redshift extension'
 
 # Performance Optimization Workflow
 
-**📖 Optimization Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for performance-focused agent workflows.
+**Optimization Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for performance-focused agent workflows.
 
-**🔗 Apply Patterns From**:
+**Apply Patterns From**:
 - [Development Guidelines](../instructions/redshift-extension-dev.instructions.md)
 - [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
 - [Database Patterns](../instructions/database-patterns.instructions.md)
