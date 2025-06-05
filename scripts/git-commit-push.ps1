@@ -1,8 +1,12 @@
 # Automated Git Add, Commit, and Push Script for VS Code Redshift Extension
 # This script combines git add, commit, and push into a single operation
+# Usage: 
+#   .\git-commit-push.ps1                                    # Uses default message
+#   .\git-commit-push.ps1 -Message "custom message"         # Uses custom message
+#   .\git-commit-push.ps1 "custom message"                  # Uses custom message (positional)
 
 param(
-    [Parameter(Mandatory=$false)]
+    [Parameter(Mandatory=$false, Position=0)]
     [string]$Message = "feat: automated commit from VS Code development session"
 )
 

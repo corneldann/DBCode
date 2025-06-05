@@ -38,7 +38,7 @@
 		},
 		{
 			"type": "shell",
-			"label": "Git: Add, Commit & Push (Custom Message)",
+			"label": "Git: Add, Commit & Push (Framework Update)",
 			"command": "powershell.exe",
 			"args": [
 				"-ExecutionPolicy",
@@ -46,7 +46,7 @@
 				"-File",
 				"./scripts/git-commit-push.ps1",
 				"-Message",
-				"${input:commitMessage}"
+				"feat: update Copilot framework map with current file counts and structure"
 			],
 			"group": "build",
 			"problemMatcher": [],
@@ -62,14 +62,33 @@
 			"options": {
 				"cwd": "${workspaceFolder}"
 			}
-		}
-	],
-	"inputs": [
+		},
 		{
-			"id": "commitMessage",
-			"description": "Enter commit message",
-			"default": "feat: development session updates",
-			"type": "promptString"
+			"type": "shell",
+			"label": "Git: Add, Commit & Push (Documentation Update)",
+			"command": "powershell.exe",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"./scripts/git-commit-push.ps1",
+				"-Message",
+				"docs: update documentation and instruction files"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"isBackground": false,
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": true,
+				"clear": false
+			},
+			"options": {
+				"cwd": "${workspaceFolder}"
+			}
 		}
 	]
 }

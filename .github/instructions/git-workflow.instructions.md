@@ -10,10 +10,24 @@ The workspace includes an automated git workflow that combines add, commit, and 
 
 ## Usage
 
-### VS Code Task (Recommended)
+### VS Code Tasks (Recommended)
 Use the VS Code Command Palette (Ctrl+Shift+P) to run:
 - **"Git: Add, Commit & Push"** - Automatic commit with default message
-- **"Git: Add, Commit & Push (Custom Message)"** - Prompts for custom commit message
+- **"Git: Add, Commit & Push (Framework Update)"** - Pre-configured for framework updates
+- **"Git: Add, Commit & Push (Documentation Update)"** - Pre-configured for documentation changes
+
+### PowerShell Script Direct Usage
+For custom messages, run the script directly in the terminal:
+```powershell
+# Default message
+.\scripts\git-commit-push.ps1
+
+# Custom message using parameter
+.\scripts\git-commit-push.ps1 -Message "feat: add new database connection feature"
+
+# Custom message using positional parameter
+.\scripts\git-commit-push.ps1 "fix: resolve OAuth token refresh issue"
+```
 
 ### PowerShell Script Direct Execution
 ```powershell
