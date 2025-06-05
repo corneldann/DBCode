@@ -54,21 +54,22 @@ Use the VS Code Command Palette (Ctrl+Shift+P) to run:
 ### When using `run_vs_code_task` for git operations:
 1. **Always wait for task completion** before declaring success
 2. **Use terminal output verification** with `get_terminal_output` to confirm results
-3. **Allow sufficient time** for git operations to complete (minimum 5-10 seconds)
+3. **Wait efficiently** - Maximum 30 seconds, typically 5-15 seconds is sufficient
 4. **Check for error indicators** in task output before proceeding
 5. **Verify git status** after operations when possible
 
 ### Example Pattern:
 ```typescript
-// ✅ CORRECT: Wait for completion and verify
+// ✅ CORRECT: Wait for completion and verify (MAX 30 seconds)
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
-await new Promise(resolve => setTimeout(resolve, 5000)); // Wait 5 seconds
+await new Promise(resolve => setTimeout(resolve, 10000)); // Wait 10 seconds (sufficient for most operations)
 const output = await get_terminal_output(taskResult.id);
 // Verify success in output before proceeding
 
-// ❌ INCORRECT: Don't assume immediate success
+// ❌ INCORRECT: Don't assume immediate success or wait too long
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
-// Immediately declaring success without waiting
+// Immediately declaring success without waiting - WRONG
+// OR waiting longer than 30 seconds - ALSO WRONG
 ```
 
 ## Integration with Copilot Framework

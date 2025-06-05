@@ -12,6 +12,7 @@ description: 'Complete testing workflow with proper task completion verification
 - [Git Workflow Instructions](../instructions/git-workflow.instructions.md)
 - [VS Code Commands](../instructions/vscode-commands.instructions.md)
 - [PowerShell Environment](../instructions/workspace-context.instructions.md)
+- [Task Timing Patterns](../instructions/task-timing-patterns.instructions.md)
 
 ## Testing and Commit Pattern
 
@@ -27,14 +28,14 @@ When implementing features and running tests, follow this complete workflow:
 - Fix any failing tests
 - Verify all tests pass before proceeding
 
-### 3. Git Commit Phase (CRITICAL TIMING)
+### 3. Git Commit Phase (CRITICAL TIMING - MAX 30 SECONDS)
 Follow this exact pattern for git operations:
 
 ```typescript
-// ✅ CORRECT: Proper wait and verification
+// ✅ CORRECT: Efficient wait and verification (MAX 30 seconds)
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push", workspaceFolder);
-// CRITICAL: Wait sufficient time for git operations
-await new Promise(resolve => setTimeout(resolve, 8000)); // 8 seconds minimum
+// EFFICIENT: Wait reasonable time for git operations
+await new Promise(resolve => setTimeout(resolve, 10000)); // 10 seconds (sufficient for most operations)
 const output = await get_terminal_output(taskResult.id);
 
 // Verify success indicators in output
@@ -43,7 +44,10 @@ if (output.includes("Successfully pushed") || output.includes("Everything up-to-
 } else if (output.includes("error") || output.includes("failed")) {
     console.log("❌ Git operations failed:", output);
 } else {
-    console.log("⏳ Git operations may still be in progress");
+    // If still unclear, wait a bit more but don't exceed 30 seconds total
+    await new Promise(resolve => setTimeout(resolve, 5000)); // Additional 5 seconds
+    const finalOutput = await get_terminal_output(taskResult.id);
+    console.log("⏳ Git status:", finalOutput);
 }
 ```
 
@@ -54,21 +58,25 @@ if (output.includes("Successfully pushed") || output.includes("Everything up-to-
 
 ## Key Timing Guidelines
 
-### Git Operations Timing
-- **Minimum wait**: 5 seconds for small changes
-- **Standard wait**: 8 seconds for normal commits  
-- **Extended wait**: 15+ seconds for large commits with many files
+### Git Operations Timing (MAX 30 SECONDS TOTAL)
+- **Quick commits**: 5-10 seconds wait time
+- **Standard commits**: 10-15 seconds wait time  
+- **Large commits**: 15-20 seconds wait time
+- **Maximum allowed**: 30 seconds total (including verification)
 - **Always verify**: Use terminal output to confirm completion
 
 ### Terminal Command Timing
 - **npm compile**: 2-3 seconds
 - **npm test**: 5-10 seconds depending on test count
-- **Git operations**: 5-15 seconds depending on change size
+- **Git operations**: 5-20 seconds depending on change size (MAX 30 seconds)
 
 ## Common Pitfalls to Avoid
 
-❌ **DON'T**: Immediately declare git success
-❌ **DON'T**: Skip terminal output verification
+❌ **DON'T**: Immediately declare git success without waiting
+❌ **DON'T**: Skip terminal output verification  
+❌ **DON'T**: Wait longer than 30 seconds for git operations
+❌ **DON'T**: Assume failure if task takes 10-20 seconds (normal for git operations)
+✅ **DO**: Wait 10-15 seconds, verify output, then declare success or investigate
 ❌ **DON'T**: Use insufficient wait times
 ❌ **DON'T**: Ignore error indicators in output
 

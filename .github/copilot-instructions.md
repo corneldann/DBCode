@@ -22,6 +22,7 @@ This is a production-ready VS Code extension (v2.0.0+) for Amazon Redshift with 
 - ✅ Correct: `npm test; npm run compile`
 - ❌ Incorrect: `npm test && npm run compile`
 - 🚀 **Automated Git Workflow**: Use VS Code task "Git: Add, Commit & Push" for seamless git operations
+- ⏱️ **Task Timing**: Maximum 30 seconds wait for git operations; typically 10-15 seconds is sufficient
 
 ## Project Context
 
