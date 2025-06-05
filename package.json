@@ -331,6 +331,30 @@
         "icon": "$(comment-discussion)"
       },
       {
+        "command": "redshift.generatePLpgSQLProcedure",
+        "title": "Generate PL/pgSQL Procedure",
+        "category": "Redshift",
+        "icon": "$(symbol-method)"
+      },
+      {
+        "command": "redshift.generatePLpgSQLFunction",
+        "title": "Generate PL/pgSQL Function",
+        "category": "Redshift",
+        "icon": "$(symbol-function)"
+      },
+      {
+        "command": "redshift.validateRedshiftCompatibility",
+        "title": "Validate Redshift Compatibility",
+        "category": "Redshift",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "redshift.showPLpgSQLBestPractices",
+        "title": "Show PL/pgSQL Best Practices",
+        "category": "Redshift",
+        "icon": "$(book)"
+      },
+      {
         "command": "redshift.searchHistory",
         "title": "Search Query History",
         "category": "Redshift",

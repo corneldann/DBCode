@@ -58,7 +58,11 @@ import {
 	TestNLPCommand, 
 	GenerateSQLFromNLCommand, 
 	ShowCopilotSessionStatusCommand, 
-	OpenCopilotChatCommand 
+	OpenCopilotChatCommand,
+	GeneratePLpgSQLProcedureCommand,
+	GeneratePLpgSQLFunctionCommand,
+	ValidateRedshiftCompatibilityCommand,
+	ShowPLpgSQLBestPracticesCommand
 } from './commands/copilot-commands';
 
 // Global instances
@@ -244,6 +248,12 @@ function registerCommands(context: vscode.ExtensionContext): void {
 	commandRegistry.register(new GenerateSQLFromNLCommand(commandContext));
 	commandRegistry.register(new ShowCopilotSessionStatusCommand(commandContext));
 	commandRegistry.register(new OpenCopilotChatCommand(commandContext));
+	
+	// PL/pgSQL commands
+	commandRegistry.register(new GeneratePLpgSQLProcedureCommand(commandContext));
+	commandRegistry.register(new GeneratePLpgSQLFunctionCommand(commandContext));
+	commandRegistry.register(new ValidateRedshiftCompatibilityCommand(commandContext));
+	commandRegistry.register(new ShowPLpgSQLBestPracticesCommand(commandContext));
 }
 
 // Helper functions
