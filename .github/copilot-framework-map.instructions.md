@@ -36,6 +36,13 @@ description: "Master VS Code Copilot customization framework map for the Redshif
 | [🤖 AI Integration Patterns](./instructions/ai-integration-patterns.instructions.md) | `**/chat/**/*.ts, **/ai/**/*.ts` | Copilot chat participant and language model tool integration |
 | [🏠 Workspace Context](./instructions/workspace-context.instructions.md) | `**` | Project structure, file organization, and development environment |
 
+### Framework & Process Management
+| File | Scope | Description |
+|------|-------|-------------|
+| [📋 Copilot Best Practices](./instructions/copilot-best-practices.instructions.md) | `**/*.{instructions.md,prompt.md}` | VS Code Copilot customization standards and official guidelines compliance |
+| [⏱️ Task Timing Patterns](./instructions/task-timing-patterns.instructions.md) | `**/*` | Task execution timing patterns and best practices for VS Code operations |
+| [🔄 Git Workflow](./instructions/git-workflow.instructions.md) | `**/*` | Automated git workflow with VS Code tasks for seamless development |
+
 ## 🎯 Prompt Files Directory
 
 ### Development Workflows
@@ -65,6 +72,12 @@ description: "Master VS Code Copilot customization framework map for the Redshif
 | **Command Implementation** | [Command Implementation](./prompts/command-implementation.prompt.md) | CommandRegistry patterns for new commands |
 | **Feature Development** | [Feature Development](./prompts/feature-development.prompt.md) | End-to-end feature creation process |
 | **Continuous Development** | [Continuous Development](./prompts/continuous-development.prompt.md) | Ongoing development and maintenance workflows |
+
+### Framework Testing & Validation
+| Category | Files | Description |
+|----------|-------|-------------|
+| **Framework Validation** | [Copilot Framework Validation](./prompts/copilot-framework-validation.prompt.md) | Test instruction/prompt file integration and framework compliance |
+| **Environment Testing** | [PowerShell Environment Test](./prompts/powershell-environment-test.prompt.md) | Validate PowerShell syntax patterns and command compliance |
 
 ## 🛠️ VS Code Settings Configuration
 
@@ -122,6 +135,11 @@ description: "Master VS Code Copilot customization framework map for the Redshif
 - **Code Patterns**: [`typescript-patterns.instructions.md`](./instructions/typescript-patterns.instructions.md)
 - **Environment Setup**: [`workspace-context.instructions.md`](./instructions/workspace-context.instructions.md)
 
+### Framework & Process Files
+- **Copilot Best Practices**: [`copilot-best-practices.instructions.md`](./instructions/copilot-best-practices.instructions.md)
+- **Task Timing**: [`task-timing-patterns.instructions.md`](./instructions/task-timing-patterns.instructions.md)
+- **Git Workflow**: [`git-workflow.instructions.md`](./instructions/git-workflow.instructions.md)
+
 ### Specialized Workflows
 - **Database Integration**: [`database-patterns.instructions.md`](./instructions/database-patterns.instructions.md)
 - **Security Implementation**: [`security-patterns.instructions.md`](./instructions/security-patterns.instructions.md)
@@ -133,13 +151,13 @@ description: "Master VS Code Copilot customization framework map for the Redshif
 
 ## 📊 Framework Metrics
 
-- **Total Instruction Files**: 7 (covering all development aspects)
-- **Total Prompt Files**: 18 (specialized workflows and templates)
-- **Coverage Areas**: Development, Testing, Debugging, Database, Security, Performance, UI
+- **Total Instruction Files**: 10 (covering all development aspects, framework management, and process automation)
+- **Total Prompt Files**: 20 (specialized workflows, templates, and validation tools)
+- **Coverage Areas**: Development, Testing, Debugging, Database, Security, Performance, UI, Framework Management, Validation
 - **VS Code Integration**: Full compliance with official Copilot customization standards
 
 ---
 
 > 💡 **Pro Tip**: This framework follows the official VS Code Copilot customization best practices. All instruction files use proper front matter with `applyTo` patterns, and prompt files include metadata for optimal AI assistance. Reference this map whenever you need to understand the project structure or find the right template for your task.
 
-*Last Updated: Based on VS Code Copilot Customization Documentation v2025*
+*Last Updated: June 5, 2025 - Based on VS Code Copilot Customization Documentation v2025*
