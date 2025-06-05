@@ -28,6 +28,9 @@ npm install `
   ; npm run build `
   ; npm test
 
+# ✅ Automated git workflow (use VS Code task)
+# Task: "Git: Add, Commit & Push" - runs scripts/git-commit-push.ps1
+
 # ❌ WRONG - Do not use bash syntax
 npm install && npm run build && npm test
 ```

@@ -124,6 +124,9 @@ code --install-extension redshift-extension.vsix
 
 # Debug extension
 npm run debug; F5 (VS Code debug)
+
+# Automated git workflow (use VS Code task)
+# Task: "Git: Add, Commit & Push" - runs scripts/git-commit-push.ps1
 ```
 
 ### Database Testing

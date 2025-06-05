@@ -113,6 +113,10 @@ npm run package; npm run install-extension
 
 # Database testing
 npm run test:jdbc; npm run test:oauth
+
+# Automated git workflow (use VS Code task instead of manual commands)
+# Use: "Git: Add, Commit & Push" task from Command Palette
+# Script: ./scripts/git-commit-push.ps1
 ```
 
 ### VS Code Extension Commands
