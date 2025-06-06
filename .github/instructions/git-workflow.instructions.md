@@ -71,6 +71,37 @@ For custom messages, run the script directly in the terminal:
 3. **Wait efficiently** - Maximum 30 seconds, typically 5-15 seconds is sufficient
 4. **Check for error indicators** in task output before proceeding
 5. **Verify git status** after operations when possible
+6. **Use shell-based autonomous verification** for complete operation confirmation
+
+### Autonomous Verification Pattern:
+```typescript
+// COMPLETE AUTONOMOUS WORKFLOW: Git operation with shell-based verification
+const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
+await new Promise(resolve => setTimeout(resolve, 10000)); // Wait 10 seconds (sufficient for most operations)
+const output = await get_terminal_output(taskResult.id);
+
+// AUTONOMOUS VERIFICATION: Check git status via shell command
+const statusCheck = await run_in_terminal(
+    "git status --porcelain; echo 'GIT_STATUS_COMPLETE'",
+    "Verify git repository status for autonomous confirmation",
+    false
+);
+
+// AUTONOMOUS VALIDATION: Parse status output
+if (statusCheck.includes('GIT_STATUS_COMPLETE') && statusCheck.trim().split('\n').length <= 2) {
+    // Success: No uncommitted changes (clean working directory)
+    console.log("Git workflow completed successfully - clean working directory confirmed");
+} else {
+    // Handle remaining changes or errors autonomously
+    console.log("Git status check indicates remaining changes or issues");
+}
+```
+
+### Shell-Based Status Verification Commands:
+1. **Clean Status Check**: `git status --porcelain` (empty output = clean)
+2. **Commit Verification**: `git log --oneline -1` (shows latest commit)
+3. **Remote Sync Check**: `git status -uno` (checks remote sync status)
+4. **Branch Status**: `git rev-parse --abbrev-ref HEAD` (current branch)
 
 ### Example Pattern:
 ```typescript
@@ -92,6 +123,60 @@ This automated workflow is specifically designed to support:
 - Rapid iteration on instruction and prompt files
 - Seamless integration with VS Code Copilot customization workflows
 - Prevention of command execution delays that interrupt development flow
+
+## Autonomous Operation Guidelines
+For fully autonomous git operations without human intervention:
+
+### 1. Pre-Operation Validation
+```powershell
+# Check repository state before operations
+git status --porcelain | measure-object -line
+# Returns 0 lines if clean, >0 if changes exist
+```
+
+### 2. Post-Operation Verification  
+```powershell
+# Verify clean working directory after git operations
+git status --porcelain; if ($LASTEXITCODE -eq 0 -and (git status --porcelain).Count -eq 0) { 
+    Write-Host "SUCCESS: Clean working directory confirmed" 
+} else { 
+    Write-Host "WARNING: Repository state requires attention" 
+}
+```
+
+### 3. Remote Sync Confirmation
+```powershell
+# Verify remote synchronization status
+git status -uno | Select-String "Your branch is up to date"
+```
+
+### 4. Complete Autonomous Workflow
+```typescript
+// Full autonomous git workflow with verification
+async function autonomousGitWorkflow() {
+    // Execute git task
+    const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
+    await new Promise(resolve => setTimeout(resolve, 15000)); // Wait 15 seconds
+    
+    // Shell-based verification
+    const verification = await run_in_terminal(
+        "git status --porcelain; echo '---SEPARATOR---'; git log --oneline -1; echo 'VERIFICATION_COMPLETE'",
+        "Autonomous git operation verification",
+        false
+    );
+    
+    // Parse verification results
+    const parts = verification.split('---SEPARATOR---');
+    const statusOutput = parts[0].trim();
+    const commitOutput = parts[1];
+    
+    if (statusOutput === '' && commitOutput.includes('VERIFICATION_COMPLETE')) {
+        return { success: true, message: "Git workflow completed autonomously" };
+    } else {
+        return { success: false, message: "Manual intervention may be required" };
+    }
+}
+```
 
 ---
 
