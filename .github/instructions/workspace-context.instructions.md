@@ -13,28 +13,28 @@ description: "Core workspace context for VS Code Redshift extension development 
 **CRITICAL**: This workspace uses Windows with PowerShell as the default shell.
 
 #### PowerShell Command Chaining
-- ✅ **USE**: `;` for command chaining (e.g., `npm install; npm run build`)
-- ❌ **NEVER USE**: `&&` (bash/cmd syntax) - will cause errors in PowerShell
-- ✅ **USE**: `|` for piping commands
-- ✅ **USE**: `-and`, `-or` for logical operations
+- **USE**: `;` for command chaining (e.g., `npm install; npm run build`)
+- **NEVER USE**: `&&` (bash/cmd syntax) - will cause errors in PowerShell
+- **USE**: `|` for piping commands
+- **USE**: `-and`, `-or` for logical operations
 
 #### Correct PowerShell Examples
 ```powershell
-# ✅ Correct command chaining
+# Correct command chaining
 npm install; npm run build; npm test
 
-# ✅ Correct conditional execution
+# Correct conditional execution
 if ($LASTEXITCODE -eq 0) { npm run build }
 
-# ✅ Correct multi-line commands
+# Correct multi-line commands
 npm install `
   ; npm run build `
   ; npm test
 
-# ✅ Automated git workflow (use VS Code task)
+# Automated git workflow (use VS Code task)
 # Task: "Git: Add, Commit & Push" - runs scripts/git-commit-push.ps1
 
-# ❌ WRONG - Do not use bash syntax
+# WRONG - Do not use bash syntax
 npm install && npm run build && npm test
 ```
 
@@ -82,10 +82,10 @@ Organized into 6 categories:
 ## Development Context
 
 ### Current Status
-- ✅ **Production Complete**: All major features implemented
-- ✅ **Dual Copilot Integration**: Both chat participant and language model tool
-- ✅ **Enterprise Ready**: OAuth, audit logging, security compliance
-- ✅ **Test Coverage**: Comprehensive test suite with 100% pass rate
+- **Production Complete**: All major features implemented
+- **Dual Copilot Integration**: Both chat participant and language model tool
+- **Enterprise Ready**: OAuth, audit logging, security compliance
+- **Test Coverage**: Comprehensive test suite with 100% pass rate
 
 ### Enhancement Opportunities
 Focus on these areas for continuous improvement:

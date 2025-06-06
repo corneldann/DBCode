@@ -19,7 +19,7 @@ description: "Task execution timing patterns and best practices for VS Code task
 
 #### Git Commit/Push Operations
 ```typescript
-// ✅ OPTIMAL PATTERN: Efficient timing with verification
+// OPTIMAL PATTERN: Efficient timing with verification
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push", workspaceFolder);
 await new Promise(resolve => setTimeout(resolve, 10000)); // 10 seconds (sufficient for most)
 const output = await get_terminal_output(taskResult.id);
@@ -35,12 +35,12 @@ if (!output.includes("Successfully pushed") && !output.includes("up-to-date")) {
 
 #### Build and Test Operations
 ```typescript
-// ✅ BUILD TIMING: Quick verification
+// BUILD TIMING: Quick verification
 const buildResult = await run_vs_code_task("Build", workspaceFolder);
 await new Promise(resolve => setTimeout(resolve, 5000)); // 5 seconds for builds
 const buildOutput = await get_terminal_output(buildResult.id);
 
-// ✅ TEST TIMING: Allow more time for comprehensive tests
+// TEST TIMING: Allow more time for comprehensive tests
 const testResult = await run_vs_code_task("Test", workspaceFolder);
 await new Promise(resolve => setTimeout(resolve, 15000)); // 15 seconds for tests
 const testOutput = await get_terminal_output(testResult.id);
@@ -49,16 +49,16 @@ const testOutput = await get_terminal_output(testResult.id);
 ## Best Practices
 
 ### DO: Efficient Operations
-- ✅ Wait 10-15 seconds for standard git operations
-- ✅ Use terminal output verification to confirm completion
-- ✅ Implement reasonable retry logic (one additional check)
-- ✅ Proceed confidently after successful verification
+- Wait 10-15 seconds for standard git operations
+- Use terminal output verification to confirm completion
+- Implement reasonable retry logic (one additional check)
+- Proceed confidently after successful verification
 
 ### DON'T: Inefficient Patterns
-- ❌ Wait longer than 30 seconds for any single operation
-- ❌ Assume immediate completion without waiting
-- ❌ Repeatedly retry without clear success indicators
-- ❌ Block development flow with excessive wait times
+- Wait longer than 30 seconds for any single operation
+- Assume immediate completion without waiting
+- Repeatedly retry without clear success indicators
+- Block development flow with excessive wait times
 
 ## Operation-Specific Guidelines
 
@@ -82,7 +82,7 @@ const testOutput = await get_terminal_output(testResult.id);
 
 ### Timeout Management
 ```typescript
-// ✅ PROPER TIMEOUT HANDLING
+// PROPER TIMEOUT HANDLING
 const maxWaitTime = 30000; // 30 seconds max
 const checkInterval = 5000; // Check every 5 seconds
 
@@ -100,7 +100,7 @@ while (totalWaitTime < maxWaitTime && !taskCompleted) {
 }
 
 if (!taskCompleted) {
-    console.log("⚠️ Task exceeded maximum wait time, proceeding with caution");
+    console.log("WARNING: Task exceeded maximum wait time, proceeding with caution");
 }
 ```
 
@@ -131,4 +131,4 @@ if (!taskCompleted) {
 
 ---
 
-**⏱️ SUMMARY**: Keep task operations efficient with maximum 30-second wait times. Most git operations complete in 10-15 seconds. Always verify completion through terminal output rather than assuming success or failure.
+**SUMMARY**: Keep task operations efficient with maximum 30-second wait times. Most git operations complete in 10-15 seconds. Always verify completion through terminal output rather than assuming success or failure.

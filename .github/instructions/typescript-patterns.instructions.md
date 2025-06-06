@@ -13,22 +13,22 @@ description: "TypeScript development patterns and best practices for VS Code Red
 **CRITICAL**: Always use PowerShell syntax for command chaining and execution.
 
 #### Command Chaining Syntax
-- ✅ **USE**: `;` for sequential command execution
-- ❌ **NEVER USE**: `&&` (bash syntax) - causes PowerShell errors
-- ✅ **USE**: PowerShell conditional operators
+- **USE**: `;` for sequential command execution
+- **NEVER USE**: `&&` (bash syntax) - causes PowerShell errors
+- **USE**: PowerShell conditional operators
 
 #### Examples for Development Workflows
 ```powershell
-# ✅ Correct TypeScript build chain
+# Correct TypeScript build chain
 npm run compile; npm run lint; npm test
 
-# ✅ Correct testing workflow  
+# Correct testing workflow  
 npm run build; npm run test:unit; npm run test:integration
 
-# ✅ Correct development setup
+# Correct development setup
 npm install; npm run watch
 
-# ❌ WRONG - Will fail in PowerShell
+# WRONG - Will fail in PowerShell
 npm run compile && npm run lint && npm test
 ```
 

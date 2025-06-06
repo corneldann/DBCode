@@ -1,25 +1,25 @@
 # Pull Request Template
 
-## 📝 Description
+## Description
 
 Please include a summary of the changes and which issue is fixed. Include relevant motivation and context.
 
 Fixes # (issue number)
 
-## 🎯 Type of Change
+## Type of Change
 
 Please delete options that are not relevant:
 
-- [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
-- [ ] ✨ New feature (non-breaking change which adds functionality)
-- [ ] 💥 Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] 📚 Documentation update
-- [ ] 🧹 Code cleanup/refactoring
-- [ ] 🔒 Security improvement
-- [ ] ⚡ Performance improvement
-- [ ] 🧪 Test improvement
+- [ ] Bug fix (non-breaking change which fixes an issue)
+- [ ] New feature (non-breaking change which adds functionality)
+- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] Documentation update
+- [ ] Code cleanup/refactoring
+- [ ] Security improvement
+- [ ] Performance improvement
+- [ ] Test improvement
 
-## 🧪 Testing
+## Testing
 
 Please describe the tests that you ran to verify your changes:
 
@@ -36,7 +36,7 @@ Please describe the tests that you ran to verify your changes:
 - Java Version: [e.g. OpenJDK 11.0.16]
 - Node.js Version: [e.g. 18.12.0]
 
-## 📋 Checklist
+## Checklist
 
 - [ ] My code follows the style guidelines of this project
 - [ ] I have performed a self-review of my own code
@@ -47,14 +47,14 @@ Please describe the tests that you ran to verify your changes:
 - [ ] New and existing unit tests pass locally with my changes
 - [ ] Any dependent changes have been merged and published in downstream modules
 
-## 🔒 Security Considerations
+## Security Considerations
 
 - [ ] No sensitive information (credentials, tokens, etc.) is included in the code
 - [ ] Changes follow security best practices
 - [ ] No new security vulnerabilities introduced
 - [ ] OAuth/authentication changes are secure
 
-## 📚 Documentation
+## Documentation
 
 - [ ] README.md updated if needed
 - [ ] JDBC-SETUP.md updated if needed
@@ -63,7 +63,7 @@ Please describe the tests that you ran to verify your changes:
 - [ ] Code comments added for complex logic
 - [ ] JSDoc comments added for new public functions/classes
 
-## 🚀 Deployment Notes
+## Deployment Notes
 
 Any special deployment considerations:
 - Configuration changes required
@@ -71,17 +71,17 @@ Any special deployment considerations:
 - New dependencies added
 - Environment setup changes
 
-## 📸 Screenshots (if applicable)
+## Screenshots (if applicable)
 
 Add screenshots to help explain your changes.
 
-## 🔗 Related Issues
+## Related Issues
 
 List any related issues or pull requests:
 - Closes #xxx
 - Related to #xxx
 - Depends on #xxx
 
-## 💬 Additional Notes
+## Additional Notes
 
 Add any other context about the pull request here.

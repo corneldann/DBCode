@@ -36,7 +36,7 @@ description: "VS Code command development patterns and registration best practic
 
 ### Background Task Management
 ```typescript
-// ✅ CORRECT: Wait for task completion
+// CORRECT: Wait for task completion
 const taskId = await run_vs_code_task("Build Extension");
 await new Promise(resolve => setTimeout(resolve, 3000)); // Allow build time
 const output = await get_terminal_output(taskId);
@@ -44,7 +44,7 @@ if (output.includes("error") || output.includes("failed")) {
     throw new Error("Build failed");
 }
 
-// ❌ INCORRECT: Immediate assumption of success
+// INCORRECT: Immediate assumption of success
 const taskId = await run_vs_code_task("Build Extension");
 // Proceeding without verification
 ```

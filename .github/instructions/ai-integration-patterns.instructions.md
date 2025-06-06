@@ -89,22 +89,21 @@ export class RedshiftChatParticipant {
     const followups: vscode.ChatFollowup[] = [];
     
     switch (command) {
-      case 'test':
-        if (result.success) {
+      case 'test':        if (result.success) {
           followups.push({
             prompt: '@redshift query SELECT current_user, version();',
-            label: '🔍 Run test query',
+            label: 'Run test query',
             tooltip: 'Execute a simple query to verify connection'
           });
           followups.push({
             prompt: '@redshift describe schema=public',
-            label: '📊 Explore schema',
+            label: 'Explore schema',
             tooltip: 'View available tables and schemas'
           });
         } else {
           followups.push({
             prompt: '@redshift help',
-            label: '❓ Get help',
+            label: 'Get help',
             tooltip: 'View available commands and troubleshooting'
           });
         }
@@ -113,12 +112,12 @@ export class RedshiftChatParticipant {
       case 'query':
         followups.push({
           prompt: '@redshift describe table=' + this.extractTableName(result.query),
-          label: '📋 Describe table',
+          label: 'Describe table',
           tooltip: 'View table structure and metadata'
         });
         followups.push({
           prompt: '@redshift optimize query',
-          label: '⚡ Optimize query',
+          label: 'Optimize query',
           tooltip: 'Get performance optimization suggestions'
         });
         break;
@@ -126,7 +125,7 @@ export class RedshiftChatParticipant {
       case 'describe':
         followups.push({
           prompt: '@redshift query SELECT * FROM ' + result.tableName + ' LIMIT 10;',
-          label: '👀 Preview data',
+          label: 'Preview data',
           tooltip: 'View sample data from this table'
         });
         break;
@@ -146,8 +145,7 @@ export class RedshiftChatParticipant {
     } else if (result.type === 'connection_test') {
       return this.formatConnectionResult(result);
     }
-    
-    return `✅ **Operation completed successfully**\n\n${JSON.stringify(result, null, 2)}`;
+      return `**Operation completed successfully**\n\n${JSON.stringify(result, null, 2)}`;
   }
 
   /**
@@ -155,7 +153,7 @@ export class RedshiftChatParticipant {
    */
   private formatQueryResult(result: any): string {
     if (!result.data || result.data.length === 0) {
-      return '📝 **Query executed successfully** - No rows returned.';
+      return '**Query executed successfully** - No rows returned.';
     }
 
     const headers = result.columns.map((col: any) => col.name).join(' | ');
@@ -165,7 +163,7 @@ export class RedshiftChatParticipant {
       .map((row: any[]) => row.map(cell => cell?.toString() || 'NULL').join(' | '))
       .join('\n');
 
-    let markdown = `📊 **Query Results** (${result.data.length} rows)\n\n`;
+    let markdown = `**Query Results** (${result.data.length} rows)\n\n`;
     markdown += `| ${headers} |\n`;
     markdown += `| ${separator} |\n`;
     markdown += `${rows}\n`;
@@ -181,17 +179,17 @@ export class RedshiftChatParticipant {
    * Formats error responses with actionable guidance
    */
   private formatErrorResponse(analysis: ErrorAnalysis): string {
-    let response = `❌ **${analysis.type}**: ${analysis.message}\n\n`;
+    let response = `**${analysis.type}**: ${analysis.message}\n\n`;
     
     if (analysis.suggestions.length > 0) {
-      response += '💡 **Suggestions:**\n';
+      response += '**Suggestions:**\n';
       analysis.suggestions.forEach((suggestion, index) => {
         response += `${index + 1}. ${suggestion}\n`;
       });
     }
     
     if (analysis.helpCommand) {
-      response += `\n🔗 For more help: \`@redshift ${analysis.helpCommand}\``;
+      response += `\nFor more help: \`@redshift ${analysis.helpCommand}\``;
     }
     
     return response;

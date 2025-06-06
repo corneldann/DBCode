@@ -6,9 +6,9 @@ description: 'Create comprehensive unit tests for the Redshift extension compone
 
 # Comprehensive Test Creation Workflow
 
-**📖 Testing Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for test-focused agent workflows.
+**Testing Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for test-focused agent workflows.
 
-**🔗 Reference Patterns**:
+**Reference Patterns**:
 - [Development Guidelines](../instructions/redshift-extension-dev.instructions.md)
 - [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
 - [Testing Workflow](./testing-workflow.prompt.md)

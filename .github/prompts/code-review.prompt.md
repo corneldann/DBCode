@@ -183,10 +183,10 @@ npm run build
 
 ### Security Issues
 ```typescript
-// ❌ BAD: Logging sensitive information
+// BAD: Logging sensitive information
 console.log(`Connection string: ${connectionString}`);
 
-// ✅ GOOD: Logging without sensitive data
+// GOOD: Logging without sensitive data
 auditLogger.logEvent({
     eventType: 'connection',
     action: 'connection_attempt',
@@ -196,10 +196,10 @@ auditLogger.logEvent({
 
 ### Performance Issues
 ```typescript
-// ❌ BAD: Synchronous database operations
+// BAD: Synchronous database operations
 const result = database.executeQuerySync(query);
 
-// ✅ GOOD: Asynchronous with proper error handling
+// GOOD: Asynchronous with proper error handling
 try {
     const result = await queryExecutor.executeQuery(query, {
         timeout: 30000,
@@ -212,12 +212,12 @@ try {
 
 ### Error Handling Issues
 ```typescript
-// ❌ BAD: Generic error handling
+// BAD: Generic error handling
 catch (error) {
     throw error;
 }
 
-// ✅ GOOD: Comprehensive error handling
+// GOOD: Comprehensive error handling
 catch (error) {
     auditLogger.logError({
         action: 'query_execution',

@@ -62,7 +62,7 @@ If you have technical suggestions or are willing to contribute, please describe:
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 **What documentation is missing or unclear?**
 A clear description of what documentation needs improvement.
@@ -86,7 +86,7 @@ A clear description of the documentation improvement.
 
 ## 🔒 Security Issue
 
-**⚠️ IMPORTANT: Do not report security vulnerabilities in public issues!**
+**IMPORTANT: Do not report security vulnerabilities in public issues!**
 
 Please report security issues privately by:
 1. Emailing the maintainers (if contact info is available)

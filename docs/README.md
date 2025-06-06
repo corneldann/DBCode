@@ -1,6 +1,6 @@
-# 📚 VS Code Redshift Extension Documentation
+# VS Code Redshift Extension Documentation
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 ```bash
@@ -15,14 +15,14 @@ code --install-extension vscode-redshift-copilot-tool-1.2.0.vsix
 
 ---
 
-## 📁 Documentation Structure
+## Documentation Structure
 
-### 📖 **Core Documentation**
+### **Core Documentation**
 - [`TESTING.md`](./TESTING.md) - Complete testing guide and procedures
 - [`PROJECT-STATUS.md`](./PROJECT-STATUS.md) - Current status and version history
 - [`DEVELOPMENT.md`](./DEVELOPMENT.md) - Architecture and development guide
 
-### 📂 **Additional Resources**
+### **Additional Resources**
 - [`development/`](./development/) - Technical implementation notes
 - [`archive/`](./archive/) - Historical documentation and status reports
 - [`tests/`](./tests/) - Test configuration files

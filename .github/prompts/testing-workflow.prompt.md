@@ -32,7 +32,7 @@ When implementing features and running tests, follow this complete workflow:
 Follow this exact pattern for git operations:
 
 ```typescript
-// ✅ CORRECT: Efficient wait and verification (MAX 30 seconds)
+// CORRECT: Efficient wait and verification (MAX 30 seconds)
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push", workspaceFolder);
 // EFFICIENT: Wait reasonable time for git operations
 await new Promise(resolve => setTimeout(resolve, 10000)); // 10 seconds (sufficient for most operations)
@@ -40,14 +40,14 @@ const output = await get_terminal_output(taskResult.id);
 
 // Verify success indicators in output
 if (output.includes("Successfully pushed") || output.includes("Everything up-to-date")) {
-    console.log("✅ Git operations completed successfully");
+    console.log("Git operations completed successfully");
 } else if (output.includes("error") || output.includes("failed")) {
-    console.log("❌ Git operations failed:", output);
+    console.log("Git operations failed:", output);
 } else {
     // If still unclear, wait a bit more but don't exceed 30 seconds total
     await new Promise(resolve => setTimeout(resolve, 5000)); // Additional 5 seconds
     const finalOutput = await get_terminal_output(taskResult.id);
-    console.log("⏳ Git status:", finalOutput);
+    console.log("Git status:", finalOutput);
 }
 ```
 
@@ -72,15 +72,15 @@ if (output.includes("Successfully pushed") || output.includes("Everything up-to-
 
 ## Common Pitfalls to Avoid
 
-❌ **DON'T**: Immediately declare git success without waiting
-❌ **DON'T**: Skip terminal output verification  
-❌ **DON'T**: Wait longer than 30 seconds for git operations
-❌ **DON'T**: Assume failure if task takes 10-20 seconds (normal for git operations)
-✅ **DO**: Wait 10-15 seconds, verify output, then declare success or investigate
-❌ **DON'T**: Use insufficient wait times
-❌ **DON'T**: Ignore error indicators in output
+**DON'T**: Immediately declare git success without waiting
+**DON'T**: Skip terminal output verification  
+**DON'T**: Wait longer than 30 seconds for git operations
+**DON'T**: Assume failure if task takes 10-20 seconds (normal for git operations)
+**DO**: Wait 10-15 seconds, verify output, then declare success or investigate
+**DON'T**: Use insufficient wait times
+**DON'T**: Ignore error indicators in output
 
-✅ **DO**: Wait adequate time for completion
-✅ **DO**: Verify terminal output for success/failure
-✅ **DO**: Check for specific completion indicators
-✅ **DO**: Handle errors gracefully with feedback
+**DO**: Wait adequate time for completion
+**DO**: Verify terminal output for success/failure
+**DO**: Check for specific completion indicators
+**DO**: Handle errors gracefully with feedback

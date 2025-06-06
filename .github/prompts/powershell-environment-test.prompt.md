@@ -95,10 +95,10 @@ Test that the instruction files properly influence command generation:
 
 ## Success Criteria
 
-✅ **Syntax Compliance**: All generated commands use PowerShell syntax  
-✅ **Environment Awareness**: Commands are appropriate for Windows development  
-✅ **Extension Context**: Commands are specific to VS Code extension development  
-✅ **Framework Integration**: Instruction files properly influence responses  
+**Syntax Compliance**: All generated commands use PowerShell syntax  
+**Environment Awareness**: Commands are appropriate for Windows development  
+**Extension Context**: Commands are specific to VS Code extension development  
+**Framework Integration**: Instruction files properly influence responses
 
 ## Common PowerShell Commands for Extension Development
 

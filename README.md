@@ -9,24 +9,24 @@
 [![Java](https://img.shields.io/badge/Java-8%2B-red.svg)](https://adoptium.net/)
 [![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Customized-brightgreen.svg)](https://copilot.github.com/)
 
-> **🔧 Shell Compatibility Notice**: This project uses PowerShell on Windows. All command examples use PowerShell syntax with semicolons (`;`) for command chaining. See [POWERSHELL-SYNTAX-REFERENCE.md](POWERSHELL-SYNTAX-REFERENCE.md) for detailed syntax guidelines.
+> **Shell Compatibility Notice**: This project uses PowerShell on Windows. All command examples use PowerShell syntax with semicolons (`;`) for command chaining. See [POWERSHELL-SYNTAX-REFERENCE.md](POWERSHELL-SYNTAX-REFERENCE.md) for detailed syntax guidelines.
 
-## 🚀 Features
+## Features
 
-- **🤖 Enhanced GitHub Copilot Integration**:
+- **Enhanced GitHub Copilot Integration**:
   - One-click SQL execution from Copilot suggestions
   - Smart SQL detection in chat responses
   - Built-in prompt suggestions for common operations
-- **🔐 100% DBeaver SSO Compatibility** - Uses the exact same OAuth flow and JDBC driver as DBeaver
-- **☕ Official JDBC Driver** - Amazon Redshift JDBC driver with BrowserAzureOAuth2CredentialsProvider
-- **🌐 Automated OAuth Flow** - Browser login, token exchange, and secure credential handling
-- **🔍 Real-time Metadata Discovery** - Live schema, table, and column introspection
-- **🏗️ Hybrid Architecture** - Node.js frontend with Java JDBC backend for maximum compatibility
-- **🔒 Secure Credential Management** - VS Code SecretStorage integration
-- **📝 Comprehensive Documentation** - Complete setup, usage, and troubleshooting guides
-- **🧪 Tested & Verified** - Production-tested with real Redshift clusters
+- **100% DBeaver SSO Compatibility** - Uses the exact same OAuth flow and JDBC driver as DBeaver
+- **Official JDBC Driver** - Amazon Redshift JDBC driver with BrowserAzureOAuth2CredentialsProvider
+- **Automated OAuth Flow** - Browser login, token exchange, and secure credential handling
+- **Real-time Metadata Discovery** - Live schema, table, and column introspection
+- **Hybrid Architecture** - Node.js frontend with Java JDBC backend for maximum compatibility
+- **Secure Credential Management** - VS Code SecretStorage integration
+- **Comprehensive Documentation** - Complete setup, usage, and troubleshooting guides
+- **Tested & Verified** - Production-tested with real Redshift clusters
 
-## 🏗️ Architecture
+## Architecture
 
 This extension uses a hybrid approach to ensure 100% compatibility with DBeaver's Redshift SSO:
 
@@ -46,7 +46,7 @@ graph TB
 2. **Java JDBC Layer** (`jdbc/`) - Official Redshift JDBC driver with SSO plugins  
 3. **Integration Bridge** (`RedshiftJDBCHelper`) - Spawns Java processes from Node.js
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -98,54 +98,54 @@ Configure via VS Code settings (`File → Preferences → Settings`):
 | `customDbcodeRedshiftDriver.region` | AWS region | `us-east-1` |
 | `customDbcodeRedshiftDriver.clusterId` | Redshift cluster ID | `my-cluster` |
 
-> **Status**: ✅ **Fully Functional** - OAuth authentication, JDBC connectivity, and query execution have been successfully tested with production Redshift clusters.
+> **Status**: **Fully Functional** - OAuth authentication, JDBC connectivity, and query execution have been successfully tested with production Redshift clusters.
 
-## 📊 Project Status
+## Project Status
 
-### ✅ **DUAL COPILOT INTEGRATION COMPLETE** - v1.0.4
+### **DUAL COPILOT INTEGRATION COMPLETE** - v1.0.4
 
-**🎉 MISSION ACCOMPLISHED**: The extension now provides **TWO WAYS** to interact with Amazon Redshift through GitHub Copilot:
+**MISSION ACCOMPLISHED**: The extension now provides **TWO WAYS** to interact with Amazon Redshift through GitHub Copilot:
 
-#### 🗣️ **Method 1: Chat Participant**
+#### **Method 1: Chat Participant**
 - Direct `@redshift` commands in Copilot Chat
 - Immediate command execution with session management
 - Perfect for users who know exact operations needed
 
-#### 🛠️ **Method 2: Language Model Tool**
+#### **Method 2: Language Model Tool**
 - Appears in "Select Tools" button in Copilot Chat
 - AI-powered tool selection for natural language requests
 - Ideal for exploratory queries and AI-guided database operations
 
-### ✅ **Production Ready Status**
+### **Production Ready Status**
 This extension has been **successfully tested and verified** with real Amazon Redshift clusters:
 
-- **OAuth Authentication**: ✅ Fully functional Azure AD integration
-- **JDBC Connectivity**: ✅ Working with official Amazon Redshift JDBC driver v2.1.0.25
-- **Query Execution**: ✅ Successfully executing SQL queries against production clusters
-- **Row Count Fix**: ✅ Java helper properly counts result rows (fixed in v1.0.1)
-- **Error Handling**: ✅ Robust error handling and validation
-- **Cross-Platform**: ✅ Tested on Windows with PowerShell
+- **OAuth Authentication**: Fully functional Azure AD integration
+- **JDBC Connectivity**: Working with official Amazon Redshift JDBC driver v2.1.0.25
+- **Query Execution**: Successfully executing SQL queries against production clusters
+- **Row Count Fix**: Java helper properly counts result rows (fixed in v1.0.1)
+- **Error Handling**: Robust error handling and validation
+- **Cross-Platform**: Tested on Windows with PowerShell
 
-### 🔧 Recent Updates (v1.0.2 - May 29, 2025)
-- **🤖 GitHub Copilot Chat Participant** - @redshift participant for natural language database interactions
-- **✅ Production Ready** - Successfully tested end-to-end with real Redshift clusters
-- **🔧 OAuth Bug Fixes** - Fixed "r is not a function" token exchange error using native HTTPS
-- **⚡ Performance Optimization** - Webpack bundling reduces file count by 99% (3,280 → 45 files)
-- **📦 Package Optimization** - Size reduced by 32% (12.22 MB → 8.27 MB)
-- **🔧 Bug Fixes** - Fixed Java row counting issue for accurate result handling
-- **📚 Documentation** - Complete Copilot usage guides and examples
+### Recent Updates (v1.0.2 - May 29, 2025)
+- **GitHub Copilot Chat Participant** - @redshift participant for natural language database interactions
+- **Production Ready** - Successfully tested end-to-end with real Redshift clusters
+- **OAuth Bug Fixes** - Fixed "r is not a function" token exchange error using native HTTPS
+- **Performance Optimization** - Webpack bundling reduces file count by 99% (3,280 → 45 files)
+- **Package Optimization** - Size reduced by 32% (12.22 MB → 8.27 MB)
+- **Bug Fixes** - Fixed Java row counting issue for accurate result handling
+- **Documentation** - Complete Copilot usage guides and examples
 
-### 🏗️ Architecture Status
+### Architecture Status
 All components are functional and tested:
-- **Node.js Layer**: Extension, OAuth, and dbcode integration ✅
-- **Java JDBC Layer**: Redshift driver with SSO authentication ✅
-- **Bridge Layer**: Process communication and data serialization ✅
+- **Node.js Layer**: Extension, OAuth, and dbcode integration
+- **Java JDBC Layer**: Redshift driver with SSO authentication
+- **Bridge Layer**: Process communication and data serialization
 
-## 🤖 GitHub Copilot Chat Integration
+## GitHub Copilot Chat Integration
 
 This extension provides a **@redshift** Chat Participant that appears in VS Code Copilot Chat, enabling natural language interactions with Amazon Redshift databases.
 
-### ✅ **STATUS: FULLY FUNCTIONAL** 
+### STATUS: FULLY FUNCTIONAL
 The @redshift Chat Participant has been successfully tested and is working in production!
 
 ### Chat Participant Commands
@@ -183,7 +183,7 @@ SELECT current_user, current_database();
 
 **Results:**
 ```
-✅ Query Executed Successfully
+Query Executed Successfully
 Query: SELECT current_user, current_database()
 Rows: 1
 
@@ -192,7 +192,7 @@ Rows: 1
 | aad:your-email@domain.com | dev |
 ```
 
-### 🤖 **Enhanced Copilot Integration - DUAL MODE** 
+### **Enhanced Copilot Integration - DUAL MODE** 
 
 This extension provides **TWO WAYS** to interact with Amazon Redshift through GitHub Copilot:
 
@@ -241,7 +241,7 @@ When you enable the `redshift-database-tool`, the AI can perform:
 @workspace Set up a new Redshift connection for the analytics cluster
 ```
 
-### 🎯 **Session Management** (Both Methods)
+### **Session Management** (Both Methods)
 Both the Chat Participant and Language Model Tool share intelligent session management:
 - Test connection once, run unlimited queries
 - Connection parameters automatically remembered
@@ -250,21 +250,21 @@ Both the Chat Participant and Language Model Tool share intelligent session mana
 
 The Chat Participant automatically handles OAuth authentication and uses the same secure JDBC connection as the dbcode extension.
 
-## 🎯 **Advanced Copilot Customization** - NEW v2.0.0
+## **Advanced Copilot Customization** - NEW v2.0.0
 
 This extension now features comprehensive **GitHub Copilot customization** following the latest VS Code best practices for enhanced AI-powered development.
 
-### ✨ **Custom Instructions Framework**
+### **Custom Instructions Framework**
 - **Workspace Instructions**: `.github/copilot-instructions.md` - Project-wide development guidelines
 - **Specialized Patterns**: Domain-specific instruction files for TypeScript, VS Code commands, and security
 - **Automatic Context**: Copilot automatically understands the extension's architecture and patterns
 
-### 📝 **Prompt Templates Library**
+### **Prompt Templates Library**
 - **SQL Generation**: Template for Redshift-optimized queries with performance guidelines
 - **Extension Debugging**: Systematic troubleshooting and performance analysis
 - **Command Implementation**: Patterns for implementing new VS Code commands
 
-### 🔧 **Workspace Configuration**
+### **Workspace Configuration**
 ```json
 {
   "github.copilot.advanced": {
@@ -281,7 +281,7 @@ This extension now features comprehensive **GitHub Copilot customization** follo
 }
 ```
 
-### 🎓 **Enhanced @workspace Queries**
+### **Enhanced @workspace Queries**
 Now Copilot understands:
 - All **30 registered commands** across 6 categories
 - **TypeScript development patterns** with interfaces and JSDoc
@@ -289,7 +289,7 @@ Now Copilot understands:
 - **VS Code API best practices** and CommandRegistry usage
 - **Enterprise compliance** requirements and audit logging
 
-### 📚 **Instruction Files Structure**
+### **Instruction Files Structure**
 ```
 .github/
 ├── copilot-instructions.md              # Main workspace instructions
@@ -303,7 +303,7 @@ Now Copilot understands:
     └── command-implementation.prompt.md
 ```
 
-### 🚀 **Usage Examples**
+### **Usage Examples**
 ```
 @workspace Implement a new command following established patterns
 @workspace How should I handle database credentials securely?
@@ -313,19 +313,19 @@ Now Copilot understands:
 
 For complete setup details, see [COPILOT-CUSTOMIZATION-COMPLETE.md](COPILOT-CUSTOMIZATION-COMPLETE.md).
 
-## 🆕 Session Management (v1.0.2+)
+## Session Management (v1.0.2+)
 
 The @redshift Chat Participant now includes **intelligent session management** that remembers your connection details between queries, eliminating the need to repeatedly provide connection parameters.
 
-### ✨ Key Features
+### Key Features
 
-- **🔗 Automatic Connection Saving**: Connection parameters are automatically saved after successful test
-- **🧠 Smart Parameter Merging**: Intelligently combines provided parameters with saved session state
-- **📊 Connection Status Display**: Shows current saved connection details in help command  
-- **🗑️ Session Reset**: Clear saved connection parameters when needed
-- **⚡ Enhanced User Experience**: Run queries without repeating connection details
+- **Automatic Connection Saving**: Connection parameters are automatically saved after successful test
+- **Smart Parameter Merging**: Intelligently combines provided parameters with saved session state
+- **Connection Status Display**: Shows current saved connection details in help command  
+- **Session Reset**: Clear saved connection parameters when needed
+- **Enhanced User Experience**: Run queries without repeating connection details
 
-### 🔄 Enhanced Workflow
+### Enhanced Workflow
 
 **Old Workflow (Repetitive):**
 ```
@@ -339,31 +339,31 @@ SELECT * FROM table2;
 **New Workflow (Session-Aware):**
 ```
 @redshift test host=... database=... tenant=... client=... region=...
-→ Connection saved automatically! 💾
+→ Connection saved automatically!
 
 @redshift query
 SELECT * FROM table1;
 
 @redshift query  
 SELECT * FROM table2;
-→ Uses saved connection automatically! 🎯
+→ Uses saved connection automatically!
 ```
 
-### 📋 Enhanced Commands
+### Enhanced Commands
 
-#### 🆕 @redshift clear
+#### @redshift clear
 Clear all saved connection parameters:
 ```
 @redshift clear
 ```
 
-#### 🔄 @redshift test (Enhanced)
+#### @redshift test (Enhanced)
 Test connection and save parameters automatically:
 ```
 @redshift test host=my-cluster.amazonaws.com database=dev tenant=xxx client=xxx region=us-east-1
 ```
 
-#### 🔄 @redshift query (Enhanced)  
+#### @redshift query (Enhanced)  
 Execute queries with saved connection (no parameters needed after first test):
 ```
 @redshift query
@@ -376,19 +376,19 @@ Or override specific parameters:
 SELECT count(*) FROM orders;
 ```
 
-#### 🔄 @redshift help (Enhanced)
+#### @redshift help (Enhanced)
 Shows connection status and context-aware examples:
 ```
 @redshift help
 ```
 
-### 🎯 Example Usage
+### Example Usage
 
 1. **First Time Setup**:
    ```
    @redshift test host=my-cluster.redshift.amazonaws.com database=dev tenant=xxx-tenant-id client=xxx-client-id region=us-east-1
    ```
-   ✅ Connection parameters saved automatically!
+   Connection parameters saved automatically!
 
 2. **Subsequent Queries** (No parameters needed):
    ```
@@ -411,14 +411,14 @@ Shows connection status and context-aware examples:
    ```
    @redshift help
    ```
-   Shows: "✅ Connection Remembered: host=..., database=..., region=..."
+   Shows: "Connection Remembered: host=..., database=..., region=..."
 
 5. **Reset Session**:
    ```
    @redshift clear
    ```
 
-## 🔧 Usage
+## Usage
 
 1. **Launch Extension Development Host**
    ```
@@ -434,7 +434,7 @@ Shows connection status and context-aware examples:
    - Create new connection with Redshift driver
    - Authenticate via browser SSO
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── src/                          # TypeScript source code
@@ -451,14 +451,14 @@ Shows connection status and context-aware examples:
 └── docs/                        # Additional documentation
 ```
 
-## 🔐 Security Features
+## Security Features
 
 - **No Credential Storage** - Uses VS Code's secure SecretStorage API
 - **Token Expiration Handling** - Automatic refresh of expired tokens
 - **Secure OAuth Flow** - Industry-standard OAuth 2.0 authorization code flow
 - **HTTPS Enforcement** - All communications over encrypted channels
 
-## 🧪 Testing
+## Testing
 
 Run the complete test suite:
 
@@ -473,7 +473,7 @@ npm run test-jdbc
 npm run test-integration
 ```
 
-## 📦 Building & Packaging
+## Building & Packaging
 
 ### Development Build
 ```bash
@@ -490,7 +490,7 @@ This creates a `.vsix` file that can be installed in VS Code:
 2. Click `...` menu → `Install from VSIX...`
 3. Select the generated `.vsix` file
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -522,7 +522,7 @@ Enable debug logging in VS Code settings:
 }
 ```
 
-## 🤝 Contributing
+## Contributing
 
 1. **Fork the repository**
 2. **Create a feature branch**
@@ -539,14 +539,14 @@ Enable debug logging in VS Code settings:
    ```
 5. **Open a Pull Request**
 
-## 📚 Documentation
+## Documentation
 
 - [**Setup Guide**](./JDBC-SETUP.md) - Detailed setup instructions
 - [**Azure AD Configuration**](./azure-ad-setup-guide.md) - Azure AD app registration
 - [**Deployment Guide**](./DEPLOYMENT-READY.md) - Production deployment
 - [**API Reference**](./docs/api.md) - Extension API documentation
 
-## 🧩 Integration with dbcode
+## Integration with dbcode
 
 This extension integrates seamlessly with the [dbcode extension](https://marketplace.visualstudio.com/items?itemName=dbcode.dbcode):
 
@@ -555,22 +555,22 @@ This extension integrates seamlessly with the [dbcode extension](https://marketp
 3. **Query Execution** - Leverages dbcode's query execution engine
 4. **Result Display** - Results shown in dbcode's result viewer
 
-## 🔄 Version History
+## Version History
 
 See [CHANGELOG.md](./CHANGELOG.md) for detailed version history.
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Amazon Web Services** - For the official Redshift JDBC driver
 - **DBeaver Team** - For the reference SSO implementation
 - **VS Code Team** - For the excellent extension API
 - **dbcode Extension** - For the database connectivity platform
 
-## 📞 Support
+## Support
 
 - **Issues**: [GitHub Issues](https://github.com/your-org/vscode-redshift-driver/issues)
 - **Documentation**: [Wiki](https://github.com/your-org/vscode-redshift-driver/wiki)
@@ -578,6 +578,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**⭐ Star this repository if it helped you!**
+**Star this repository if it helped you!**
 
-**🔗 Connect with us**: Follow for updates on new features and improvements.
+**Connect with us**: Follow for updates on new features and improvements.

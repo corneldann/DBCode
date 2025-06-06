@@ -6,9 +6,9 @@ description: 'Comprehensive agent workflow for VS Code Redshift extension develo
 
 # Agent Workflow Template - VS Code Redshift Extension
 
-**📖 Agent Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for agent mode workflows.
+**Agent Guidelines**: Follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for agent mode workflows.
 
-**🔗 Reference Instructions**:
+**Reference Instructions**:
 - [Development Guidelines](../instructions/redshift-extension-dev.instructions.md)
 - [TypeScript Patterns](../instructions/typescript-patterns.instructions.md)
 - [Git Workflow](../instructions/git-workflow.instructions.md)
@@ -18,7 +18,7 @@ You are an AI agent working on the **production-ready VS Code Redshift extension
 ## Agent Context
 
 ### Extension Overview
-- **Status**: ✅ Production Complete with 30 registered commands
+- **Status**: Production Complete with 30 registered commands
 - **Integration**: Dual Copilot (Chat Participant `@redshift` + Language Model Tool)
 - **Architecture**: 8,000+ lines across 40+ TypeScript files
 - **Test Coverage**: 17/17 tests passing (100% success rate)

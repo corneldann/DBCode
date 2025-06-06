@@ -103,7 +103,7 @@ Ensure these settings are enabled in workspace `.vscode/settings.json`:
 ### Example References
 ```markdown
 <!-- In prompt files -->
-**🔗 Apply patterns from**:
+**Apply patterns from**:
 - [TypeScript Guidelines](../instructions/typescript-patterns.instructions.md)
 - [Security Patterns](../instructions/security-patterns.instructions.md)
 

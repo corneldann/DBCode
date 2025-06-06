@@ -39,13 +39,13 @@ For custom messages, run the script directly in the terminal:
 ```
 
 ## Script Features
-- ✅ Automatic git status checking
-- ✅ Shows changes before committing
-- ✅ Adds all changes to staging
-- ✅ Creates timestamped commit
-- ✅ Pushes to remote repository
-- ✅ Comprehensive error handling
-- ✅ Visual progress indicators
+- Automatic git status checking
+- Shows changes before committing
+- Adds all changes to staging
+- Creates timestamped commit
+- Pushes to remote repository
+- Comprehensive error handling
+- Visual progress indicators
 
 ## Benefits
 - **No Blocking**: Eliminates command execution delays in AI assistants
@@ -74,13 +74,13 @@ For custom messages, run the script directly in the terminal:
 
 ### Example Pattern:
 ```typescript
-// ✅ CORRECT: Wait for completion and verify (MAX 30 seconds)
+// CORRECT: Wait for completion and verify (MAX 30 seconds)
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
 await new Promise(resolve => setTimeout(resolve, 10000)); // Wait 10 seconds (sufficient for most operations)
 const output = await get_terminal_output(taskResult.id);
 // Verify success in output before proceeding
 
-// ❌ INCORRECT: Don't assume immediate success or wait too long
+// INCORRECT: Don't assume immediate success or wait too long
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
 // Immediately declaring success without waiting - WRONG
 // OR waiting longer than 30 seconds - ALSO WRONG
