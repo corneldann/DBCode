@@ -3,11 +3,17 @@
 > A production-ready VS Code extension that adds Amazon Redshift connectivity to the dbcode extension with 100% DBeaver SSO compatibility and integrated GitHub Copilot tool support.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![VS Code](https://img.shields.io/badge/VS%20Code-1.95%2B-blue.svg)](https://code.visualstudio.com/)
-[![Version](https://img.shields.io/badge/Version-2.0.0-brightgreen.svg)](COPILOT-CUSTOMIZATION-COMPLETE.md)
+[![VS Code](https://img.shields.io/badge/VS%20Code-1.85.0+-blue.svg)](https://code.visualstudio.com/)
+[![Version](https://img.shields.io/badge/Version-1.2.2-brightgreen.svg)](docs/PROJECT-STATUS.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
 [![Java](https://img.shields.io/badge/Java-8%2B-red.svg)](https://adoptium.net/)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Customized-brightgreen.svg)](https://copilot.github.com/)
+[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Optimized-brightgreen.svg)](https://copilot.github.com/)
+![Extension Status](https://img.shields.io/badge/Extension-Production%20Ready-green)
+![Framework](https://img.shields.io/badge/Framework-Optimized-blue)
+![Tests](https://img.shields.io/badge/Tests-17%2F17%20Passing-brightgreen)
+![Bundle Size](https://img.shields.io/badge/Bundle-50.04%20KB-blue)
+
+> **📊 Status**: Production Ready v1.2.2 | **📚 Docs**: [Full Status](docs/PROJECT-STATUS.md) | **🏗️ Dev Guide**: [Architecture](docs/DEVELOPMENT.md) | **🧪 Testing**: [Procedures](docs/TESTING.md)
 
 > **Shell Compatibility Notice**: This project uses PowerShell on Windows. All command examples use PowerShell syntax with semicolons (`;`) for command chaining. See [POWERSHELL-SYNTAX-REFERENCE.md](POWERSHELL-SYNTAX-REFERENCE.md) for detailed syntax guidelines.
 
