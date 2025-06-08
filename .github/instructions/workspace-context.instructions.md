@@ -1,11 +1,60 @@
 ---
 applyTo: "src/**/*.ts"
-description: "Core workspace context for VS Code Redshift extension TypeScript development"
+description: "Core workspace context for VS Code Redshift extension TypeScript development with documentation pollution prevention"
 ---
 
 # Workspace Context and Architecture
 
 **Reference**: Follow [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for instruction file best practices.
+
+## ⚠️ CRITICAL: Documentation Pollution Prevention
+
+### Status File Creation Rules
+**NEVER CREATE NEW STATUS FILES** - This project implements web documentation best practices:
+
+#### Prohibited File Types
+- ❌ No new `*complete*.md`, `*success*.md`, `*accomplished*.md` files
+- ❌ No new `*mission*.md`, `*status*.md`, `*progress*.md` files  
+- ❌ No new `*milestone*.md`, `*update*.md`, `*summary*.md` files
+- ❌ No duplicate documentation or redundant status tracking
+
+#### Required Status Update Protocol
+Instead of creating files, use these methods:
+
+1. **Update Existing Files Only**:
+   - `docs/PROJECT-STATUS.md` - Single source of truth
+   - `README.md` - Status badges and quick links
+   - `package.json` - Version and description updates
+   - Source file headers - Dynamic status comments
+
+2. **Use Automated Status Tracking**:
+   - Run `Status: Update Automated Tracking` VS Code task
+   - Use git commit messages with conventional format
+   - Update status via `scripts/status-automation.ps1`
+
+3. **Proper Status Recording**:
+   ```typescript
+   // Update source file headers with status
+   // CURRENT STATUS: Production Ready v2.0.0
+   // LAST UPDATED: 2025-06-08
+   // TESTS: 17/17 passing
+   ```
+
+4. **Git-Based Progress Tracking**:
+   ```powershell
+   # Use semantic commit messages
+   git commit -m "feat(copilot): implement natural language processing MILESTONE"
+   
+   # Use automated tagging
+   .\scripts\status-automation.ps1 -Action tag
+   ```
+
+### Context Efficiency Requirements
+This extension maintains **100% context pollution elimination** for VS Code Copilot:
+- Semantic searches return only relevant source files
+- No redundant status documentation in search results
+- Optimized context targeting for instruction files
+- Archive historical documents in `docs/archive/`
 
 ## Development Environment
 

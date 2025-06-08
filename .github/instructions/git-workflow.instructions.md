@@ -1,9 +1,46 @@
 ---
 applyTo: "scripts/git-*.ps1"
-description: "Git workflow automation for PowerShell scripts and git operations"
+description: "Git workflow automation for PowerShell scripts with documentation pollution prevention"
 ---
 
 # Automated Git Workflow Instructions
+
+## ⚠️ Documentation Pollution Prevention Protocol
+
+### Commit Message Standards (CRITICAL)
+**Follow web documentation best practices** - Never create status files, use commit messages for tracking:
+
+#### Required Commit Message Format
+Use conventional commit format with status tracking:
+```powershell
+# Format: <type>(<scope>): <description> [STATUS_KEYWORD]
+# Examples:
+.\scripts\git-commit-push.ps1 "feat(copilot): implement natural language processing MILESTONE"
+.\scripts\git-commit-push.ps1 "fix(auth): resolve OAuth token refresh issue COMPLETE"
+.\scripts\git-commit-push.ps1 "docs(status): update automated tracking OPTIMIZE"
+.\scripts\git-commit-push.ps1 "test(query): add comprehensive execution tests COMPLETE"
+```
+
+#### Status Keywords for Automated Detection
+- `MILESTONE` - Major project milestone reached
+- `COMPLETE` - Feature or component completion  
+- `OPTIMIZE` - Performance or efficiency improvement
+- `BREAKING` - Breaking change requiring version bump
+- `SECURITY` - Security-related changes
+- `DEPRECATE` - Deprecation of functionality
+
+#### Prohibited Actions
+- ❌ **Never create new status files** during git operations
+- ❌ **Never generate** `*complete*.md`, `*success*.md`, `*accomplished*.md` files
+- ❌ **Never duplicate** status information across multiple files
+- ❌ **Never use** manual status file creation instead of commit messages
+
+#### Required Status Updates
+Instead of creating files, update these existing files only:
+- `docs/PROJECT-STATUS.md` - Single source of truth updates
+- `README.md` - Status badge updates only
+- `package.json` - Version and description updates
+- Source file headers - Dynamic status comments
 
 ## Overview
 The workspace includes an automated git workflow that combines add, commit, and push operations into a single VS Code task, eliminating the need for manual git commands and preventing command execution delays.

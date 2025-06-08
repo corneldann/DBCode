@@ -1,7 +1,7 @@
 ---
 mode: 'agent'
 tools: ['codebase', 'editor', 'terminal', 'workspace']
-description: 'Main entry point for all VS Code Redshift extension development - unified workflow connecting all instructions and prompts'
+description: 'Main entry point for all VS Code Redshift extension development with documentation pollution prevention'
 ---
 
 # Main Copilot Workflow - Redshift Extension Central Hub
@@ -9,6 +9,27 @@ description: 'Main entry point for all VS Code Redshift extension development - 
 **Official Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) and serves as the unified entry point for all workspace customizations.
 
 **Framework Map**: Reference the complete [Copilot Framework Map](../copilot-framework-map.instructions.md) for detailed navigation of all 11 instruction files and 21 prompt files.
+
+## ⚠️ CRITICAL: Documentation Pollution Prevention
+
+**NEVER CREATE STATUS FILES** - This workspace implements web documentation best practices:
+
+### Prohibited Actions
+- ❌ **No new status files**: `*complete*.md`, `*success*.md`, `*accomplished*.md`
+- ❌ **No mission files**: `*mission*.md`, `*milestone*.md`, `*summary*.md` 
+- ❌ **No duplicate status**: Multiple files with same information
+- ❌ **No context pollution**: Files that interfere with Copilot semantic search
+
+### Required Status Update Methods
+Instead of creating files, use these approved methods:
+
+1. **Update Existing Files**: `docs/PROJECT-STATUS.md`, `README.md`, `package.json`
+2. **Use Commit Messages**: `git commit -m "feat(copilot): implement feature MILESTONE"`
+3. **Run VS Code Tasks**: `Status: Update Automated Tracking`
+4. **Update Source Headers**: Add status comments to TypeScript files
+
+### Context Efficiency Guarantee
+This extension maintains **100% context pollution elimination** for optimal Copilot performance.
 
 ---
 

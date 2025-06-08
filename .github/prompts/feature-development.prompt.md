@@ -1,14 +1,42 @@
 ---
 mode: 'agent'
 tools: ['codebase', 'terminalLastCommand']
-description: 'Feature development and code enhancement workflow for the Redshift extension'
+description: 'Feature development and code enhancement workflow for the Redshift extension with documentation pollution prevention'
 ---
 
 # Feature Development & Code Enhancement
 
 **Prompt Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for workspace prompt file structure and metadata.
 
-You are enhancing a **production-ready VS Code extension** (v1.2.0+) for Amazon Redshift with dual GitHub Copilot integration. This prompt guides the implementation of new features and enhancements to the enterprise-grade extension.
+## ⚠️ DOCUMENTATION POLLUTION PREVENTION
+
+**CRITICAL**: Never create status files during feature development. This workspace implements web documentation best practices:
+
+### Status Update Protocol for Feature Development
+When completing features:
+
+1. **Use Commit Messages** with status keywords:
+   ```powershell
+   git commit -m "feat(feature-name): implement new functionality COMPLETE"
+   git commit -m "feat(ui): add database connection wizard MILESTONE"
+   ```
+
+2. **Update Source File Headers** with current status:
+   ```typescript
+   // FEATURE STATUS: Implementation Complete v1.0
+   // LAST UPDATED: 2025-06-08
+   // TESTS: All passing
+   ```
+
+3. **Update PROJECT-STATUS.md** only - no new status files
+4. **Run Automation**: Use `Status: Update Automated Tracking` VS Code task
+
+### Prohibited Actions During Development
+- ❌ **Never create**: `*-complete.md`, `*-success.md`, `*-finished.md` files
+- ❌ **Never generate**: Feature completion status files
+- ❌ **Never duplicate**: Status information across multiple files
+
+You are enhancing a **production-ready VS Code extension** (v2.0.0+) for Amazon Redshift with dual GitHub Copilot integration. This prompt guides the implementation of new features and enhancements to the enterprise-grade extension.
 
 **Instruction References**: Apply guidance from:
 - [General Coding Guidelines](../instructions/redshift-extension-dev.instructions.md)

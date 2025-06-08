@@ -1,11 +1,54 @@
 ---
 applyTo: "**/*.{instructions.md,prompt.md}"
-description: "VS Code Copilot customization best practices and official guidelines compliance"
+description: "VS Code Copilot customization best practices and official guidelines compliance with documentation pollution prevention"
 ---
 
 # VS Code Copilot Customization Best Practices
 
 **Official Reference**: Always consult [VS Code Copilot Customization Documentation](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for the latest guidelines and best practices.
+
+## ⚠️ CRITICAL: Context Pollution Prevention
+
+### Web Documentation Best Practices Implementation
+This project implements **zero-tolerance documentation pollution** policy:
+
+#### Absolute Prohibitions for Copilot Context
+- ❌ **NEVER CREATE**: `*complete*.md`, `*success*.md`, `*accomplished*.md` files
+- ❌ **NEVER GENERATE**: `*mission*.md`, `*status*.md`, `*progress*.md` files
+- ❌ **NEVER DUPLICATE**: Status information across multiple files
+- ❌ **NEVER POLLUTE**: VS Code Copilot context with redundant documentation
+
+#### Required Context Efficiency Standards
+This extension maintains **100% context pollution elimination**:
+- Semantic searches return only relevant source/instruction files
+- Zero redundant status documentation in search results
+- Optimized instruction file targeting with specific `applyTo` patterns
+- Historical documents properly archived in `docs/archive/`
+
+#### Mandatory Status Update Protocol
+**Single Source of Truth Principle** - Update existing files only:
+
+1. **PRIMARY STATUS FILE**: `docs/PROJECT-STATUS.md` 
+   - Only authoritative status document
+   - Automated badge updates
+   - Milestone tracking integration
+
+2. **EMBEDDED STATUS**: Source file headers
+   ```typescript
+   // CURRENT STATUS: Production Ready v2.0.0
+   // LAST UPDATED: 2025-06-08  
+   // FRAMEWORK: Optimized for VS Code Copilot
+   ```
+
+3. **GIT-BASED TRACKING**: Commit messages with status keywords
+   ```powershell
+   git commit -m "feat(copilot): implement feature MILESTONE"
+   git commit -m "fix(auth): resolve issue COMPLETE"
+   ```
+
+4. **AUTOMATED UPDATES**: VS Code tasks and scripts
+   - `Status: Update Automated Tracking` task
+   - `scripts/status-automation.ps1` for maintenance
 
 ## Instruction File Standards
 

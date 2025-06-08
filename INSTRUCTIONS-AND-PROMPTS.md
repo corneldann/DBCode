@@ -2,6 +2,30 @@
 
 This directory contains VS Code v1.100+ compatible instructions and prompt files for the Redshift extension development.
 
+## ⚠️ CRITICAL: Documentation Pollution Prevention
+
+**ZERO-TOLERANCE POLICY** - This workspace implements web documentation best practices:
+
+### Prohibited File Creation
+- ❌ **NEVER CREATE**: `*complete*.md`, `*success*.md`, `*accomplished*.md` files
+- ❌ **NEVER GENERATE**: `*mission*.md`, `*status*.md`, `*progress*.md` files
+- ❌ **NEVER DUPLICATE**: Status information across multiple files
+- ❌ **NEVER POLLUTE**: VS Code Copilot context with redundant documentation
+
+### Required Status Update Protocol
+**Single Source of Truth Principle** - Update existing files only:
+
+1. **PRIMARY STATUS FILE**: `docs/PROJECT-STATUS.md` (authoritative status document)
+2. **EMBEDDED STATUS**: Source file headers with dynamic comments
+3. **GIT-BASED TRACKING**: Commit messages with conventional format
+4. **AUTOMATED UPDATES**: VS Code tasks (`Status: Update Automated Tracking`)
+
+### Context Efficiency Guarantee
+- ✅ **100% context pollution elimination** for VS Code Copilot
+- ✅ Semantic searches return only relevant source/instruction files
+- ✅ Zero redundant status documentation in search results
+- ✅ Historical documents properly archived in `docs/archive/`
+
 ## Instructions Files (`.instructions.md`)
 
 Instructions files provide context and guidelines that are automatically applied to chat requests:
