@@ -28,17 +28,41 @@ When implementing features and running tests, follow this complete workflow:
 - Fix any failing tests
 - Verify all tests pass before proceeding
 
-### 3. Git Commit Phase (CRITICAL TIMING - MAX 30 SECONDS)
-Follow this exact pattern for git operations:
+### 3. Git Commit Phase (CRITICAL - Use VS Code Tasks)
+**ALWAYS use run_vs_code_task with get_terminal_last_command**:
 
 ```typescript
-// CORRECT: Efficient wait and verification (MAX 30 seconds)
-const taskResult = await run_vs_code_task("Git: Add, Commit & Push", workspaceFolder);
-// EFFICIENT: Wait reasonable time for git operations
-await new Promise(resolve => setTimeout(resolve, 10000)); // 10 seconds (sufficient for most operations)
-const output = await get_terminal_output(taskResult.id);
+// 1. Execute git task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-// Verify success indicators in output
+// 2. Wait for completion and check output
+const output = get_terminal_last_command()
+
+// 3. Verify success indicators
+if (output.includes("=== SUCCESS ===") && output.includes("Git workflow completed successfully!")) {
+    console.log("Git operations completed successfully");
+} else if (output.includes("error") || output.includes("failed")) {
+    console.log("Git operations failed:", output);
+    // Check specific error and provide guidance
+} else {
+    console.log("Checking git status:", output);
+}
+```
+
+**Other VS Code Tasks Available**:
+```typescript
+// Run tests
+run_vs_code_task("shell: npm: test", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+
+// Update status
+run_vs_code_task("shell: Status: Update Automated Tracking", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+
+// Create production tag
+run_vs_code_task("shell: Status: Create Production Tag", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+```
 if (output.includes("Successfully pushed") || output.includes("Everything up-to-date")) {
     console.log("Git operations completed successfully");
 } else if (output.includes("error") || output.includes("failed")) {

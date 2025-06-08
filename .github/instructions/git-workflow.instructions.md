@@ -27,11 +27,36 @@ Use the automated tagging system for milestone tracking:
 ```
 
 #### VS Code Task Integration
-Use VS Code tasks for standardized automation:
-- **Status: Create Production Tag** - Creates milestone tags with web best practices compliance
-- **Status: Create Release Tag** - Tags production-ready releases automatically
-- **Status: Create Documentation Tag** - Tags documentation improvements
-- **Status: Update Automated Tracking** - Updates badges and metrics without tagging
+**ALWAYS use run_vs_code_task with output monitoring**:
+```typescript
+// 1. Execute git workflow task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+
+// 2. Monitor completion
+get_terminal_last_command()
+
+// 3. Verify success indicators:
+// - "=== SUCCESS ==="
+// - "Git workflow completed successfully!"
+// - "All changes have been committed and pushed"
+```
+
+**Other automated tasks**:
+```typescript
+// Status updates
+run_vs_code_task("shell: Status: Update Automated Tracking", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+
+// Production tagging
+run_vs_code_task("shell: Status: Create Production Tag", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+
+// Project health verification
+run_vs_code_task("shell: Status: Verify Project Health", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+```
+
+**NEVER use run_in_terminal for git operations** - Always use VS Code tasks with output monitoring.
 
 ### Commit Message Standards (CRITICAL)
 **Follow web documentation best practices** - Never create status files, use commit messages for tracking:

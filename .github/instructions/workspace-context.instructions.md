@@ -49,12 +49,27 @@ Instead of creating files, use these methods:
    .\scripts\status-automation.ps1 -Action tag -TagType docs
    ```
 
-4. **Conventional Commit Messages**:
+4. **VS Code Task Automation Pattern**:
+   ```typescript
+   // ALWAYS use this pattern for automated tasks
+   run_vs_code_task("task-id", "workspace-folder")
+   get_terminal_last_command()  // Wait for completion and check output
+   
+   // Example: Git workflow
+   run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+   get_terminal_last_command()  // Check for "=== SUCCESS ==="
+   
+   // Example: Status updates  
+   run_vs_code_task("shell: Status: Update Automated Tracking", "c:\\Users\\ct300299\\DBCode")
+   get_terminal_last_command()  // Verify completion
+   ```
+
+5. **Conventional Commit Messages**:
    - Use `.gitmessage` template for consistent formatting
    - Include status keywords: MILESTONE, COMPLETE, OPTIMIZE
    - Reference automated tracking in commit descriptions
    - Use git commit messages with conventional format
-   - Update status via `scripts/status-automation.ps1`
+   - Update status via VS Code tasks, not manual scripts
 
 3. **Proper Status Recording**:
    ```typescript
@@ -64,13 +79,15 @@ Instead of creating files, use these methods:
    // TESTS: 17/17 passing
    ```
 
-4. **Git-Based Progress Tracking**:
-   ```powershell
-   # Use semantic commit messages
-   git commit -m "feat(copilot): implement natural language processing MILESTONE"
+6. **Git-Based Progress Tracking**:
+   ```typescript
+   // Use VS Code tasks for git operations
+   run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+   get_terminal_last_command()  // Check for completion
    
-   # Use automated tagging
-   .\scripts\status-automation.ps1 -Action tag
+   // Use automated tagging via tasks
+   run_vs_code_task("shell: Status: Create Production Tag", "c:\\Users\\ct300299\\DBCode")
+   get_terminal_last_command()  // Verify tag creation
    ```
 
 ### Context Efficiency Requirements

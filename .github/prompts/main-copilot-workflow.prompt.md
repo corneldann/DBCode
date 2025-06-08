@@ -25,13 +25,35 @@ Instead of creating files, use these approved automated methods:
 
 1. **Update Existing Files**: `docs/PROJECT-STATUS.md`, `README.md`, `package.json`
 2. **Use Commit Messages**: `git commit -m "feat(copilot): implement feature MILESTONE"`
-3. **Run Automated Status Tasks**: 
-   - `Status: Update Automated Tracking` - Updates badges and metrics
-   - `Status: Create Production Tag` - Creates milestone tags automatically
-   - `Status: Create Release Tag` - Tags production releases
-   - `Status: Create Documentation Tag` - Tags documentation improvements
-4. **Automated Git Tagging**: `scripts\status-automation.ps1 -Action tag -TagType [milestone|release|feature|docs]`
+3. **Use VS Code Tasks with Output Monitoring**:
+   - Use `run_vs_code_task` to execute tasks
+   - Check output with `get_terminal_last_command` to wait for completion
+   - Tasks: `Status: Update Automated Tracking`, `Status: Create Production Tag`, `Git: Add, Commit & Push`
+4. **Automated Git Workflow**: Use `run_vs_code_task` with `Git: Add, Commit & Push` task and monitor completion
 5. **Update Source Headers**: Add status comments to TypeScript files
+
+### VS Code Task Automation Pattern
+**Always use this pattern for task execution**:
+```typescript
+// 1. Execute task
+run_vs_code_task("task-id", "workspace-folder")
+
+// 2. Check completion and output
+get_terminal_last_command()
+
+// 3. Verify success before continuing
+// Check for success indicators in output
+```
+
+**Example Git Workflow**:
+```typescript
+// Execute git workflow
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+
+// Wait and check output
+get_terminal_last_command()
+// Look for "=== SUCCESS ===" and "Git workflow completed successfully!"
+```
 
 ### Automated Tagging System
 The project uses automated git tagging for milestone tracking:
