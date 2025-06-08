@@ -1,6 +1,6 @@
 ---
-applyTo: "**/*"
-description: "Task execution timing patterns and best practices for VS Code task operations"
+applyTo: "{.vscode/tasks.json,scripts/**/*.ps1}"
+description: "Task execution timing patterns and best practices for VS Code tasks and PowerShell scripts"
 ---
 
 # Task Timing Patterns and Guidelines

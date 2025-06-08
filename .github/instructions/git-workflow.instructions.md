@@ -1,6 +1,6 @@
 ---
-applyTo: "**/*"
-description: "Git workflow automation for seamless development with VS Code tasks"
+applyTo: "scripts/git-*.ps1"
+description: "Git workflow automation for PowerShell scripts and git operations"
 ---
 
 # Automated Git Workflow Instructions

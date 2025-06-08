@@ -1,5 +1,5 @@
 ---
-applyTo: "**/*.{ts,js,json}"
+applyTo: "src/**/*.{ts,js}"
 description: "Production VS Code extension for Amazon Redshift with dual Copilot integration (Chat Participant + Language Model Tool)"
 ---
 

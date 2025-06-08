@@ -1,6 +1,6 @@
 ---
-applyTo: "**/connection/**/*.ts"
-description: "Database operation patterns and best practices for Amazon Redshift connections"
+applyTo: "src/{connection,database,query,schema}/**/*.ts"
+description: "Database operation patterns and best practices for Amazon Redshift connections, queries, and schema operations"
 ---
 
 # Database Operation Patterns

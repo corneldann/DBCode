@@ -1,6 +1,6 @@
 ---
-applyTo: "**/*.ts"
-description: "TypeScript development patterns and best practices for VS Code Redshift extension"
+applyTo: "src/**/*.ts"
+description: "TypeScript development patterns and best practices for VS Code Redshift extension source code"
 ---
 
 # TypeScript Development Patterns for Redshift Extension

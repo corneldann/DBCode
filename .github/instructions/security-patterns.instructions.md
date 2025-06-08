@@ -1,5 +1,5 @@
 ---
-applyTo: "**/security/*.ts"
+applyTo: "src/{security,auth}/**/*.ts"
 description: "Security and compliance patterns for VS Code Redshift extension authentication and data protection"
 ---
 

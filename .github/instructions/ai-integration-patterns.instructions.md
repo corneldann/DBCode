@@ -1,5 +1,5 @@
 ---
-applyTo: "**/chat/**/*.ts"
+applyTo: "src/{chat,ai,tools}/**/*.ts"
 description: "AI integration patterns for GitHub Copilot chat participants and language model tools"
 ---
 

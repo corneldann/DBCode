@@ -1,5 +1,5 @@
 ---
-applyTo: "**/commands/*.ts"
+applyTo: "src/commands/**/*.ts"
 description: "VS Code command development patterns and registration best practices for extension commands"
 ---
 

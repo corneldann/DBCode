@@ -1,6 +1,6 @@
 ---
-applyTo: "**/*"
-description: "Core workspace context for VS Code Redshift extension development with PowerShell environment"
+applyTo: "src/**/*.ts"
+description: "Core workspace context for VS Code Redshift extension TypeScript development"
 ---
 
 # Workspace Context and Architecture
