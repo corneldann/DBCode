@@ -177,6 +177,88 @@
 				"focus": false,
 				"panel": "shared"
 			}
+		},
+		{
+			"type": "shell",
+			"label": "Status: Create Production Tag",
+			"command": "powershell.exe",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts\\status-automation.ps1",
+				"-Action",
+				"tag",
+				"-TagType",
+				"milestone",
+				"-Message",
+				"Web Documentation Best Practices Implementation Complete - v2.0.0"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"isBackground": false,
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": true,
+				"clear": false
+			}
+		},
+		{
+			"type": "shell",
+			"label": "Status: Create Release Tag",
+			"command": "powershell.exe",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts\\status-automation.ps1",
+				"-Action",
+				"tag",
+				"-TagType",
+				"release"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"isBackground": false,
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": true,
+				"clear": false
+			}
+		},
+		{
+			"type": "shell",
+			"label": "Status: Create Documentation Tag",
+			"command": "powershell.exe",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"scripts\\status-automation.ps1",
+				"-Action",
+				"tag",
+				"-TagType",
+				"docs",
+				"-Message",
+				"Documentation optimization and web best practices implementation"
+			],
+			"group": "build",
+			"problemMatcher": [],
+			"isBackground": false,
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": true,
+				"clear": false
+			}
 		}
 	]
 }

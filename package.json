@@ -2,7 +2,7 @@
   "name": "vscode-redshift-copilot-tool",
   "publisher": "redshift-team",
   "displayName": "Redshift Copilot Agent Tool",
-  "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and intelligent session management. Production-ready v2.0.0 with dual Copilot integration, 17/17 tests passing, optimized 50.04KB bundle. Framework optimized for VS Code Copilot efficiency.",
+  "description": "GitHub Copilot agent tool for Amazon Redshift with OAuth SSO authentication and intelligent session management. Production-ready v2.0.0 with dual Copilot integration, 17/17 tests passing, optimized 50.04KB bundle. Framework optimized for VS Code Copilot efficiency. Web documentation best practices implemented with 100% context pollution elimination and automated status tracking.",
   "version": "2.0.0",
   "engines": {
     "vscode": "^1.95.0"

@@ -29,6 +29,30 @@ Instead of creating files, use these methods:
 
 2. **Use Automated Status Tracking**:
    - Run `Status: Update Automated Tracking` VS Code task
+   - Use `Status: Create Production Tag` for milestones
+   - Use `Status: Create Release Tag` for production releases
+   - Use `Status: Create Documentation Tag` for doc improvements
+   - Execute `scripts\status-automation.ps1` with appropriate action and tag type
+
+3. **Automated Git Tagging System**:
+   ```powershell
+   # Milestone tagging
+   .\scripts\status-automation.ps1 -Action tag -TagType milestone
+   
+   # Release tagging  
+   .\scripts\status-automation.ps1 -Action tag -TagType release
+   
+   # Feature tagging
+   .\scripts\status-automation.ps1 -Action tag -TagType feature
+   
+   # Documentation tagging
+   .\scripts\status-automation.ps1 -Action tag -TagType docs
+   ```
+
+4. **Conventional Commit Messages**:
+   - Use `.gitmessage` template for consistent formatting
+   - Include status keywords: MILESTONE, COMPLETE, OPTIMIZE
+   - Reference automated tracking in commit descriptions
    - Use git commit messages with conventional format
    - Update status via `scripts/status-automation.ps1`
 

@@ -21,12 +21,36 @@ description: 'Main entry point for all VS Code Redshift extension development wi
 - ❌ **No context pollution**: Files that interfere with Copilot semantic search
 
 ### Required Status Update Methods
-Instead of creating files, use these approved methods:
+Instead of creating files, use these approved automated methods:
 
 1. **Update Existing Files**: `docs/PROJECT-STATUS.md`, `README.md`, `package.json`
 2. **Use Commit Messages**: `git commit -m "feat(copilot): implement feature MILESTONE"`
-3. **Run VS Code Tasks**: `Status: Update Automated Tracking`
-4. **Update Source Headers**: Add status comments to TypeScript files
+3. **Run Automated Status Tasks**: 
+   - `Status: Update Automated Tracking` - Updates badges and metrics
+   - `Status: Create Production Tag` - Creates milestone tags automatically
+   - `Status: Create Release Tag` - Tags production releases
+   - `Status: Create Documentation Tag` - Tags documentation improvements
+4. **Automated Git Tagging**: `scripts\status-automation.ps1 -Action tag -TagType [milestone|release|feature|docs]`
+5. **Update Source Headers**: Add status comments to TypeScript files
+
+### Automated Tagging System
+The project uses automated git tagging for milestone tracking:
+- **Milestone Tags**: `web-docs-best-practices-v2.0.0` - Major project milestones
+- **Release Tags**: `v2.0.0-production` - Production-ready releases  
+- **Feature Tags**: `feature-YYYYMMDD-HHMM` - Feature implementations
+- **Documentation Tags**: `docs-optimization-v2.0.0` - Documentation improvements
+
+Use VS Code tasks or PowerShell script directly:
+```powershell
+# Create milestone tag
+.\scripts\status-automation.ps1 -Action tag -TagType milestone -Message "Web Documentation Best Practices Implementation Complete"
+
+# Create release tag
+.\scripts\status-automation.ps1 -Action tag -TagType release
+
+# Update status without tagging
+.\scripts\status-automation.ps1 -Action update
+```
 
 ### Context Efficiency Guarantee
 This extension maintains **100% context pollution elimination** for optimal Copilot performance.

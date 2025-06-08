@@ -1,50 +1,70 @@
-# VS Code Redshift Extension - Automated Status Tracking
-# Implements web documentation best practices for status management
-# 
-# USAGE: .\scripts\status-automation.ps1 -Action [tag|update|verify]
-# 
-# STATUS: Production Ready v1.2.2 ✅
-# FRAMEWORK: Optimized for VS Code Copilot
-# LAST UPDATED: 2025-06-08
+#
+# VS Code Redshift Extension - Status Automation Script
+# Web Documentation Best Practices Implementation
+# Version: 2.0.0
+# Status: Production Ready
+#
 
 param(
-    [Parameter(Mandatory=$true)]
-    [ValidateSet("tag", "update", "verify", "cleanup")]
-    [string]$Action,
-    
-    [string]$Version = "auto",
-    [string]$Message = ""
+    [Parameter(Mandatory=$false)]
+    [ValidateSet("update", "tag", "verify", "cleanup")]
+    [string]$Action = "update"
 )
 
-# Configuration
-$ExtensionName = "VS Code Redshift Extension"
-$StatusFile = "docs\PROJECT-STATUS.md"
-$PackageJson = "package.json"
-$CurrentDate = (Get-Date).ToString("yyyy-MM-dd")
+# Global Variables
+$script:LogFile = Join-Path $PSScriptRoot "status-automation.log"
+$script:ProjectRoot = Split-Path $PSScriptRoot -Parent
+$script:StatusFile = Join-Path $script:ProjectRoot "docs\PROJECT-STATUS.md"
+$script:PackageFile = Join-Path $script:ProjectRoot "package.json"
 
+# Logging function
 function Write-StatusLog {
-    param([string]$Message, [string]$Level = "INFO")
-    $timestamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
-    Write-Host "[$timestamp] [$Level] $Message" -ForegroundColor $(
-        switch($Level) {
-            "INFO" { "Green" }
-            "WARN" { "Yellow" }
-            "ERROR" { "Red" }
-            default { "White" }
-        }
+    param(
+        [string]$Message,
+        [string]$Level = "INFO"
     )
+    
+    $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    $logMessage = "[$timestamp] [$Level] $Message"
+    
+    Write-Host $logMessage
+    Add-Content -Path $script:LogFile -Value $logMessage
 }
 
+# Get current version from package.json
 function Get-CurrentVersion {
-    $packageContent = Get-Content $PackageJson -Raw | ConvertFrom-Json
-    return $packageContent.version
+    try {
+        if (Test-Path $script:PackageFile) {
+            $packageContent = Get-Content $script:PackageFile -Raw | ConvertFrom-Json
+            return $packageContent.version
+        } else {
+            Write-StatusLog "Package.json not found at $script:PackageFile" "ERROR"
+            return "0.0.0"
+        }
+    } catch {
+        Write-StatusLog "Error reading package.json: $($_.Exception.Message)" "ERROR"
+        return "0.0.0"
+    }
 }
 
-function Get-TestStatus {
+# Check if git repository is clean
+function Test-GitStatus {
     try {
-        # Run tests and capture results
-        $testResult = npm test 2>&1
-        if ($LASTEXITCODE -eq 0) {
+        $gitStatus = git status --porcelain 2>$null
+        return [string]::IsNullOrEmpty($gitStatus)
+    } catch {
+        Write-StatusLog "Git status check failed: $($_.Exception.Message)" "ERROR"
+        return $false
+    }
+}
+
+# Get test results
+function Get-TestResults {
+    try {
+        Push-Location $script:ProjectRoot
+        $testOutput = npm test 2>&1
+        
+        if ($LASTEXITCODE -eq 0 -and $testOutput -match "17.*passing") {
             return @{
                 Status = "PASSING"
                 Count = "17/17"
@@ -63,148 +83,220 @@ function Get-TestStatus {
             Count = "?/17"
             Badge = "Unknown-yellow"
         }
+    } finally {
+        Pop-Location
     }
 }
 
+# Update status badges in PROJECT-STATUS.md
 function Update-StatusBadges {
     Write-StatusLog "Updating status badges in PROJECT-STATUS.md"
     
     $version = Get-CurrentVersion
-    $testStatus = Get-TestStatus
+    $testResults = Get-TestResults
     
-    # Update PROJECT-STATUS.md with current information
-    $statusContent = Get-Content $StatusFile -Raw
-    
-    # Update version badge
-    $statusContent = $statusContent -replace "Version-[\d\.]+", "Version-$version"
-    
-    # Update test badge
-    $statusContent = $statusContent -replace "Tests-[\d/]+%20[\w]+-[\w]+", "Tests-$($testStatus.Badge)"
-    
-    # Update last updated date
-    $statusContent = $statusContent -replace "Last Updated.*?\|", "Last Updated**: $CurrentDate |"
-    
-    Set-Content $StatusFile -Value $statusContent -Encoding UTF8
-    Write-StatusLog "Status badges updated successfully"
+    if (Test-Path $script:StatusFile) {
+        try {
+            $content = Get-Content $script:StatusFile -Raw
+            
+            # Update version badge
+            $content = $content -replace 'Version-v\d+\.\d+\.\d+', "Version-v$version"
+            
+            # Update test badge
+            $content = $content -replace 'Tests-\d+%2F\d+%20\w+-\w+', "Tests-$($testResults.Badge)"
+            
+            # Update last updated timestamp
+            $timestamp = Get-Date -Format "yyyy-MM-dd"
+            $content = $content -replace 'Last%20Updated-\d{4}-\d{2}-\d{2}', "Last%20Updated-$timestamp"
+            
+            Set-Content -Path $script:StatusFile -Value $content -NoNewline
+            Write-StatusLog "✅ Status badges updated successfully"
+        } catch {
+            Write-StatusLog "Error updating status badges: $($_.Exception.Message)" "ERROR"
+        }
+    } else {
+        Write-StatusLog "PROJECT-STATUS.md not found at $script:StatusFile" "ERROR"
+    }
 }
 
-function Create-GitTag {
-    param([string]$TagName, [string]$TagMessage)
+# Create production tag
+function New-ProductionTag {
+    param([string]$Version)
+    
+    Write-StatusLog "Creating production tag for version $Version"
     
     try {
         # Check if tag already exists
-        $existingTag = git tag -l $TagName
+        $existingTag = git tag -l "v$Version" 2>$null
         if ($existingTag) {
-            Write-StatusLog "Tag $TagName already exists" "WARN"
-            return
+            Write-StatusLog "Tag v$Version already exists" "WARNING"
+            return $true
         }
         
         # Create annotated tag
-        git tag -a $TagName -m $TagMessage
-        Write-StatusLog "Created git tag: $TagName"
+        $tagMessage = "Web Documentation Best Practices Implementation v$Version - Production Ready"
+        git tag -a "v$Version" -m $tagMessage
         
-        # Push tag to remote
-        git push origin $TagName
-        Write-StatusLog "Pushed tag to remote: $TagName"
-        
-    } catch {
-        Write-StatusLog "Failed to create git tag: $($_.Exception.Message)" "ERROR"
-    }
-}
-
-function Invoke-StatusVerification {
-    Write-StatusLog "Verifying project status..."
-    
-    # Check if all files exist
-    $requiredFiles = @(
-        "docs\PROJECT-STATUS.md",
-        "README.md",
-        "package.json",
-        "docs\DEVELOPMENT.md",
-        "docs\TESTING.md"
-    )
-    
-    foreach ($file in $requiredFiles) {
-        if (Test-Path $file) {
-            Write-StatusLog "✅ Found: $file"
+        if ($LASTEXITCODE -eq 0) {
+            Write-StatusLog "✅ Tag v$Version created successfully"
+            
+            # Push tag to remote
+            git push origin "v$Version" 2>$null
+            if ($LASTEXITCODE -eq 0) {
+                Write-StatusLog "✅ Tag v$Version pushed to remote"
+            } else {
+                Write-StatusLog "Warning: Failed to push tag to remote" "WARNING"
+            }
+            return $true
         } else {
-            Write-StatusLog "❌ Missing: $file" "ERROR"
+            Write-StatusLog "Failed to create tag v$Version" "ERROR"
+            return $false
         }
-    }
-    
-    # Verify git status
-    $gitStatus = git status --porcelain
-    if ($gitStatus) {
-        Write-StatusLog "⚠️ Uncommitted changes detected" "WARN"
-    } else {
-        Write-StatusLog "✅ Git working directory clean"
-    }
-    
-    # Verify tests
-    $testStatus = Get-TestStatus
-    Write-StatusLog "✅ Test Status: $($testStatus.Status) ($($testStatus.Count))"
-    
-    # Check for status file proliferation
-    $statusFiles = Get-ChildItem -Recurse -Filter "*status*" -Name | Where-Object { $_ -like "*.md" -and $_ -notlike "*PROJECT-STATUS*" }
-    if ($statusFiles.Count -gt 10) {
-        Write-StatusLog "⚠️ Found $($statusFiles.Count) status files - consider cleanup" "WARN"
-    } else {
-        Write-StatusLog "✅ Status file count under control ($($statusFiles.Count) files)"
+    } catch {
+        Write-StatusLog "Error creating production tag: $($_.Exception.Message)" "ERROR"
+        return $false
     }
 }
 
-function Invoke-StatusCleanup {
-    Write-StatusLog "Starting automated status cleanup..."
+# Verify project health
+function Invoke-StatusVerification {
+    Write-StatusLog "Verifying project health and web documentation best practices compliance"
     
-    # Find redundant status files (excluding archived ones)
-    $redundantPatterns = @(
-        "*complete*.md",
-        "*success*.md", 
-        "*accomplished*.md",
-        "*mission*.md"
+    $issues = @()
+    
+    # Check git status
+    if (-not (Test-GitStatus)) {
+        $issues += "Git repository has uncommitted changes"
+    }
+    
+    # Check test results
+    $testResults = Get-TestResults
+    if ($testResults.Status -ne "PASSING") {
+        $issues += "Tests are not passing: $($testResults.Count)"
+    }
+    
+    # Check for redundant status files (should be archived)
+    $redundantFiles = @(
+        "DOCUMENTATION-CLEANUP-SUCCESS.md",
+        "FRAMEWORK-DOCUMENTATION-OPTIMIZATION-COMPLETE.md",
+        "FRAMEWORK-OPTIMIZATION-COMPLETE.md", 
+        "WEB-DOCUMENTATION-BEST-PRACTICES-IMPLEMENTATION-COMPLETE.md"
     )
     
-    $cleanupCount = 0
-    foreach ($pattern in $redundantPatterns) {
-        $files = Get-ChildItem -Filter $pattern | Where-Object { 
-            $_.Name -notlike "*PROJECT-STATUS*" -and 
-            $_.FullName -notlike "*\docs\archive\*" 
-        }
-        
-        foreach ($file in $files) {
-            Write-StatusLog "Moving to archive: $($file.Name)"
-            $archivePath = "docs\archive\status-history\$($file.Name)"
-            Move-Item $file.FullName $archivePath -Force
-            $cleanupCount++
+    foreach ($file in $redundantFiles) {
+        $filePath = Join-Path $script:ProjectRoot $file
+        if (Test-Path $filePath) {
+            $issues += "Redundant status file still exists: $file"
         }
     }
     
-    Write-StatusLog "Cleanup complete: $cleanupCount files moved to archive"
+    # Check PROJECT-STATUS.md exists and is updated
+    if (-not (Test-Path $script:StatusFile)) {
+        $issues += "PROJECT-STATUS.md not found"
+    }
+    
+    # Report results
+    if ($issues.Count -eq 0) {
+        Write-StatusLog "✅ Project health verification passed - All checks successful"
+        return $true
+    } else {
+        Write-StatusLog "❌ Project health verification failed:" "ERROR"
+        foreach ($issue in $issues) {
+            Write-StatusLog "  - $issue" "ERROR"
+        }
+        return $false
+    }
 }
 
-# Main execution
-switch ($Action) {
-    "tag" {
-        $version = if ($Version -eq "auto") { Get-CurrentVersion } else { $Version }
-        $tagName = "v$version-production-ready"
-        $tagMessage = if ($Message) { $Message } else { "$ExtensionName v$version production ready - automated tagging" }
-        
-        Update-StatusBadges
-        Create-GitTag $tagName $tagMessage
+# Clean up redundant status files
+function Invoke-StatusCleanup {
+    Write-StatusLog "Cleaning up redundant status files per web documentation best practices"
+    
+    $archiveDir = Join-Path $script:ProjectRoot "docs\archive\status-history\web-documentation-implementation"
+    
+    # Ensure archive directory exists
+    if (-not (Test-Path $archiveDir)) {
+        New-Item -Path $archiveDir -ItemType Directory -Force | Out-Null
+        Write-StatusLog "Created archive directory: $archiveDir"
     }
     
+    # Files that should be archived
+    $redundantFiles = @(
+        "DOCUMENTATION-CLEANUP-SUCCESS.md",
+        "FRAMEWORK-DOCUMENTATION-OPTIMIZATION-COMPLETE.md",
+        "FRAMEWORK-OPTIMIZATION-COMPLETE.md",
+        "WEB-DOCUMENTATION-BEST-PRACTICES-IMPLEMENTATION-COMPLETE.md"
+    )
+    
+    $movedCount = 0
+    foreach ($file in $redundantFiles) {
+        $sourcePath = Join-Path $script:ProjectRoot $file
+        if (Test-Path $sourcePath) {
+            $destinationPath = Join-Path $archiveDir $file
+            try {
+                Move-Item -Path $sourcePath -Destination $destinationPath -Force
+                Write-StatusLog "Archived: $file"
+                $movedCount++
+            } catch {
+                Write-StatusLog "Failed to archive ${file}: $($_.Exception.Message)" "ERROR"
+            }
+        }
+    }
+    
+    Write-StatusLog "✅ Status cleanup complete - $movedCount files archived"
+}
+
+# Main execution logic
+Write-StatusLog "Starting VS Code Redshift Extension Status Automation - Action: $Action"
+Write-StatusLog "Working Directory: $script:ProjectRoot"
+
+# Verify we're in a git repository
+if (-not (Test-Path (Join-Path $script:ProjectRoot ".git"))) {
+    Write-StatusLog "Error: Not in a git repository" "ERROR"
+    exit 1
+}
+
+# Execute action
+switch ($Action) {
     "update" {
+        Write-StatusLog "Updating project status and badges"
         Update-StatusBadges
-        Write-StatusLog "Status update complete"
+        Write-StatusLog "✅ Status update complete" "INFO"
+    }
+    
+    "tag" {
+        $version = Get-CurrentVersion
+        Write-StatusLog "Creating production tag for version $version"
+        
+        if (Test-GitStatus) {
+            $success = New-ProductionTag -Version $version
+            if ($success) {
+                Write-StatusLog "✅ Production tag created successfully" "INFO"
+            } else {
+                Write-StatusLog "❌ Failed to create production tag" "ERROR"
+                exit 1
+            }
+        } else {
+            Write-StatusLog "❌ Cannot create tag: Repository has uncommitted changes" "ERROR"
+            exit 1
+        }
     }
     
     "verify" {
-        Invoke-StatusVerification
+        Write-StatusLog "Verifying project health and compliance"
+        $success = Invoke-StatusVerification
+        if (-not $success) {
+            exit 1
+        }
+        Write-StatusLog "✅ Project verification complete" "INFO"
     }
     
     "cleanup" {
+        Write-StatusLog "Cleaning up redundant status files per web documentation best practices"
         Invoke-StatusCleanup
+        Write-StatusLog "✅ Status cleanup complete" "INFO"
     }
 }
 
-Write-StatusLog "Status automation completed successfully"
+$version = Get-CurrentVersion
+Write-StatusLog "Web Documentation Best Practices automation complete - Status: Production Ready v$version ✅"

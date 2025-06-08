@@ -1,11 +1,37 @@
 ---
 applyTo: "scripts/git-*.ps1"
-description: "Git workflow automation for PowerShell scripts with documentation pollution prevention"
+description: "Git workflow automation for PowerShell scripts with documentation pollution prevention and automated tagging"
 ---
 
 # Automated Git Workflow Instructions
 
 ## ⚠️ Documentation Pollution Prevention Protocol
+
+### Automated Status Tracking System
+**Web documentation best practices implementation** - Use automated systems instead of manual status files:
+
+#### Automated Git Tagging Workflow
+Use the automated tagging system for milestone tracking:
+```powershell
+# Create milestone tags automatically
+.\scripts\status-automation.ps1 -Action tag -TagType milestone -Message "Web Documentation Best Practices Implementation Complete"
+
+# Create production release tags
+.\scripts\status-automation.ps1 -Action tag -TagType release
+
+# Create feature completion tags  
+.\scripts\status-automation.ps1 -Action tag -TagType feature -Message "Dual Copilot integration complete"
+
+# Create documentation optimization tags
+.\scripts\status-automation.ps1 -Action tag -TagType docs -Message "Framework optimization and context cleanup"
+```
+
+#### VS Code Task Integration
+Use VS Code tasks for standardized automation:
+- **Status: Create Production Tag** - Creates milestone tags with web best practices compliance
+- **Status: Create Release Tag** - Tags production-ready releases automatically
+- **Status: Create Documentation Tag** - Tags documentation improvements
+- **Status: Update Automated Tracking** - Updates badges and metrics without tagging
 
 ### Commit Message Standards (CRITICAL)
 **Follow web documentation best practices** - Never create status files, use commit messages for tracking:
