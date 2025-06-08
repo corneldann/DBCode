@@ -1,0 +1,59 @@
+# VS Code Redshift Extension - Commit Message Template
+# Implements web documentation best practices for automated status tracking
+#
+# FORMAT: <type>(<scope>): <description>
+#
+# STATUS: Production Ready v2.0.0 ✅
+# FRAMEWORK: Optimized for VS Code Copilot 
+# AUTO-TRACKING: Enabled ⚡
+#
+# <type> can be:
+#   feat:     New feature implementation
+#   fix:      Bug fix
+#   docs:     Documentation changes
+#   style:    Code style changes (formatting, semicolons, etc)
+#   refactor: Code refactoring without functionality changes
+#   test:     Adding or updating tests
+#   chore:    Maintenance tasks (dependencies, build, etc)
+#   status:   Status tracking updates (automated)
+#
+# <scope> can be:
+#   extension:    Main extension functionality
+#   copilot:      GitHub Copilot integration
+#   auth:         Authentication and OAuth
+#   query:        Query execution and management
+#   schema:       Database schema operations
+#   ui:           User interface components
+#   tests:        Testing framework and test files
+#   docs:         Documentation and status tracking
+#   framework:    VS Code Copilot framework optimization
+#   bundle:       Package optimization and build
+#
+# Examples:
+#   feat(copilot): add natural language query processing
+#   fix(auth): resolve OAuth token refresh issue
+#   docs(status): update automated status tracking
+#   test(query): add comprehensive query execution tests
+#   chore(bundle): optimize package size (50.04KB target)
+#   refactor(framework): improve Copilot context efficiency
+#
+# Automated Status Integration:
+# - Include milestone progress in commit messages
+# - Reference issue numbers for tracking
+# - Use conventional commit format for automated processing
+# - Avoid creating separate status files for minor updates
+#
+# Status Keywords (for automated detection):
+#   MILESTONE:    Major project milestone reached
+#   COMPLETE:     Feature or component completion
+#   OPTIMIZE:     Performance or efficiency improvement
+#   BREAKING:     Breaking change requiring version bump
+#   SECURITY:     Security-related changes
+#   DEPRECATE:    Deprecation of functionality
+#
+# Web Documentation Best Practice Compliance:
+# ✅ Single source of truth principle
+# ✅ Automated status tracking
+# ✅ Progressive disclosure pattern
+# ✅ Context-aware documentation
+# ✅ Minimal documentation overhead
