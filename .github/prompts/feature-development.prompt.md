@@ -12,6 +12,48 @@ description: 'Feature development and code enhancement workflow for the Redshift
 
 **CRITICAL**: Never create status files during feature development. This workspace implements web documentation best practices:
 
+### VS Code Task Automation Pattern for Feature Development
+**Always use this enhanced pattern when developing features that require task execution**:
+
+```typescript
+// 1. Execute VS Code task (build, test, git, etc.)
+const taskResult = run_vs_code_task("task-id", "workspace-folder")
+
+// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
+let completed = false
+let attempts = 0
+const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+
+while (!completed && attempts < maxAttempts) {
+    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
+    const output = get_terminal_last_command()
+    
+    if (output.includes("=== SUCCESS ===") || output.includes("completed successfully")) {
+        completed = true
+        console.log(`Feature development task completed successfully after ${(attempts + 1) * 5} seconds`)
+    } else if (output.includes("error") || output.includes("failed")) {
+        throw new Error(`Feature development task failed after ${(attempts + 1) * 5} seconds: ${output}`)
+    }
+    attempts++
+}
+
+// 3. Final verification for feature development operations
+if (!completed) {
+    const finalOutput = get_terminal_last_command()
+    console.log(`Feature development task may still be running after 30 seconds. Final status: ${finalOutput}`)
+}
+```
+
+### Feature Development Task Integration
+Apply this pattern to:
+- Feature compilation and testing (`npm run compile`, `npm test`)
+- Git operations during feature development (`Git: Add, Commit & Push`)
+- Extension packaging for feature validation (`npm run package`)
+- Integration testing for new features
+- Documentation updates for completed features
+
+**ALWAYS use run_vs_code_task with get_terminal_last_command() for feature development workflows** - Never use run_in_terminal for development tasks.
+
 ### Status Update Protocol for Feature Development
 When completing features:
 
