@@ -33,26 +33,61 @@ Instead of creating files, use these approved automated methods:
 5. **Update Source Headers**: Add status comments to TypeScript files
 
 ### VS Code Task Automation Pattern
-**Always use this pattern for task execution**:
+**Always use this enhanced pattern for task execution with 5-second interval monitoring**:
 ```typescript
-// 1. Execute task
-run_vs_code_task("task-id", "workspace-folder")
+// 1. Execute VS Code task
+const taskResult = run_vs_code_task("task-id", "workspace-folder")
 
-// 2. Check completion and output
-get_terminal_last_command()
+// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
+let completed = false
+let attempts = 0
+const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
 
-// 3. Verify success before continuing
-// Check for success indicators in output
+while (!completed && attempts < maxAttempts) {
+    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
+    const output = get_terminal_last_command()
+    
+    if (output.includes("=== SUCCESS ===") || output.includes("completed successfully")) {
+        completed = true
+        console.log(`Task completed successfully after ${(attempts + 1) * 5} seconds`)
+    } else if (output.includes("error") || output.includes("failed")) {
+        throw new Error(`Task failed after ${(attempts + 1) * 5} seconds: ${output}`)
+    }
+    attempts++
+}
+
+// 3. Final verification
+if (!completed) {
+    const finalOutput = get_terminal_last_command()
+    console.log(`Task may still be running after 30 seconds. Final status: ${finalOutput}`)
+}
 ```
 
-**Example Git Workflow**:
+**Example Git Workflow with Enhanced Monitoring**:
 ```typescript
-// Execute git workflow
-run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+// Execute git workflow with 5-second interval checking
+const taskResult = run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-// Wait and check output
-get_terminal_last_command()
-// Look for "=== SUCCESS ===" and "Git workflow completed successfully!"
+let completed = false
+let attempts = 0
+const maxAttempts = 6 // 30 seconds maximum
+
+while (!completed && attempts < maxAttempts) {
+    await new Promise(resolve => setTimeout(resolve, 5000))
+    const output = get_terminal_last_command()
+    
+    if (output.includes("=== SUCCESS ===") || output.includes("Git workflow completed successfully!")) {
+        completed = true
+        console.log(`Git operations completed successfully after ${(attempts + 1) * 5} seconds`)
+    } else if (output.includes("error") || output.includes("failed") || output.includes("authentication failed")) {
+        throw new Error(`Git workflow failed after ${(attempts + 1) * 5} seconds: ${output}`)
+    }
+    attempts++
+}
+
+if (!completed) {
+    console.log("Git workflow may still be processing. Check terminal for final status.")
+}
 ```
 
 ### Automated Tagging System

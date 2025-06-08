@@ -89,24 +89,50 @@ export class ExampleCommand extends BaseCommand {
 - **Never use && (bash syntax)**: `npm test && npm run compile`
 - **Automated Git Workflow**: Use VS Code task "Git: Add, Commit & Push" for seamless git operations
 
-### Task Execution and Timing Best Practices
-When using VS Code tasks or terminal commands, always follow proper completion verification:
+### Enhanced VS Code Task Automation Pattern
+**ALWAYS use this standardized pattern for all VS Code task execution with 5-second interval monitoring**:
 
 ```typescript
-// CORRECT: Proper wait and verification for git operations
-const taskResult = await run_vs_code_task("Git: Add, Commit & Push", workspaceFolder);
-// CRITICAL: Wait sufficient time for git operations (minimum 8 seconds)
-await new Promise(resolve => setTimeout(resolve, 8000));
-const output = await get_terminal_output(taskResult.id);
+// 1. Execute VS Code task
+const taskResult = run_vs_code_task("task-id", "workspace-folder")
 
-// Verify success indicators in output
-if (output.includes("Successfully pushed") || output.includes("Everything up-to-date")) {
-    // Proceed with confidence
-} else {
-    // Handle incomplete or failed operations
+// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
+let completed = false
+let attempts = 0
+const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+
+while (!completed && attempts < maxAttempts) {
+    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
+    const output = get_terminal_last_command()
+    
+    if (output.includes("=== SUCCESS ===") || output.includes("completed successfully")) {
+        completed = true
+        console.log(`Task completed successfully after ${(attempts + 1) * 5} seconds`)
+    } else if (output.includes("error") || output.includes("failed")) {
+        throw new Error(`Task failed after ${(attempts + 1) * 5} seconds: ${output}`)
+    }
+    attempts++
 }
 
-// INCORRECT: Don't assume immediate success
+// 3. Final verification
+if (!completed) {
+    const finalOutput = get_terminal_last_command()
+    console.log(`Task may still be running after 30 seconds. Final status: ${finalOutput}`)
+}
+```
+
+### Task-Specific Success Indicators
+Apply this pattern with specific success indicators for:
+
+- **Git Operations**: `"=== SUCCESS ==="`, `"Git workflow completed successfully!"`, `"All changes have been committed and pushed"`
+- **TypeScript Compilation**: `"Compilation complete"`, `"0 errors"`, `"Build completed"`
+- **Test Execution**: `"17/17 passing"`, `"All tests passed"`, `"Tests completed successfully"`
+- **Database Operations**: `"Database tests passed"`, `"Connection verified"`, `"OAuth tests passed"`
+- **Extension Packaging**: `"Package created successfully"`, `"Extension built"`
+
+### Legacy Pattern (DEPRECATED)
+```typescript
+// INCORRECT: Old immediate check pattern - DO NOT USE
 const taskResult = await run_vs_code_task("Git: Add, Commit & Push");
 // Immediately declaring success without waiting - THIS CAUSES ISSUES
 ```

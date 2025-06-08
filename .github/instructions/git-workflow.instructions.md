@@ -27,33 +27,60 @@ Use the automated tagging system for milestone tracking:
 ```
 
 #### VS Code Task Integration
-**ALWAYS use run_vs_code_task with output monitoring**:
+**ALWAYS use run_vs_code_task with 5-second interval monitoring**:
 ```typescript
-// 1. Execute git workflow task
-run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+// 1. Execute git workflow task with enhanced monitoring
+const taskResult = run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-// 2. Monitor completion
-get_terminal_last_command()
+// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
+let completed = false
+let attempts = 0
+const maxAttempts = 6 // 30 seconds total
 
-// 3. Verify success indicators:
-// - "=== SUCCESS ==="
-// - "Git workflow completed successfully!"
-// - "All changes have been committed and pushed"
+while (!completed && attempts < maxAttempts) {
+    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
+    const output = get_terminal_last_command()
+    
+    // 3. Check for success indicators
+    if (output.includes("=== SUCCESS ===") || 
+        output.includes("Git workflow completed successfully!") ||
+        output.includes("All changes have been committed and pushed")) {
+        completed = true
+        console.log(`Git workflow completed successfully after ${(attempts + 1) * 5} seconds`)
+    } else if (output.includes("error") || output.includes("failed")) {
+        throw new Error(`Git workflow failed: ${output}`)
+    }
+    attempts++
+}
+
+if (!completed) {
+    console.log("Git workflow may still be processing after 30 seconds")
+}
 ```
 
-**Other automated tasks**:
+**Other automated tasks with enhanced monitoring**:
 ```typescript
-// Status updates
-run_vs_code_task("shell: Status: Update Automated Tracking", "c:\\Users\\ct300299\\DBCode")
-get_terminal_last_command()
+// Status updates with 5-second intervals
+const statusTask = run_vs_code_task("shell: Status: Update Automated Tracking", "c:\\Users\\ct300299\\DBCode")
+let statusCompleted = false
+let statusAttempts = 0
 
-// Production tagging
-run_vs_code_task("shell: Status: Create Production Tag", "c:\\Users\\ct300299\\DBCode")
-get_terminal_last_command()
+while (!statusCompleted && statusAttempts < 4) { // 20 seconds max for status updates
+    await new Promise(resolve => setTimeout(resolve, 5000))
+    const output = get_terminal_last_command()
+    if (output.includes("completed") || output.includes("success")) {
+        statusCompleted = true
+    }
+    statusAttempts++
+}
 
-// Project health verification
-run_vs_code_task("shell: Status: Verify Project Health", "c:\\Users\\ct300299\\DBCode")
-get_terminal_last_command()
+// Production tagging with monitoring
+const tagTask = run_vs_code_task("shell: Status: Create Production Tag", "c:\\Users\\ct300299\\DBCode")
+// Apply same 5-second interval pattern for tag operations
+
+// Project health verification with monitoring
+const healthTask = run_vs_code_task("shell: Status: Verify Project Health", "c:\\Users\\ct300299\\DBCode")
+// Apply same 5-second interval pattern for health checks
 ```
 
 **NEVER use run_in_terminal for git operations** - Always use VS Code tasks with output monitoring.

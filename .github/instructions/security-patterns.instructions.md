@@ -76,6 +76,52 @@ export class SecureCredentialManager {
 }
 ```
 
+## VS Code Task Automation for Security Operations
+
+### Enhanced Task Monitoring Pattern for Security Tasks
+When executing security-related VS Code tasks, use the standardized 5-second interval monitoring:
+
+```typescript
+// 1. Execute security-related VS Code task
+const taskResult = run_vs_code_task("shell: npm: test:oauth", "workspace-folder")
+
+// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
+let completed = false
+let attempts = 0
+const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+
+while (!completed && attempts < maxAttempts) {
+    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
+    const output = get_terminal_last_command()
+    
+    if (output.includes("=== SUCCESS ===") || output.includes("OAuth tests passed") || output.includes("Security validation complete")) {
+        completed = true
+        console.log(`Security task completed successfully after ${(attempts + 1) * 5} seconds`)
+    } else if (output.includes("error") || output.includes("failed") || output.includes("authentication failed")) {
+        throw new Error(`Security task failed after ${(attempts + 1) * 5} seconds: ${output}`)
+    }
+    attempts++
+}
+
+// 3. Final verification for security operations
+if (!completed) {
+    const finalOutput = get_terminal_last_command()
+    console.log(`Security task may still be running after 30 seconds. Final status: ${finalOutput}`)
+}
+```
+
+### Security-Specific Task Integration
+Apply this pattern to:
+- OAuth authentication testing
+- Token rotation validation
+- Credential storage verification
+- Audit log generation
+- Security compliance checks
+- Certificate validation
+- Authentication flow testing
+
+**CRITICAL**: Never log security task outputs that may contain sensitive information. Use filtered output logging for security operations.
+
 ## Security Checklist
 - [ ] No credentials in logs or console output
 - [ ] All tokens stored in SecretStorage

@@ -50,10 +50,57 @@ describe('ComponentName', () => {
 - Connection pooling efficiency tests
 - Bundle size optimization validation
 
-### Integration Testing
-- Test VS Code extension activation
-- Validate command registration (30 commands across 6 categories)
-- Test dual Copilot integration (Chat Participant + Language Model Tool)
+## VS Code Task Automation for Testing
+
+### Enhanced Task Monitoring Pattern for Test Execution
+When executing test-related VS Code tasks, use the standardized 5-second interval monitoring:
+
+```typescript
+// 1. Execute test-related VS Code task
+const taskResult = run_vs_code_task("shell: npm: test", "workspace-folder")
+
+// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
+let completed = false
+let attempts = 0
+const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+
+while (!completed && attempts < maxAttempts) {
+    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
+    const output = get_terminal_last_command()
+    
+    if (output.includes("=== SUCCESS ===") || output.includes("17/17 passing") || output.includes("All tests passed")) {
+        completed = true
+        console.log(`Test task completed successfully after ${(attempts + 1) * 5} seconds`)
+    } else if (output.includes("tests failed") || output.includes("error in test") || output.includes("assertion failed")) {
+        throw new Error(`Test task failed after ${(attempts + 1) * 5} seconds: ${output}`)
+    }
+    attempts++
+}
+
+// 3. Final verification for test operations
+if (!completed) {
+    const finalOutput = get_terminal_last_command()
+    console.log(`Test task may still be running after 30 seconds. Final status: ${finalOutput}`)
+}
+```
+
+### Test-Specific Task Integration
+Apply this pattern to:
+- Unit test execution (`npm run test`)
+- Integration test runs (`npm run test:integration`)
+- JDBC connection tests (`npm run test:jdbc`)
+- OAuth authentication tests (`npm run test:oauth`)
+- Extension activation tests
+- Performance benchmarking tests
+- Coverage report generation
+
+### Testing Best Practices with Task Automation
+- Always verify test completion before proceeding with git operations
+- Use task automation for consistent test execution across environments
+- Monitor test output for specific success indicators (17/17 passing)
+- Apply proper error handling for failed test scenarios
+
+**Testing Goal**: Maintain 17/17 tests passing with efficient task execution monitoring.
 
 ## Best Practices
 
