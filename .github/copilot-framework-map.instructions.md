@@ -46,7 +46,7 @@ description: "Master VS Code Copilot customization framework map for the Redshif
 ## Prompt Files Directory
 
 ### Main Entry Point
-| **Central Hub** | **[Main Copilot Workflow](./prompts/main-copilot-workflow.prompt.md)** | **Unified entry point connecting all 11 instruction files and 21 prompt files into one comprehensive workflow** |
+| **Central Hub** | **[Main Copilot Workflow](./prompts/main-copilot-workflow.prompt.md)** | **Unified entry point connecting all 13 instruction files and 21 prompt files into one comprehensive workflow** |
 |----------------|----------|-------------|
 
 ### Development Workflows

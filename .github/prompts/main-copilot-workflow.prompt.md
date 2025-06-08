@@ -8,7 +8,7 @@ description: 'Main entry point for all VS Code Redshift extension development wi
 
 **Official Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) and serves as the unified entry point for all workspace customizations.
 
-**Framework Map**: Reference the complete [Copilot Framework Map](../copilot-framework-map.instructions.md) for detailed navigation of all 11 instruction files and 21 prompt files.
+**Framework Map**: Reference the complete [Copilot Framework Map](../copilot-framework-map.instructions.md) for detailed navigation of all 13 instruction files and 21 prompt files.
 
 ## ⚠️ CRITICAL: Documentation Pollution Prevention
 
