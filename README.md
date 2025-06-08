@@ -1,24 +1,63 @@
-# VSCode Redshift Driver with GitHub Copilot Integration
+# VS Code Redshift Extension
 
-> A production-ready VS Code extension that adds Amazon Redshift connectivity to the dbcode extension with 100% DBeaver SSO compatibility and integrated GitHub Copilot tool support.
+**Connect to Amazon Redshift databases directly from VS Code with GitHub Copilot AI assistance.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![VS Code](https://img.shields.io/badge/VS%20Code-1.85.0+-blue.svg)](https://code.visualstudio.com/)
 [![Version](https://img.shields.io/badge/Version-2.0.0-brightgreen.svg)](docs/PROJECT-STATUS.md)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
-[![Java](https://img.shields.io/badge/Java-8%2B-red.svg)](https://adoptium.net/)
-[![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-Optimized-brightgreen.svg)](https://copilot.github.com/)
-![Extension Status](https://img.shields.io/badge/Extension-Production%20Ready-green)
-![Framework](https://img.shields.io/badge/Framework-Optimized-blue)
-![Tests](https://img.shields.io/badge/Tests-17%2F17%20Passing-brightgreen)
-![Bundle Size](https://img.shields.io/badge/Bundle-50.04%20KB-blue)
-![Documentation](https://img.shields.io/badge/Documentation-Best%20Practices%20Implemented-brightgreen)
-![Web Practices](https://img.shields.io/badge/Web%20Best%20Practices-100%25%20Compliant-brightgreen)
-![Automation](https://img.shields.io/badge/Status%20Tracking-Automated-blue)
+[![Status](https://img.shields.io/badge/Status-Production%20Ready-green)](docs/PROJECT-STATUS.md)
+[![Tests](https://img.shields.io/badge/Tests-17%2F17%20Passing-brightgreen)](docs/TESTING.md)
+[![Documentation](https://img.shields.io/badge/Documentation-Industry%20Standards-brightgreen)](docs/PROJECT-STATUS.md)
 
-> **📊 Status**: Production Ready v2.0.0 ⚡ | **📚 Docs**: [Full Status](docs/PROJECT-STATUS.md) | **🏗️ Dev Guide**: [Architecture](docs/DEVELOPMENT.md) | **🧪 Testing**: [Procedures](docs/TESTING.md) | **🤖 Automation**: Enabled | **📋 Best Practices**: Implemented
+## What problem does this solve?
 
-> **Shell Compatibility Notice**: This project uses PowerShell on Windows. All command examples use PowerShell syntax with semicolons (`;`) for command chaining. See [POWERSHELL-SYNTAX-REFERENCE.md](POWERSHELL-SYNTAX-REFERENCE.md) for detailed syntax guidelines.
+This extension solves the complexity of connecting VS Code to Amazon Redshift databases while providing AI-powered SQL assistance. Get enterprise-grade database connectivity with the intelligence of GitHub Copilot.
+
+## Quick example
+
+```typescript
+// Connect to Redshift and query with AI assistance
+await redshift.connect({
+  host: 'your-cluster.redshift.amazonaws.com',
+  database: 'production',
+  oauth: true // Uses DBeaver-compatible authentication
+});
+
+// AI-powered query generation
+const result = await redshift.query('Show me top 10 customers by sales');
+```
+
+## Installation
+
+**Install from VS Code Marketplace** (recommended):
+1. Open VS Code
+2. Go to Extensions (Ctrl+Shift+X)
+3. Search "Redshift Database Tool"
+4. Click Install
+
+**Manual installation**:
+```powershell
+code --install-extension redshift-database-tool.vsix
+```
+
+## Get support
+
+- 📖 **Documentation**: [Complete guides](docs/)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/your-org/vscode-redshift/issues)
+- 💬 **Community**: [VS Code Marketplace Q&A](https://marketplace.visualstudio.com/items?itemName=redshift-tool&ssr=false#qna)
+- 📧 **Email**: support@redshift-extension.com
+
+## Contribute
+
+We welcome contributions! See our [contribution guide](CONTRIBUTING.md) for:
+- How to set up development environment
+- Code style guidelines
+- Testing requirements
+- Pull request process
+
+## License
+
+This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
 ## Features
 
