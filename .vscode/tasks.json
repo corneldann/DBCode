@@ -188,11 +188,7 @@
 				"-File",
 				"scripts\\status-automation.ps1",
 				"-Action",
-				"tag",
-				"-TagType",
-				"milestone",
-				"-Message",
-				"Web Documentation Best Practices Implementation Complete - v2.0.0"
+				"tag"
 			],
 			"group": "build",
 			"problemMatcher": [],
