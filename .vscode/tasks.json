@@ -49,6 +49,22 @@
 			"label": "ESLint: Lint All Files",
 			"type": "shell",
 			"problemMatcher": "$eslint-stylish"
+		},
+		{
+			"command": "scripts\\test-enhanced-framework.ps1",
+			"group": "test",
+			"isBackground": false,
+			"label": "Test: Enhanced Copilot Framework",
+			"type": "shell",
+			"problemMatcher": [],
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": false,
+				"clear": true
+			}
 		}
 	]
 }

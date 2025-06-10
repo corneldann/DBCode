@@ -10,24 +10,34 @@ description: 'Main VS Code Redshift extension workflow with comprehensive task m
 
 **Enhanced Features**: Integrates [GitHub Copilot Official Documentation](https://docs.github.com/en/copilot/using-github-copilot) best practices for multi-model support, Copilot Spaces, and coding agent capabilities.
 
-## 🚀 GitHub Copilot Enhancement Features
+## 🚀 GitHub Copilot Enhancement Features (June 2025)
 
 ### AI Model Selection Strategy
-**Based on Task Type**:
+**Apply [Model Selection Guidelines](../instructions/copilot-model-selection.instructions.md)**:
 - **Schema Analysis**: Use GPT-4 Turbo for complex database relationships
-- **Query Optimization**: Leverage Claude for performance-focused improvements  
+- **Query Optimization**: Leverage Claude-3 Sonnet for performance-focused improvements  
 - **Natural Language SQL**: Utilize GPT-4o for language understanding
 - **Security Analysis**: Apply o1-preview for deep reasoning on vulnerabilities
 
+### Enhanced Prompt Engineering
+**Follow [Prompt Engineering Patterns](../instructions/prompt-engineering-patterns.instructions.md)**:
+- **Context-First Pattern**: Always provide database context before operations
+- **Structured Request Pattern**: Use consistent formatting for complex requests
+- **Progressive Complexity Pattern**: Build complexity incrementally
+- **Validation-Driven Prompts**: Ensure code meets quality standards
+
 ### Copilot Spaces Integration
-- **Team Collaboration**: Shared schema contexts and query libraries
+**Implement [Spaces Integration Patterns](../instructions/copilot-spaces-integration.instructions.md)**:
+- **Team Collaboration**: Share schema contexts and query libraries
 - **Workspace Optimization**: Enhanced `@workspace` queries with database metadata
 - **Repository Indexing**: Semantic search across database documentation
+- **Knowledge Sharing**: Distribute database expertise across team members
 
 ### Coding Agent Capabilities
 - **Multi-Step Workflows**: Complex database operations across multiple files
 - **Automated Testing**: Generate comprehensive test suites for database operations
 - **Documentation Updates**: Synchronize schema changes with documentation
+- **Quality Assurance**: Automated code review and optimization suggestions
 
 ## ⚠️ REQUIRED: VS Code Task Management Setup
 
@@ -349,7 +359,7 @@ When ensuring code quality:
 ## **Documentation Integration**
 
 ### **Always Reference**
-- [Copilot Framework Map](../copilot-framework-map.instructions.md) - Complete navigation
+- [Copilot Framework Map](../copilot-framework-map.md) - Complete navigation
 - [Redshift Extension Dev](../instructions/redshift-extension-dev.instructions.md) - Core patterns
 - [Copilot Best Practices](../instructions/copilot-best-practices.instructions.md) - Framework standards
 
