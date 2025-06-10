@@ -30,35 +30,24 @@ description: "Database operation patterns and best practices for Amazon Redshift
 
 ## VS Code Task Automation for Database Operations
 
-### Enhanced Task Monitoring Pattern for Database Tasks
-When executing database-related VS Code tasks, use the standardized 5-second interval monitoring:
+### VS Code Task Execution Pattern for Database Operations
+**ALWAYS use this standardized pattern for all database-related VS Code task execution**:
 
 ```typescript
 // 1. Execute database-related VS Code task
-const taskResult = run_vs_code_task("shell: npm: test:jdbc", "workspace-folder")
+run_vs_code_task("shell: npm: test:jdbc", "workspace-folder")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("Database tests passed")) {
-        completed = true
-        console.log(`Database task completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed") || output.includes("connection failed")) {
-        throw new Error(`Database task failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
-}
+// 3. Look for success indicators: "Database tests passed", "Connection verified", or completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
 
-// 3. Final verification for database operations
-if (!completed) {
-    const finalOutput = get_terminal_last_command()
-    console.log(`Database task may still be running after 30 seconds. Final status: ${finalOutput}`)
+if (output.includes("error") || output.includes("failed") || output.includes("connection failed")) {
+    throw new Error(`Database task failed: ${output}`)
 }
 ```
 

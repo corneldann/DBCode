@@ -24,6 +24,14 @@ azure-ad-*.js
 .DS_Store
 Thumbs.db
 
+# Context pollution prevention (backup and cache files)
+**/*backup*
+**/*temp*
+**/*cache*
+*.backup
+*.temp
+*.orig
+
 # IDE and editor files
 .vscode/settings.json
 .idea/

@@ -27,35 +27,29 @@ Use the automated tagging system for milestone tracking:
 ```
 
 #### VS Code Task Integration
-**ALWAYS use run_vs_code_task with 5-second interval monitoring**:
+**ALWAYS use run_vs_code_task with proper completion monitoring**:
 ```typescript
-// 1. Execute git workflow task with enhanced monitoring
-const taskResult = run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+// 1. Execute git workflow task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    // 3. Check for success indicators
-    if (output.includes("=== SUCCESS ===") || 
-        output.includes("Git workflow completed successfully!") ||
-        output.includes("All changes have been committed and pushed")) {
-        completed = true
-        console.log(`Git workflow completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed")) {
-        throw new Error(`Git workflow failed: ${output}`)
-    }
-    attempts++
+// 3. Look for success indicators: "=== SUCCESS ===" and completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+
+if (output.includes("=== SUCCESS ===") || 
+    output.includes("Git workflow completed successfully!") ||
+    output.includes("All changes have been committed and pushed")) {
+    completed = true
+    console.log(`Git workflow completed successfully`)
+} else if (output.includes("error") || output.includes("failed")) {
+    throw new Error(`Git workflow failed: ${output}`)
 }
-
-if (!completed) {
-    console.log("Git workflow may still be processing after 30 seconds")
-}
+```
 ```
 
 **Other automated tasks with enhanced monitoring**:
@@ -182,11 +176,12 @@ For custom messages, run the script directly in the terminal:
 
 ### When using `run_vs_code_task` for git operations:
 1. **Always wait for task completion** before declaring success
-2. **Use terminal output verification** with `get_terminal_output` to confirm results
+2. **Monitor completion and verify success** using `get_terminal_last_command()`
 3. **Wait efficiently** - Maximum 30 seconds, typically 5-15 seconds is sufficient
 4. **Check for error indicators** in task output before proceeding
 5. **Verify git status** after operations when possible
 6. **Use shell-based autonomous verification** for complete operation confirmation
+7. **Wait for terminal availability** - Some commands do not end with success or completion messages, but you must always wait for the terminal to reflect that the command finished and that will always be when the terminal is available again to input a new command i.e. displays PS C:\Users\ct300299\DBCode>
 
 ### Autonomous Verification Pattern:
 ```typescript

@@ -1,46 +1,58 @@
 ---
 mode: 'agent'
 tools: ['codebase', 'terminalLastCommand']
-description: 'Feature development and code enhancement workflow for the Redshift extension with documentation pollution prevention'
+description: 'Feature development workflow with proper VS Code task management and terminal completion detection'
 ---
 
 # Feature Development & Code Enhancement
 
 **Prompt Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) for workspace prompt file structure and metadata.
 
-## ⚠️ DOCUMENTATION POLLUTION PREVENTION
+## ⚠️ REQUIRED: VS Code Task Setup
 
-**CRITICAL**: Never create status files during feature development. This workspace implements web documentation best practices:
+**BEFORE developing any features, ensure these tasks exist in `.vscode/tasks.json`:**
 
-### VS Code Task Automation Pattern for Feature Development
-**Always use this enhanced pattern when developing features that require task execution**:
+### Essential Development Tasks
+```json
+{
+    "label": "Git: Add, Commit & Push",
+    "command": "scripts\\git-commit-push.ps1",
+    "type": "shell",
+    "group": "build"
+},
+{
+    "label": "TypeScript: Compile",
+    "command": "npm run compile", 
+    "type": "shell",
+    "group": "build",
+    "problemMatcher": "$tsc"
+},
+{
+    "label": "Test: Run All Tests",
+    "command": "npm run test",
+    "type": "shell", 
+    "group": "test"
+}
+```
+
+## Standardized VS Code Task Execution Pattern
+
+**ALWAYS use this pattern for task automation during feature development:**
 
 ```typescript
-// 1. Execute VS Code task (build, test, git, etc.)
-const taskResult = run_vs_code_task("task-id", "workspace-folder")
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("completed successfully")) {
-        completed = true
-        console.log(`Feature development task completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed")) {
-        throw new Error(`Feature development task failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
-}
-
-// 3. Final verification for feature development operations
-if (!completed) {
-    const finalOutput = get_terminal_last_command()
-    console.log(`Feature development task may still be running after 30 seconds. Final status: ${finalOutput}`)
+// 3. Critical: Wait for terminal availability
+// Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+```
+    throw new Error(`Feature development task failed: ${output}`)
 }
 ```
 

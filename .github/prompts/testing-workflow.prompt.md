@@ -35,10 +35,15 @@ When implementing features and running tests, follow this complete workflow:
 // 1. Execute git task
 run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-// 2. Wait for completion and check output
-const output = get_terminal_last_command()
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-// 3. Verify success indicators
+// 3. Look for success indicators: "=== SUCCESS ===" and completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+
 if (output.includes("=== SUCCESS ===") && output.includes("Git workflow completed successfully!")) {
     console.log("Git operations completed successfully");
 } else if (output.includes("error") || output.includes("failed")) {

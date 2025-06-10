@@ -9,35 +9,25 @@ description: "PowerShell scripting patterns and Windows environment best practic
 
 ## VS Code Task Automation for PowerShell Operations
 
-### Enhanced Task Monitoring Pattern for PowerShell Tasks
-When executing PowerShell-related VS Code tasks, use the standardized 5-second interval monitoring:
+### VS Code Task Execution Pattern for PowerShell Operations
+**ALWAYS use this standardized pattern for all PowerShell-related VS Code task execution**:
 
 ```typescript
 // 1. Execute PowerShell-related VS Code task
-const taskResult = run_vs_code_task("shell: Git: Add, Commit & Push", "workspace-folder")
+run_vs_code_task("shell: Git: Add, Commit & Push", "workspace-folder")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("Script execution completed successfully")) {
-        completed = true
-        console.log(`PowerShell task completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed") || output.includes("execution policy")) {
-        throw new Error(`PowerShell task failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
+// 3. Look for success indicators: "=== SUCCESS ===", "Script execution completed successfully", or completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+
+if (output.includes("error") || output.includes("failed") || output.includes("execution policy")) {
+    throw new Error(`PowerShell task failed: ${output}`)
 }
-
-// 3. Final verification for PowerShell operations
-if (!completed) {
-    const finalOutput = get_terminal_last_command()
-    console.log(`PowerShell task may still be running after 30 seconds. Final status: ${finalOutput}`)
 ```
 
 ### PowerShell-Specific Task Integration

@@ -9,35 +9,24 @@ description: "VS Code configuration patterns for extension development workspace
 
 ## VS Code Task Automation Configuration
 
-### Enhanced Task Execution Pattern
-When configuring and executing VS Code tasks from the configuration files, always use the standardized monitoring pattern:
+### VS Code Task Execution Pattern for Configuration Tasks
+**ALWAYS use this standardized pattern for all VS Code task execution from configuration files**:
 
 ```typescript
 // 1. Execute configured VS Code task
-const taskResult = run_vs_code_task("task-label-from-tasks.json", "workspace-folder")
+run_vs_code_task("task-label-from-tasks.json", "workspace-folder")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("Task completed successfully")) {
-        completed = true
-        console.log(`VS Code task completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed") || output.includes("task failed")) {
-        throw new Error(`VS Code task failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
-}
+// 3. Look for success indicators: "Task completed successfully", build completion, or completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
 
-// 3. Final verification for VS Code task operations
-if (!completed) {
-    const finalOutput = get_terminal_last_command()
-    console.log(`VS Code task may still be running after 30 seconds. Final status: ${finalOutput}`)
+if (output.includes("error") || output.includes("failed") || output.includes("task failed")) {
+    throw new Error(`VS Code task failed: ${output}`)
 }
 ```
 

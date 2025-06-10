@@ -126,6 +126,21 @@ npm run test:jdbc; npm run test:oauth
 # Script: ./scripts/git-commit-push.ps1
 ```
 
+### VS Code Task Execution Pattern
+```typescript
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\Users\ct300299\DBCode")
+
+// 2. Monitor completion and verify success
+get_terminal_last_command()
+
+// 3. Look for success indicators: "=== SUCCESS ===" and completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+```
+
 ### VS Code Extension Commands
 ```typescript
 // Command registration pattern

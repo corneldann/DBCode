@@ -78,35 +78,24 @@ export class SecureCredentialManager {
 
 ## VS Code Task Automation for Security Operations
 
-### Enhanced Task Monitoring Pattern for Security Tasks
-When executing security-related VS Code tasks, use the standardized 5-second interval monitoring:
+### VS Code Task Execution Pattern for Security Operations
+**ALWAYS use this standardized pattern for all security-related VS Code task execution**:
 
 ```typescript
 // 1. Execute security-related VS Code task
-const taskResult = run_vs_code_task("shell: npm: test:oauth", "workspace-folder")
+run_vs_code_task("shell: npm: test:oauth", "workspace-folder")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("OAuth tests passed") || output.includes("Security validation complete")) {
-        completed = true
-        console.log(`Security task completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed") || output.includes("authentication failed")) {
-        throw new Error(`Security task failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
-}
+// 3. Look for success indicators: "OAuth tests passed", "Security validation complete", or completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
 
-// 3. Final verification for security operations
-if (!completed) {
-    const finalOutput = get_terminal_last_command()
-    console.log(`Security task may still be running after 30 seconds. Final status: ${finalOutput}`)
+if (output.includes("error") || output.includes("failed") || output.includes("authentication failed")) {
+    throw new Error(`Security task failed: ${output}`)
 }
 ```
 

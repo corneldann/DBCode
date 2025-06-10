@@ -374,7 +374,7 @@
       },
       {
         "command": "redshift.showColumnInfo",
-        "title": "Show Column Information", 
+        "title": "Show Column Information",
         "category": "Redshift",
         "icon": "$(symbol-field)"
       },
@@ -513,12 +513,14 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "20.x",
     "@types/pg": "^8.15.2",
+    "@types/sinon": "^17.0.4",
     "@types/vscode": "^1.54.0",
     "@typescript-eslint/eslint-plugin": "^8.31.1",
     "@typescript-eslint/parser": "^8.31.1",
     "@vscode/test-cli": "^0.0.10",
     "@vscode/test-electron": "^2.5.2",
     "eslint": "^9.25.1",
+    "sinon": "^20.0.0",
     "ts-loader": "^9.5.2",
     "typescript": "^5.8.3",
     "webpack": "^5.99.9",

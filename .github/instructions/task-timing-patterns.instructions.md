@@ -1,11 +1,77 @@
 ---
 applyTo: "{.vscode/tasks.json,scripts/**/*.ps1}"
-description: "Task execution timing patterns and best practices for VS Code tasks and PowerShell scripts"
+description: "Task execution timing patterns and VS Code task management best practices"
 ---
 
-# Task Timing Patterns and Guidelines
+# Task Timing Patterns and VS Code Task Management
 
 **Reference**: Follows [VS Code Copilot Customization Guidelines](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files) for timing-specific instruction patterns.
+
+## Essential Tasks Required in .vscode/tasks.json
+
+**CRITICAL**: Always ensure these tasks are available before using `run_vs_code_task`:
+
+### Git Operations Task
+```json
+{
+    "command": "scripts\\git-commit-push.ps1",
+    "group": "build",
+    "isBackground": false,
+    "label": "Git: Add, Commit & Push",
+    "type": "shell",
+    "problemMatcher": [],
+    "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": false
+    }
+}
+```
+
+### Build Operations Tasks
+```json
+{
+    "command": "npm run compile",
+    "group": "build",
+    "isBackground": false,
+    "label": "TypeScript: Compile",
+    "type": "shell",
+    "problemMatcher": "$tsc"
+}
+```
+
+### Test Operations Tasks
+```json
+{
+    "command": "npm run test",
+    "group": "test",
+    "isBackground": false,
+    "label": "Test: Run All Tests",
+    "type": "shell",
+    "problemMatcher": []
+}
+```
+
+## Core Task Execution Pattern
+
+**ALWAYS use this standardized pattern:**
+
+```typescript
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+
+// 2. Monitor completion and verify success
+get_terminal_last_command()
+
+// 3. Critical: Wait for terminal availability
+// Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+```
 
 ## Core Timing Principles
 
@@ -19,17 +85,23 @@ description: "Task execution timing patterns and best practices for VS Code task
 
 #### Git Commit/Push Operations
 ```typescript
-// OPTIMAL PATTERN: Efficient timing with verification
-const taskResult = await run_vs_code_task("Git: Add, Commit & Push", workspaceFolder);
-await new Promise(resolve => setTimeout(resolve, 10000)); // 10 seconds (sufficient for most)
-const output = await get_terminal_output(taskResult.id);
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\Users\ct300299\DBCode")
 
-// Quick verification and optional retry
+// 2. Monitor completion and verify success
+get_terminal_last_command()
+
+// 3. Look for success indicators: "=== SUCCESS ===" and completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+
+// Quick verification pattern
 if (!output.includes("Successfully pushed") && !output.includes("up-to-date")) {
-    // Wait additional 5 seconds if unclear, but don't exceed 30 seconds total
-    await new Promise(resolve => setTimeout(resolve, 5000));
-    const finalOutput = await get_terminal_output(taskResult.id);
-    // Proceed based on final output
+    // Wait additional time if unclear, but don't exceed 30 seconds total
+    get_terminal_last_command() // Check again
+    // Proceed based on final output and terminal prompt availability
 }
 ```
 

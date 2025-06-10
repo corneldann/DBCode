@@ -52,35 +52,24 @@ describe('ComponentName', () => {
 
 ## VS Code Task Automation for Testing
 
-### Enhanced Task Monitoring Pattern for Test Execution
-When executing test-related VS Code tasks, use the standardized 5-second interval monitoring:
+### VS Code Task Execution Pattern for Testing
+**ALWAYS use this standardized pattern for all test-related VS Code task execution**:
 
 ```typescript
 // 1. Execute test-related VS Code task
-const taskResult = run_vs_code_task("shell: npm: test", "workspace-folder")
+run_vs_code_task("shell: npm: test", "workspace-folder")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("17/17 passing") || output.includes("All tests passed")) {
-        completed = true
-        console.log(`Test task completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("tests failed") || output.includes("error in test") || output.includes("assertion failed")) {
-        throw new Error(`Test task failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
-}
+// 3. Look for success indicators: "17/17 passing", "All tests passed", or completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
 
-// 3. Final verification for test operations
-if (!completed) {
-    const finalOutput = get_terminal_last_command()
-    console.log(`Test task may still be running after 30 seconds. Final status: ${finalOutput}`)
+if (output.includes("tests failed") || output.includes("error in test") || output.includes("assertion failed")) {
+    throw new Error(`Test execution failed: ${output}`)
 }
 ```
 

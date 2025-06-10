@@ -40,23 +40,26 @@ export class CommandParser {
                 tenantId: this.extractParameter(prompt, 'tenant'),
                 clientId: this.extractParameter(prompt, 'client'),
                 region: this.extractParameter(prompt, 'region'),
-            };
-            
-            // Check if we have any connection parameters in standard format
+            };            // Check if we have any connection parameters in standard format
             const hasStandardParams = !!(standardParams.host || standardParams.database || 
                                         standardParams.tenantId || standardParams.clientId ||
                                         standardParams.region);
             
-            // If no standard parameters were found, try natural language extraction
-            if (!hasStandardParams) {
-                const nlpParams = this.nlpProcessor.extractConnectionFromNaturalLanguage(prompt);
-                if (nlpParams) {
-                    return {
-                        action: 'test',
-                        ...nlpParams,
-                        nlpExtracted: true // Flag to indicate these were extracted from natural language
-                    };
-                }
+            // Always try natural language extraction to supplement missing parameters
+            const nlpParams = this.nlpProcessor.extractConnectionFromNaturalLanguage(prompt);
+            
+            if (nlpParams && Object.keys(nlpParams).length > 0) {
+                // Merge standard params with NLP params, preferring NLP for better natural language understanding
+                return {
+                    ...standardParams,
+                    ...nlpParams,
+                    nlpExtracted: true // Flag to indicate NLP was used
+                };
+            }
+            
+            // If no NLP params but we have standard params, return standard params
+            if (hasStandardParams) {
+                return standardParams;
             }
             
             return standardParams;

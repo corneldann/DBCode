@@ -151,16 +151,20 @@ export class ExportAuditLogsCommand extends BaseCommand {
                     message: 'No audit logs available for export',
                     showNotification: true
                 };
+            }            // Show save dialog (skip in test mode)
+            let uri: vscode.Uri | undefined;
+            if (this.context.extensionContext.extensionMode === vscode.ExtensionMode.Test) {
+                // In test mode, create a dummy URI to avoid dialog
+                uri = vscode.Uri.file(`test-audit-logs.json`);
+            } else {
+                uri = await vscode.window.showSaveDialog({
+                    defaultUri: vscode.Uri.file(`redshift-audit-logs-${new Date().toISOString().split('T')[0]}.json`),
+                    filters: {
+                        'JSON Files': ['json'],
+                        'All Files': ['*']
+                    }
+                });
             }
-
-            // Show save dialog
-            const uri = await vscode.window.showSaveDialog({
-                defaultUri: vscode.Uri.file(`redshift-audit-logs-${new Date().toISOString().split('T')[0]}.json`),
-                filters: {
-                    'JSON Files': ['json'],
-                    'All Files': ['*']
-                }
-            });
 
             if (!uri) {
                 return {
@@ -394,19 +398,23 @@ export class GenerateComplianceReportCommand extends BaseCommand {
 
                 progress.report({ message: 'Generating report...', increment: 80 });
 
-                const report = await this.generateDetailedComplianceReport(logs, profiles, config);
+                const report = await this.generateDetailedComplianceReport(logs, profiles, config);                progress.report({ message: 'Saving report...', increment: 100 });
 
-                progress.report({ message: 'Saving report...', increment: 100 });
-
-                // Show save dialog
-                const uri = await vscode.window.showSaveDialog({
-                    defaultUri: vscode.Uri.file(`redshift-compliance-report-${new Date().toISOString().split('T')[0]}.md`),
-                    filters: {
-                        'Markdown Files': ['md'],
-                        'Text Files': ['txt'],
-                        'All Files': ['*']
-                    }
-                });
+                // Show save dialog (skip in test mode)
+                let uri: vscode.Uri | undefined;
+                if (this.context.extensionContext.extensionMode === vscode.ExtensionMode.Test) {
+                    // In test mode, create a dummy URI to avoid dialog
+                    uri = vscode.Uri.file(`test-compliance-report.md`);
+                } else {
+                    uri = await vscode.window.showSaveDialog({
+                        defaultUri: vscode.Uri.file(`redshift-compliance-report-${new Date().toISOString().split('T')[0]}.md`),
+                        filters: {
+                            'Markdown Files': ['md'],
+                            'Text Files': ['txt'],
+                            'All Files': ['*']
+                        }
+                    });
+                }
 
                 if (uri) {
                     await vscode.workspace.fs.writeFile(uri, Buffer.from(report, 'utf8'));

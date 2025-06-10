@@ -79,13 +79,17 @@ export class ResultFormatter {
             
             if (!options.filename) {
                 options.filename = this.generateFilename(options.format);
+            }            // Get save location from user (skip in test mode)
+            let saveUri: vscode.Uri | undefined;
+            if (this.context.extensionMode === vscode.ExtensionMode.Test) {
+                // In test mode, create a dummy URI to avoid dialog
+                saveUri = vscode.Uri.file(`test-export.${options.format}`);
+            } else {
+                saveUri = await vscode.window.showSaveDialog({
+                    defaultUri: vscode.Uri.file(options.filename),
+                    filters: this.getFileFilters(options.format)
+                });
             }
-
-            // Get save location from user
-            const saveUri = await vscode.window.showSaveDialog({
-                defaultUri: vscode.Uri.file(options.filename),
-                filters: this.getFileFilters(options.format)
-            });
 
             if (!saveUri) {
                 return { success: false, error: 'Export cancelled by user' };

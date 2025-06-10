@@ -1,11 +1,55 @@
 ---
 applyTo: "src/**/*.{ts,js}"
-description: "Production VS Code extension for Amazon Redshift with dual Copilot integration (Chat Participant + Language Model Tool)"
+description: "Production VS Code extension for Amazon Redshift with dual Copilot integration and task management"
 ---
 
 # VS Code Redshift Extension Development Guidelines
 
 You are working on a **production-ready VS Code extension** (v2.0.0+) that provides comprehensive dual GitHub Copilot integration for Amazon Redshift databases. This is a mature, enterprise-grade extension with advanced OAuth/JDBC connectivity and AI-powered database operations.
+
+## Required VS Code Tasks Setup
+
+**CRITICAL**: Before using any VS Code task automation, ensure these tasks exist in `.vscode/tasks.json`:
+
+### Essential Tasks
+```json
+{
+    "command": "scripts\\git-commit-push.ps1",
+    "label": "Git: Add, Commit & Push",
+    "type": "shell",
+    "group": "build"
+},
+{
+    "command": "npm run compile",
+    "label": "TypeScript: Compile", 
+    "type": "shell",
+    "group": "build",
+    "problemMatcher": "$tsc"
+},
+{
+    "command": "npm run test",
+    "label": "Test: Run All Tests",
+    "type": "shell",
+    "group": "test"
+}
+```
+
+### Standard Task Execution Pattern
+**ALWAYS use this pattern for VS Code tasks:**
+
+```typescript
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+
+// 2. Monitor completion and verify success
+get_terminal_last_command()
+
+// 3. Critical: Wait for terminal availability
+// Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+```
 
 ## Project Architecture Overview
 
@@ -89,35 +133,24 @@ export class ExampleCommand extends BaseCommand {
 - **Never use && (bash syntax)**: `npm test && npm run compile`
 - **Automated Git Workflow**: Use VS Code task "Git: Add, Commit & Push" for seamless git operations
 
-### Enhanced VS Code Task Automation Pattern
-**ALWAYS use this standardized pattern for all VS Code task execution with 5-second interval monitoring**:
+### VS Code Task Execution Pattern for Redshift Extension Development
+**ALWAYS use this standardized pattern for all VS Code task execution in extension development**:
 
 ```typescript
 // 1. Execute VS Code task
-const taskResult = run_vs_code_task("task-id", "workspace-folder")
+run_vs_code_task("task-id", "workspace-folder")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("completed successfully")) {
-        completed = true
-        console.log(`Task completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed")) {
-        throw new Error(`Task failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
-}
+// 3. Look for success indicators: specific completion messages, test results, or build completion
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
 
-// 3. Final verification
-if (!completed) {
-    const finalOutput = get_terminal_last_command()
-    console.log(`Task may still be running after 30 seconds. Final status: ${finalOutput}`)
+if (output.includes("error") || output.includes("failed")) {
+    throw new Error(`Task failed: ${output}`)
 }
 ```
 

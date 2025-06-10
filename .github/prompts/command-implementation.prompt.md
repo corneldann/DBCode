@@ -1,12 +1,62 @@
 ---
 mode: 'agent'
 tools: ['codebase', 'terminal']
-description: 'Template for implementing new VS Code commands following established patterns'
+description: 'Template for implementing VS Code commands with proper task management'
 ---
 
 # Command Implementation Template
 
-Create a new VS Code command for the Redshift extension following established patterns.
+Create a new VS Code command for the Redshift extension following established patterns and proper task management.
+
+## Pre-Implementation: Verify Task Setup
+
+**REQUIRED**: Ensure these tasks exist in `.vscode/tasks.json` before implementation:
+```json
+{
+    "label": "TypeScript: Compile",
+    "command": "npm run compile",
+    "type": "shell",
+    "group": "build",
+    "problemMatcher": "$tsc"
+},
+{
+    "label": "Test: Run All Tests", 
+    "command": "npm run test",
+    "type": "shell",
+    "group": "test"
+},
+{
+    "label": "Git: Add, Commit & Push",
+    "command": "scripts\\git-commit-push.ps1", 
+    "type": "shell",
+    "group": "build"
+}
+```
+
+## Implementation Workflow with Task Automation
+
+### Step 1: Code Implementation
+Implement the command in the appropriate command class.
+
+### Step 2: Compile and Test
+```typescript
+// Compile TypeScript
+run_vs_code_task("shell: TypeScript: Compile", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+
+// Run tests to verify
+run_vs_code_task("shell: Test: Run All Tests", "c:\\Users\\ct300299\\DBCode") 
+get_terminal_last_command()
+```
+
+### Step 3: Commit Changes  
+```typescript
+// Git commit with proper task automation
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+get_terminal_last_command()
+
+// Wait for terminal availability: PS C:\Users\ct300299\DBCode>
+```
 
 ## Command Details
 - **Command ID**: redshift.${input:category}.${input:commandName}

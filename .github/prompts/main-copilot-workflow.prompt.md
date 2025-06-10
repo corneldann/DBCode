@@ -1,54 +1,79 @@
 ---
 mode: 'agent'
 tools: ['codebase', 'editor', 'terminal', 'workspace']
-description: 'Main entry point for all VS Code Redshift extension development with documentation pollution prevention'
+description: 'Main VS Code Redshift extension workflow with comprehensive task management'
 ---
 
 # Main Copilot Workflow - Redshift Extension Central Hub
 
-**Official Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) and serves as the unified entry point for all workspace customizations.
+**Official Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) with proper task management.
 
-**Framework Map**: Reference the complete [Copilot Framework Map](../copilot-framework-map.instructions.md) for detailed navigation of all 13 instruction files and 21 prompt files.
+## ⚠️ REQUIRED: VS Code Task Management Setup
 
-## ⚠️ CRITICAL: Documentation Pollution Prevention
+**BEFORE ANY WORKFLOW OPERATIONS, ensure these tasks exist in `.vscode/tasks.json`:**
 
-**NEVER CREATE STATUS FILES** - This workspace implements web documentation best practices:
+### Critical Workflow Tasks
+```json
+{
+    "label": "Git: Add, Commit & Push",
+    "command": "scripts\\git-commit-push.ps1",
+    "type": "shell",
+    "group": "build",
+    "isBackground": false
+},
+{
+    "label": "TypeScript: Compile",
+    "command": "npm run compile",
+    "type": "shell", 
+    "group": "build",
+    "problemMatcher": "$tsc"
+},
+{
+    "label": "Test: Run All Tests",
+    "command": "npm run test",
+    "type": "shell",
+    "group": "test"
+},
+{
+    "label": "ESLint: Lint All Files", 
+    "command": "npm run lint",
+    "type": "shell",
+    "group": "build",
+    "problemMatcher": "$eslint-stylish"
+}
+```
 
-### Prohibited Actions
-- ❌ **No new status files**: `*complete*.md`, `*success*.md`, `*accomplished*.md`
-- ❌ **No mission files**: `*mission*.md`, `*milestone*.md`, `*summary*.md` 
-- ❌ **No duplicate status**: Multiple files with same information
-- ❌ **No context pollution**: Files that interfere with Copilot semantic search
+## Standard Task Execution Pattern
 
-### Required Status Update Methods
-Instead of creating files, use these approved automated methods:
+**CRITICAL**: Always use this exact pattern for VS Code task execution:
 
-1. **Update Existing Files**: `docs/PROJECT-STATUS.md`, `README.md`, `package.json`
-2. **Use Commit Messages**: `git commit -m "feat(copilot): implement feature MILESTONE"`
-3. **Use VS Code Tasks with Output Monitoring**:
-   - Use `run_vs_code_task` to execute tasks
-   - Check output with `get_terminal_last_command` to wait for completion
-   - Tasks: `Status: Update Automated Tracking`, `Status: Create Production Tag`, `Git: Add, Commit & Push`
-4. **Automated Git Workflow**: Use `run_vs_code_task` with `Git: Add, Commit & Push` task and monitor completion
-5. **Update Source Headers**: Add status comments to TypeScript files
-
-### VS Code Task Automation Pattern
-**Always use this enhanced pattern for task execution with 5-second interval monitoring**:
 ```typescript
 // 1. Execute VS Code task
-const taskResult = run_vs_code_task("task-id", "workspace-folder")
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-// 2. Monitor completion with 5-second intervals (MAX 30 seconds)
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds total (6 × 5 seconds)
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000)) // Wait 5 seconds
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("completed successfully")) {
-        completed = true
+// 3. Critical: Wait for terminal availability
+// Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+```
+
+## Task Management Guidelines
+
+### DO: Efficient Task Operations
+- **Use `run_vs_code_task`** instead of `run_in_terminal` for standard operations
+- **Add missing tasks** to `.vscode/tasks.json` before using them
+- **Wait for terminal availability** (PS prompt) to confirm completion
+- **Use appropriate task labels** that match exactly in tasks.json
+
+### DON'T: Inefficient Patterns  
+- Never use `run_in_terminal` when a VS Code task exists
+- Don't execute tasks that aren't defined in tasks.json
+- Don't assume immediate completion without checking terminal status
+- Don't create temporary scripts when tasks can handle the operation
         console.log(`Task completed successfully after ${(attempts + 1) * 5} seconds`)
     } else if (output.includes("error") || output.includes("failed")) {
         throw new Error(`Task failed after ${(attempts + 1) * 5} seconds: ${output}`)
@@ -63,30 +88,24 @@ if (!completed) {
 }
 ```
 
-**Example Git Workflow with Enhanced Monitoring**:
+**Example Git Workflow with Proper Monitoring**:
 ```typescript
-// Execute git workflow with 5-second interval checking
-const taskResult = run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
 
-let completed = false
-let attempts = 0
-const maxAttempts = 6 // 30 seconds maximum
+// 2. Monitor completion and verify success
+get_terminal_last_command()
 
-while (!completed && attempts < maxAttempts) {
-    await new Promise(resolve => setTimeout(resolve, 5000))
-    const output = get_terminal_last_command()
-    
-    if (output.includes("=== SUCCESS ===") || output.includes("Git workflow completed successfully!")) {
-        completed = true
-        console.log(`Git operations completed successfully after ${(attempts + 1) * 5} seconds`)
-    } else if (output.includes("error") || output.includes("failed") || output.includes("authentication failed")) {
-        throw new Error(`Git workflow failed after ${(attempts + 1) * 5} seconds: ${output}`)
-    }
-    attempts++
-}
+// 3. Look for success indicators: "=== SUCCESS ===" and completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
 
-if (!completed) {
-    console.log("Git workflow may still be processing. Check terminal for final status.")
+if (output.includes("=== SUCCESS ===") || output.includes("Git workflow completed successfully!")) {
+    console.log("Git operations completed successfully")
+} else if (output.includes("error") || output.includes("failed") || output.includes("authentication failed")) {
+    throw new Error(`Git workflow failed: ${output}`)
 }
 ```
 

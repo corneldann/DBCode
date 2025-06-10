@@ -29,23 +29,32 @@ description: "VS Code command development patterns and registration best practic
 
 ### Task and Terminal Operations
 - **Always wait for completion**: When using `run_vs_code_task` or `run_in_terminal`, wait for operations to complete
-- **Verify output**: Use `get_terminal_output` to confirm successful execution
+- **Monitor completion and verify success**: Use `get_terminal_last_command()` to confirm successful execution
 - **Allow processing time**: Long-running operations (git, npm, build) need adequate completion time
 - **Check for errors**: Parse terminal output for error indicators before proceeding
 - **Use timeouts**: Implement appropriate timeouts for different operation types
+- **Wait for terminal availability**: Some commands do not end with success or completion messages, but you must always wait for the terminal to reflect that the command finished and that will always be when the terminal is available again to input a new command i.e. displays PS C:\Users\ct300299\DBCode>
 
 ### Background Task Management
 ```typescript
-// CORRECT: Wait for task completion
-const taskId = await run_vs_code_task("Build Extension");
-await new Promise(resolve => setTimeout(resolve, 3000)); // Allow build time
-const output = await get_terminal_output(taskId);
+// 1. Execute VS Code task
+run_vs_code_task("Build Extension", "c:\Users\ct300299\DBCode")
+
+// 2. Monitor completion and verify success
+get_terminal_last_command()
+
+// 3. Look for success indicators or terminal availability
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+
 if (output.includes("error") || output.includes("failed")) {
     throw new Error("Build failed");
 }
 
-// INCORRECT: Immediate assumption of success
-const taskId = await run_vs_code_task("Build Extension");
+// INCORRECT: Immediate assumption of success without waiting
+// run_vs_code_task("Build Extension");
 // Proceeding without verification
 ```
 

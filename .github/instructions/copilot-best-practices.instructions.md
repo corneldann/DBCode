@@ -49,6 +49,21 @@ This extension maintains **100% context pollution elimination**:
 4. **AUTOMATED UPDATES**: VS Code tasks and scripts
    - `Status: Update Automated Tracking` task
    - `scripts/status-automation.ps1` for maintenance
+   
+   Example proper VS Code task execution:
+   ```typescript
+   // 1. Execute VS Code task
+   run_vs_code_task("shell: Status: Update Automated Tracking", "c:\\Users\\ct300299\\DBCode")
+   
+   // 2. Monitor completion and verify success
+   get_terminal_last_command()
+   
+   // 3. Look for success indicators or terminal availability
+   // Note: Some commands do not end with success or completion messages, 
+   // but you must always wait for the terminal to reflect that the command finished
+   // and that will always be when the terminal is available again to input a new command 
+   // i.e. displays PS C:\Users\ct300299\DBCode>
+   ```
 
 ## Instruction File Standards
 

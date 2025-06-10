@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"github.copilot.chat.codeGeneration.useInstructionFiles": true,
+		"search.exclude": {
+			"docs/archive/**": true,
+			"**/*backup*": true,
+			"**/*temp*": true,
+			"**/*cache*": true,
+			".vscode-test/**": true
+		},
+		"files.watcherExclude": {
+			"docs/archive/**": true,
+			"**/*backup*": true,
+			"**/*temp*": true,
+			"**/*cache*": true
+		}
+	}
+}

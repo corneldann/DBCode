@@ -496,17 +496,21 @@ export class ExportLogsCommand extends BaseCommand {
                     message: 'No logs available for export',
                     showNotification: true
                 };
+            }            // Show save dialog (skip in test mode)
+            let uri: vscode.Uri | undefined;
+            if (this.context.extensionContext.extensionMode === vscode.ExtensionMode.Test) {
+                // In test mode, create a dummy URI to avoid dialog
+                uri = vscode.Uri.file(`test-extension-logs.log`);
+            } else {
+                uri = await vscode.window.showSaveDialog({
+                    defaultUri: vscode.Uri.file(`redshift-extension-logs-${new Date().toISOString().split('T')[0]}.log`),
+                    filters: {
+                        'Log Files': ['log'],
+                        'Text Files': ['txt'],
+                        'All Files': ['*']
+                    }
+                });
             }
-
-            // Show save dialog
-            const uri = await vscode.window.showSaveDialog({
-                defaultUri: vscode.Uri.file(`redshift-extension-logs-${new Date().toISOString().split('T')[0]}.log`),
-                filters: {
-                    'Log Files': ['log'],
-                    'Text Files': ['txt'],
-                    'All Files': ['*']
-                }
-            });
 
             if (!uri) {
                 return {

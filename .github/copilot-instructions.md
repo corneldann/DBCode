@@ -23,6 +23,23 @@ This is a production-ready VS Code extension (v2.0.0+) for Amazon Redshift with 
 - Incorrect: `npm test && npm run compile`
 - **Automated Git Workflow**: Use VS Code task "Git: Add, Commit & Push" for seamless git operations
 - **Task Timing**: Maximum 30 seconds wait for git operations; typically 10-15 seconds is sufficient
+- **Terminal Completion**: Always wait for the terminal to reflect that the command finished and that will always be when the terminal is available again to input a new command i.e. displays PS C:\Users\ct300299\DBCode>
+
+### VS Code Task Execution Pattern
+Always use this pattern for task execution:
+```typescript
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\Users\ct300299\DBCode")
+
+// 2. Monitor completion and verify success
+get_terminal_last_command()
+
+// 3. Look for success indicators: "=== SUCCESS ===" and completion messages
+// Note: Some commands do not end with success or completion messages, 
+// but you must always wait for the terminal to reflect that the command finished
+// and that will always be when the terminal is available again to input a new command 
+// i.e. displays PS C:\Users\ct300299\DBCode>
+```
 
 ## Project Context
 
