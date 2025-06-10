@@ -61,10 +61,19 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 
 ## Features
 
-- **Enhanced GitHub Copilot Integration**:
-  - One-click SQL execution from Copilot suggestions
-  - Smart SQL detection in chat responses
-  - Built-in prompt suggestions for common operations
+### 🤖 Advanced GitHub Copilot Integration
+
+**Based on [Official GitHub Copilot Documentation](https://docs.github.com/en/copilot/using-github-copilot)**:
+
+- **Multi-Model AI Support** - GPT-4 Turbo, Claude, o1-preview optimized for different database tasks
+- **Enhanced Chat Participant** (`@redshift`) - Database-aware conversations with schema context
+- **Copilot Spaces Integration** - Team collaboration with shared schemas and query libraries
+- **Coding Agent Capabilities** - Multi-step database workflows across multiple files
+- **Intelligent Tool Selection** - Context-aware routing to specialized database tools
+- **Advanced Prompt Engineering** - Task-specific prompts for schema analysis, query optimization, and security
+
+### 🚀 Core Database Features
+
 - **100% DBeaver SSO Compatibility** - Uses the exact same OAuth flow and JDBC driver as DBeaver
 - **Official JDBC Driver** - Amazon Redshift JDBC driver with BrowserAzureOAuth2CredentialsProvider
 - **Automated OAuth Flow** - Browser login, token exchange, and secure credential handling

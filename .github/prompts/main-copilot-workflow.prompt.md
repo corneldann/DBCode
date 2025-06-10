@@ -8,6 +8,27 @@ description: 'Main VS Code Redshift extension workflow with comprehensive task m
 
 **Official Guidelines**: This prompt follows [VS Code Copilot Customization Best Practices](https://code.visualstudio.com/docs/copilot/copilot-customization#_prompt-files-experimental) with proper task management.
 
+**Enhanced Features**: Integrates [GitHub Copilot Official Documentation](https://docs.github.com/en/copilot/using-github-copilot) best practices for multi-model support, Copilot Spaces, and coding agent capabilities.
+
+## 🚀 GitHub Copilot Enhancement Features
+
+### AI Model Selection Strategy
+**Based on Task Type**:
+- **Schema Analysis**: Use GPT-4 Turbo for complex database relationships
+- **Query Optimization**: Leverage Claude for performance-focused improvements  
+- **Natural Language SQL**: Utilize GPT-4o for language understanding
+- **Security Analysis**: Apply o1-preview for deep reasoning on vulnerabilities
+
+### Copilot Spaces Integration
+- **Team Collaboration**: Shared schema contexts and query libraries
+- **Workspace Optimization**: Enhanced `@workspace` queries with database metadata
+- **Repository Indexing**: Semantic search across database documentation
+
+### Coding Agent Capabilities
+- **Multi-Step Workflows**: Complex database operations across multiple files
+- **Automated Testing**: Generate comprehensive test suites for database operations
+- **Documentation Updates**: Synchronize schema changes with documentation
+
 ## ⚠️ REQUIRED: VS Code Task Management Setup
 
 **BEFORE ANY WORKFLOW OPERATIONS, ensure these tasks exist in `.vscode/tasks.json`:**
@@ -108,6 +129,32 @@ if (output.includes("=== SUCCESS ===") || output.includes("Git workflow complete
     throw new Error(`Git workflow failed: ${output}`)
 }
 ```
+
+### Git Task Execution Pattern - VERIFIED WORKING
+
+**Use this exact pattern for git operations:**
+
+```typescript
+// 1. Execute VS Code task
+run_vs_code_task("shell: Git: Add, Commit & Push", "c:\\Users\\ct300299\\DBCode")
+
+// 2. Monitor completion - wait for terminal availability
+get_terminal_last_command()
+
+// 3. Successful completion example:
+/*
+*  Executing task: scripts\git-commit-push.ps1 
+
+=== VS Code Redshift Extension - Git Workflow ===
+Current Git Status:
+==================
+Current Branch: main
+Remote Status: Up to date with origin/main
+Working Directory: Clean (no changes to commit)
+*/
+```
+
+**CRITICAL**: Always wait for the terminal to become available again (shows `PS C:\Users\ct300299\DBCode>`) before proceeding, even if no explicit success message appears.
 
 ### Automated Tagging System
 The project uses automated git tagging for milestone tracking:

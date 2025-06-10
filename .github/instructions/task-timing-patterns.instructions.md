@@ -73,6 +73,41 @@ get_terminal_last_command()
 // i.e. displays PS C:\Users\ct300299\DBCode>
 ```
 
+### Task Completion Verification Examples
+
+**Successful Git Task Example:**
+```
+*  Executing task: scripts\git-commit-push.ps1 
+
+=== VS Code Redshift Extension - Git Workflow ===
+Web Documentation Best Practices Implementation
+
+Current Git Status:
+==================
+Current Branch: main
+Remote Status: Up to date with origin/main
+Working Directory: Clean (no changes to commit)
+```
+✅ This indicates the task completed successfully with clean working directory.
+
+**Successful Test Task Example:**
+```
+> npm run test
+
+    ✓ should create audit logger instance (54ms)
+
+    1 passing (54ms)
+```
+✅ This shows successful test execution with timing information.
+
+**Successful Build Task Example:**
+```
+> npm run compile
+
+Exit code: 0
+```
+✅ TypeScript compilation successful (no output typically means success).
+
 ## Core Timing Principles
 
 ### Maximum Wait Times
