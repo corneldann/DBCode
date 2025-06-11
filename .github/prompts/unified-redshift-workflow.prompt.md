@@ -1,7 +1,7 @@
 ---
 mode: 'agent'
-tools: ['codebase', 'editor', 'terminal', 'workspace']
-description: 'Unified Copilot entry point for all VS Code Redshift extension workflows'
+tools: ['codebase', 'editor', 'terminal', 'workspace', 'filesystem', 'browser', 'github', 'npm', 'git', 'shell', 'debugger', 'extensions', 'settings', 'tasks', 'problems', 'search', 'references', 'symbols', 'testing', 'coverage', 'diagnostics']
+description: 'Unified Copilot entry point for all VS Code Redshift extension workflows - ALL TOOLS ENABLED'
 ---
 
 # 🚀 Unified Redshift Extension Workflow
