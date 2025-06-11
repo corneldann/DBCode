@@ -1,12 +1,43 @@
 ---
-mode: 'agent'
-tools: ['codebase', 'editor', 'terminal', 'workspace', 'filesystem', 'browser', 'github', 'npm', 'git', 'shell', 'debugger', 'extensions', 'settings', 'tasks', 'problems', 'search', 'references', 'symbols', 'testing', 'coverage', 'diagnostics']
-description: 'Unified Copilot entry point for all VS Code Redshift extension workflows - ALL TOOLS ENABLED'
+mode: agent
+tools:
+  - codebase
+  - editor
+  - terminal
+  - workspace
+  - filesystem
+  - browser
+  - github
+  - npm
+  - git
+  - shell
+  - debugger
+  - extensions
+  - settings
+  - tasks
+  - problems
+  - search
+  - references
+  - symbols
+  - testing
+  - coverage
+  - diagnostics
+  - compiler
+  - formatter
+  - linter
+  - refactor
+  - intellisense
+description: Unified Copilot entry point for all VS Code Redshift extension workflows - ALL TOOLS ENABLED
 ---
 
 # 🚀 Unified Redshift Extension Workflow
 
 **Single Entry Point** - Press ▶️ to start any workflow for the VS Code Redshift Extension
+
+## ✅ **ALL TOOLS NOW CONFIGURED PERSISTENTLY**
+**VS Code Settings Updated:** All 29+ tools are now automatically enabled by default in [`.vscode/settings.json`](../../.vscode/settings.json)!
+
+*No need to manually select tools anymore - they persist across VS Code sessions*
 
 Based on [GitHub Copilot Best Practices](https://docs.github.com/en/copilot/using-github-copilot) and [VS Code Copilot Customization](https://code.visualstudio.com/docs/copilot/copilot-customization) guidelines.
 
