@@ -43,7 +43,7 @@ code --install-extension redshift-database-tool.vsix
 ## Get support
 
 - 📖 **Documentation**: [Complete guides](docs/)
-- 🐛 **Issues**: [GitHub Issues](https://github.com/your-org/vscode-redshift/issues)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/corneldann/DBCode/issues)
 - 💬 **Community**: [VS Code Marketplace Q&A](https://marketplace.visualstudio.com/items?itemName=redshift-tool&ssr=false#qna)
 - 📧 **Email**: support@redshift-extension.com
 
@@ -115,8 +115,8 @@ graph TB
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-org/vscode-redshift-driver.git
-   cd vscode-redshift-driver
+   git clone https://github.com/corneldann/DBCode.git
+   cd DBCode
    ```
    
    > **Note**: This is a complete, production-ready VS Code extension that has been successfully tested with real Amazon Redshift clusters using OAuth authentication.
@@ -629,9 +629,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/your-org/vscode-redshift-driver/issues)
-- **Documentation**: [Wiki](https://github.com/your-org/vscode-redshift-driver/wiki)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/vscode-redshift-driver/discussions)
+- **Issues**: [GitHub Issues](https://github.com/corneldann/DBCode/issues)
+- **Documentation**: [Wiki](https://github.com/corneldann/DBCode/wiki)
+- **Discussions**: [GitHub Discussions](https://github.com/corneldann/DBCode/discussions)
 
 ---
 

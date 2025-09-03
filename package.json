@@ -33,12 +33,12 @@
   "main": "./dist/extension.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/corneldann/vscode-redshift-driver.git"
+    "url": "https://github.com/corneldann/DBCode.git"
   },
   "bugs": {
-    "url": "https://github.com/corneldann/vscode-redshift-driver/issues"
+    "url": "https://github.com/corneldann/DBCode/issues"
   },
-  "homepage": "https://github.com/corneldann/vscode-redshift-driver#readme",
+  "homepage": "https://github.com/corneldann/DBCode#readme",
   "contributes": {
     "copilotChat": {
       "promptSuggestions": [

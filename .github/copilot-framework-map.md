@@ -2,7 +2,7 @@
 
 **Last Updated**: June 10, 2025  
 **Framework Version**: 2.1.0  
-**Total Files**: 43 instruction/prompt files + central configuration  
+**Total Files**: 54 instruction/prompt files + central configuration  
 **New Features**: Enhanced model selection, prompt engineering patterns, Copilot Spaces integration
 
 ## 🎯 Quick Navigation
@@ -10,7 +10,7 @@
 ### Core Development Files
 - **[Main Instructions](.github/copilot-instructions.md)** - Project-wide guidelines
 - **[Framework Validation](.github/prompts/copilot-framework-validation.prompt.md)** - Test setup
-- **[Main Workflow](.github/prompts/main-copilot-workflow.prompt.md)** - Central hub
+- **[Unified Entry Prompt](.github/prompts/000-main-entry.prompt.md)** - Single main entry point
 
 ### By Development Activity
 
@@ -76,6 +76,7 @@
 ### 🚀 Prompt Templates (23 files)
 ```
 .github/prompts/
+├── 000-main-entry.prompt.md                     # Unified main entry point
 ├── agent-workflow.prompt.md                     # Multi-step workflows
 ├── code-review.prompt.md                        # Code quality review
 ├── command-implementation.prompt.md             # New command creation
@@ -90,7 +91,7 @@
 ├── feature-development.prompt.md                # New feature workflow
 ├── feature-implementation.prompt.md             # Implementation template
 ├── implement-connection-profiles.prompt.md      # Connection management
-├── main-copilot-workflow.prompt.md              # Central navigation hub
+// removed main-copilot-workflow.prompt.md
 ├── oauth-odbc-driver-activation.prompt.md       # OAuth setup
 ├── optimize-redshift-query.prompt.md            # Query optimization
 ├── performance-optimization.prompt.md           # Performance tuning
